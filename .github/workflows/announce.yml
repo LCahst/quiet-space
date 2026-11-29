@@ -1,0 +1,56 @@
+name: Post to Discord announcements
+
+# Posts major site updates to #announcements through a Discord webhook (the DISCORD_WEBHOOK_URL secret).
+# Small changes are never posted. A commit is announced only when its message has a line starting with
+# "Announce:"; that line and everything after it (minus the "Announce:" label) is the post.
+# You can also post by hand: Actions -> "Post to Discord announcements" -> Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "What to post in #announcements"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post marked commits or the manual message
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL: ${{ inputs.message }}
+          COMMITS: ${{ toJSON(github.event.commits) }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK:-}" ]; then
+            echo "::notice::DISCORD_WEBHOOK_URL secret isn't set, so nothing was posted."
+            exit 0
+          fi
+
+          post() {
+            # allowed_mentions with an empty list: a post can never ping @everyone or anyone else.
+            jq -n --arg c "$1" '{content: $c, allowed_mentions: {parse: []}}' |
+              curl -fsS -X POST -H "Content-Type: application/json" --data-binary @- "$WEBHOOK"
+            echo "Posted."
+          }
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            post "$MANUAL"
+            exit 0
+          fi
+
+          # Each pushed commit, oldest first; only the text from an "Announce:" line onwards is posted.
+          count=$(echo "$COMMITS" | jq 'length')
+          for i in $(seq 0 $((count - 1))); do
+            text=$(echo "$COMMITS" | jq -r ".[$i].message" |
+              awk 'found {print; next} /^Announce:/ {found=1; sub(/^Announce:[ \t]*/, ""); if (length) print}')
+            if [ -n "$text" ]; then
+              post "${text:0:2000}"
+            fi
+          done
