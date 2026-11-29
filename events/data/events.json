@@ -16,11 +16,6 @@
       "id": "login-black-friday", "name": "Fractured Skies daily login gifts (Black Friday round)",
       "start": "2026-11-27T11:00:00Z", "end": null,
       "summary": "A second round of daily login gifts with skill points for Alpha and Omega pilots (the first round ran 11–24 November)."
-    },
-    {
-      "id": "insurgencies", "name": "Pirate insurgencies", "page": "../fw.html",
-      "start": null, "end": null,
-      "summary": "Guristas and Angel Cartel insurgencies spread corruption through the warzones. Follow them live on our faction warfare map with the pirate focus button."
     }
   ],
   "upcoming": [
