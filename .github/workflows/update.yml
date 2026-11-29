@@ -139,6 +139,8 @@ jobs:
           cp index.html killmap.html fw.html ships.html fw-guide.html pirate-guide.html _site/
           # for search engines and link previews (og.png is drawn from scripts/og/og.html; BingSiteAuth.xml proves ownership to Bing Webmaster Tools)
           cp robots.txt sitemap.xml og.png BingSiteAuth.xml _site/
+          # the site's own copy of its fonts, so visitors' browsers don't contact Google
+          cp -r fonts _site/
           if [ -d data/public ]; then cp -r data/public/. _site/data/; fi
           mkdir -p _site/wormholes/data
           cp wormholes/*.html wormholes/wh.css wormholes/wh.js _site/wormholes/
