@@ -106,3 +106,13 @@ footer p{max-width:none;margin:0 0 6px}
 .endbox{background:rgba(217,83,79,.10);border:1px solid rgba(217,83,79,.45);border-radius:4px;padding:8px 12px;font-family:var(--cond);color:#f0c4c2;margin:10px 0 14px;max-width:90ch}
 .endbox b{color:var(--bad)}
 .is-ended #acts,.is-ended #steps,.is-ended #worth~.controls{opacity:.6}
+
+/* something we haven’t checked in game yet */
+.tbd{display:inline-block;padding:0 6px;border-radius:3px;background:rgba(240,190,70,.14);color:var(--warn);font-family:var(--cond);font-size:.8rem;font-weight:600;letter-spacing:.04em}
+/* two tables side by side (a long list split in half), stacked on narrow screens */
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:12px;margin-top:12px}
+.t tr.top td{background:rgba(240,190,70,.07)}
+.t tr.top td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+/* four activity cards: two by two, so no card is left alone on a row */
+.acts.acts2{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}
+h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--accent)}

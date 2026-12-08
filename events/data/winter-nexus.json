@@ -1,0 +1,221 @@
+{
+  "checked": "2026-12-08",
+  "note": "Hand-written from CCP's announcement and patch notes plus our own in-game recordings (research_notes/Winter Nexus 2026 event research). null means not checked yet: the page shows it as TBD.",
+  "start": "2026-12-08T11:00:00Z",
+  "end": "2027-01-07T11:00:00Z",
+  "loginLastStart": "2026-12-15",
+  "trackPoints": 1500,
+  "tbd": ["how many Components each site, ice trade and LAD pays", "recommended ship fits", "the Cryo Tech item names", "blueprint build costs"],
+
+  "storm": [
+    "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
+    "On the star map, pick the <b>Metaliminal Storms</b> colour filter: a storm shows as a red centre system with orange systems one jump out and yellow systems two jumps out.",
+    "<b>Ice Storm filaments</b> take you straight into a storm. The name says where and how many ships: DSHR-01H is high-sec for one ship, VXN-01N is null-sec for one ship. They come from the daily login gifts and Ice Storm Filaments Crates.",
+    "Inside a storm every pilot gets a bonus to thermal resistance and takes less damage from overheating modules."
+  ],
+
+  "activities": [
+    {
+      "name": "Combat sites", "sub": "Wightstorm combat anomalies, found in storm systems and listed in the Agency",
+      "rows": [
+        ["Sites", "<b>Wightstorm Forward Base</b> in high-sec (easiest), <b>Wightstorm Transit Site</b> in null-sec (medium), <b>Wightstorm Muster Point</b> in low-sec (hardest, best rewards)."],
+        ["What happens", "Sansha's Nation Frostwight frigates, Icewight cruisers and Hailburst Stormwight battlecruisers, then a Stormlord battleship at the end."],
+        ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can."],
+        ["Fits", null],
+        ["With Cryo Tech", "Deposit it in the <b>Sansha's Transit Modulator</b> and the gate sends you to a hidden pocket: the same number of hostiles, but stronger, and a tougher Stormlord. This is where True Cryonic Components and most Cryonic modules come from."]
+      ],
+      "pays": null, "paysUnit": "Cryonic Components per site"
+    },
+    {
+      "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
+      "rows": [
+        ["Sites", "The containers are called <b>Communications Relay</b>, <b>Strategic Node</b> and <b>Cryptographic Array</b>."],
+        ["What happens", "Hack the container with a Data Analyzer."],
+        ["Ships and fits", null],
+        ["With Cryo Tech", "Use it in the <b>Sansha's Stormfield Projector</b> to clear the storm interference from an extra container you can then hack for more loot."]
+      ],
+      "pays": null, "paysUnit": "Cryonic Components per container"
+    },
+    {
+      "name": "Ice mining", "sub": "Volatile Ice Fields in storm systems; small and medium mining and hauling ships only",
+      "rows": [
+        ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined."],
+        ["What happens", "Mine the ice, then trade it at the <b>ORE Volatile Ice Processor</b> in the site for ORE Salvage Packages."],
+        ["Ice per package", null],
+        ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
+        ["With Cryo Tech", "Hand it in with the ice at the same processor for extra recipes that give an enhanced ORE Cache."]
+      ],
+      "pays": null, "paysUnit": "Cryonic Components per package"
+    },
+    {
+      "name": "Yoiul LAD hunt", "sub": "13 InterBus Yoiul LADs roam every storm, moving between stations, planets and moons",
+      "rows": [
+        ["Finding them", "Combat probes or the directional scanner. All 13 kinds are in every storm, so you never have to leave high-sec."],
+        ["Why", "Every LAD is guaranteed to drop <b>Verity Cryo Tech</b>, of the kind that fits that storm's space (high-sec, low-sec or null-sec)."],
+        ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
+        ["Ships and fits", null]
+      ],
+      "pays": null, "paysUnit": "what else they drop"
+    }
+  ],
+
+  "challenges": [
+    ["Destroy 5 Sansha's Nation Stormlord battleships in a Wightstorm Forward Base, Muster Point or Transit Site", 5, 75],
+    ["Destroy 50 Sansha's Nation hostiles in a Wightstorm Forward Base, Muster Point or Transit Site", 50, 75],
+    ["Hack into 5 Communications Relays, Strategic Nodes or Cryptographic Arrays", 5, 75],
+    ["Trade Volatile Ice at an ORE Volatile Ice Processor for 12 ORE Salvage Packages", 12, 75],
+    ["Scan down and destroy 5 Yoiul LADs in Volatile Ice Storms", 5, 75],
+    ["Target Practice: hit any NPC with a snowball (festival introduction, step 1 of 2)", 1, 5]
+  ],
+
+  "track": [
+    [50, "Talwar Fleet Issue Aurora Universalis SKIN"],
+    [100, "Yoiul Festival Nanocoating Crate"],
+    [150, "Ice Storm Filaments Crate"],
+    [200, "150 × Cryonic Component"],
+    [250, "Yoiul Festival Booster Crate"],
+    [300, "Perseverance Frostline HazOps SKIN"],
+    [350, "Verity Tech Crate"],
+    [400, "Yoiul Festival Pattern Crate"],
+    [450, "15,000 Skill Points"],
+    [500, "50 × True Cryonic Component"],
+    [550, "Tornado Fleet Issue Aurora Universalis SKIN"],
+    [600, "Yoiul Festival Booster Crate"],
+    [650, "Historic Yoiul Festival SKIN Crate"],
+    [700, "300 × Cryonic Component"],
+    [750, "Talos Navy Issue Aurora Universalis SKIN"],
+    [800, "25,000 Skill Points"],
+    [850, "2 × Cryo-Convergence - Limited"],
+    [1000, "Yoiul Kattar Mask Crate"],
+    [1075, "Yoiul Festival Brainfreeze Crate"],
+    [1150, "Mackinaw Frostline HazOps SKIN"],
+    [1300, "150 × True Cryonic Component"],
+    [1500, "Sansha Ship Blueprint Crate"]
+  ],
+
+  "login": [
+    ["Yoiul's Ascent Firework Crate", "50,000 Skill Points"],
+    ["5,000 Skill Points", "Corax Navy Issue Aurora Universalis SKIN"],
+    ["Winter Nexus Expert System", "Ice Storm Filaments Crate"],
+    ["DSHR-01H Highsec Ice Storm Filament", "Yoiul Festival Nanocoating Crate"],
+    ["Algos Navy Issue Aurora Universalis SKIN", "4,000 EverMarks"],
+    ["10,000 Skill Points", "Endurance Frostline HazOps SKIN"],
+    ["Yoiul Festival Nanocoating Crate", "Wightstorm Cetana Booster II"],
+    ["VXN-01N Nullsec Ice Storm Filament", "Ice Storm Filaments Crate"],
+    ["Wightstorm Nirvana Booster I", "100,000 Skill Points"],
+    ["Dragoon Navy Issue Aurora Universalis SKIN", "Naga Navy Issue Aurora Universalis SKIN"],
+    ["15,000 Skill Points", "Historic Yoiul Festival SKIN Crate"],
+    ["Wightstorm Rapture Booster I", "Wightstorm Vitarka Booster II"],
+    ["Ice Storm Filaments Crate", "7,500 EverMarks"],
+    ["Wightstorm Cetana Booster II", "Hulk Frostline HazOps SKIN"],
+    ["Yoiul Festival Booster Crate", "Wightstorm Manasikara Booster III"],
+    ["Oracle Navy Issue Aurora Universalis SKIN", "125,000 Skill Points"],
+    ["25,000 Skill Points", "Wightstorm Nirvana Booster III"],
+    ["Wightstorm Vitarka Booster II", "Akoman Aurora Universalis SKIN"],
+    ["Ice Storm Filaments Crate", "15,000 EverMarks"],
+    ["Wightstorm Manasikara Booster II", "Ice Storm Filaments Crate"],
+    ["Procurer Frostline HazOps SKIN", "2 × True Chaos - Limited"],
+    ["Yoiul Festival Pattern Crate", "Orca Frostline HazOps SKIN"],
+    ["75,000 Skill Points", "250,000 Skill Points"],
+    ["Wightstorm Rapture Booster III", "Yoiul Festival Nanocoating Crate"],
+    ["Yoiul Festival Nanocoating Crate", "Wightstorm Vitarka Booster IV"],
+    ["Wightstorm Nirvana Booster III", "Historic Yoiul Festival SKIN Crate"],
+    ["True Chaos - Limited", "Wightstorm Manasikara Booster IV"],
+    ["Yoiul Festival Booster Crate", "Yoiul Festival Pattern Crate"],
+    ["Yoiul Festival Pattern Crate", "Yoiul Festival Booster Crate"],
+    ["Historic Yoiul Festival SKIN Crate", "Yoiul Festival Brainfreeze Crate"]
+  ],
+  "loginTotals": { "alphaSp": 130000, "omegaSp": 655000, "evermarks": 26500 },
+
+  "storeStation": "Bhizheba IX - Moon 1 - Amarr Navy Logistic Support",
+  "trueToRegular": 3,
+  "store": [
+    { "g": "Sansha's Nation", "n": "Shadow Blueprint", "cost": 10000, "cur": "c", "bp": true, "price": "Shadow" },
+    { "g": "Sansha's Nation", "n": "True Sansha Multispectrum Shield Hardener Blueprint", "cost": 6000, "cur": "c", "bp": true, "price": "True Sansha Multispectrum Shield Hardener" },
+    { "g": "Officer", "n": "Kattar's Modified Tracking Disruptor Blueprint", "cost": 2500, "cur": "c", "bp": true, "price": "Kattar's Modified Tracking Disruptor" },
+    { "g": "Sansha's Nation", "n": "True Sansha 100MN Afterburner Blueprint", "cost": 750, "cur": "c", "bp": true, "price": "True Sansha 100MN Afterburner" },
+    { "g": "Sansha's Nation", "n": "True Sansha Large Shield Extender Blueprint", "cost": 550, "cur": "c", "bp": true, "price": "True Sansha Large Shield Extender" },
+    { "g": "Sansha's Nation", "n": "True Sansha Medium Shield Extender Blueprint", "cost": 425, "cur": "c", "bp": true, "price": "True Sansha Medium Shield Extender" },
+    { "g": "Sansha's Nation", "n": "True Sansha Tracking Enhancer Blueprint", "cost": 425, "cur": "c", "bp": true, "price": "True Sansha Tracking Enhancer" },
+    { "g": "Sansha's Nation", "n": "True Sansha Small Shield Extender Blueprint", "cost": 375, "cur": "c", "bp": true, "price": "True Sansha Small Shield Extender" },
+    { "g": "Sansha's Nation", "n": "True Sansha Overdrive Injector Blueprint", "cost": 300, "cur": "c", "bp": true, "price": "True Sansha Overdrive Injector" },
+
+    { "g": "Caldari Navy", "n": "Caldari Navy Ballistic Control System Blueprint", "cost": 450, "cur": "c", "bp": true, "price": "Caldari Navy Ballistic Control System" },
+    { "g": "Caldari Navy", "n": "Caldari Navy Stasis Webifier Blueprint", "cost": 200, "cur": "c", "bp": true, "price": "Caldari Navy Stasis Webifier" },
+    { "g": "Caldari Navy", "n": "Caldari Navy Large Shield Extender Blueprint", "cost": 100, "cur": "c", "bp": true, "price": "Caldari Navy Large Shield Extender" },
+    { "g": "Caldari Navy", "n": "Caldari Navy EM Shield Amplifier Blueprint", "cost": 90, "cur": "c", "bp": true, "price": "Caldari Navy EM Shield Amplifier" },
+    { "g": "Caldari Navy", "n": "Caldari Navy Thermal Shield Amplifier Blueprint", "cost": 90, "cur": "c", "bp": true, "price": "Caldari Navy Thermal Shield Amplifier" },
+
+    { "g": "Federation Navy", "n": "Federation Navy Magnetic Field Stabilizer Blueprint", "cost": 300, "cur": "c", "bp": true, "price": "Federation Navy Magnetic Field Stabilizer" },
+    { "g": "Federation Navy", "n": "Federation Navy Stasis Webifier Blueprint", "cost": 200, "cur": "c", "bp": true, "price": "Federation Navy Stasis Webifier" },
+    { "g": "Federation Navy", "n": "Federation Navy 10MN Afterburner Blueprint", "cost": 120, "cur": "c", "bp": true, "price": "Federation Navy 10MN Afterburner" },
+    { "g": "Federation Navy", "n": "Federation Navy Omnidirectional Tracking Link Blueprint", "cost": 100, "cur": "c", "bp": true, "price": "Federation Navy Omnidirectional Tracking Link" },
+    { "g": "Federation Navy", "n": "Federation Navy Multispectrum Energized Membrane Blueprint", "cost": 75, "cur": "c", "bp": true, "price": "Federation Navy Multispectrum Energized Membrane" },
+
+    { "g": "Imperial Navy", "n": "Imperial Navy Medium Energy Nosferatu Blueprint", "cost": 400, "cur": "c", "bp": true, "price": "Imperial Navy Medium Energy Nosferatu" },
+    { "g": "Imperial Navy", "n": "Imperial Navy Heat Sink Blueprint", "cost": 300, "cur": "c", "bp": true, "price": "Imperial Navy Heat Sink" },
+    { "g": "Imperial Navy", "n": "Imperial Navy EM Energized Membrane Blueprint", "cost": 80, "cur": "c", "bp": true, "price": "Imperial Navy EM Energized Membrane" },
+    { "g": "Imperial Navy", "n": "Imperial Navy Thermal Energized Membrane Blueprint", "cost": 80, "cur": "c", "bp": true, "price": "Imperial Navy Thermal Energized Membrane" },
+    { "g": "Imperial Navy", "n": "Imperial Navy Medium Capacitor Booster Blueprint", "cost": 75, "cur": "c", "bp": true, "price": "Imperial Navy Medium Capacitor Booster" },
+
+    { "g": "Republic Fleet", "n": "Republic Fleet Gyrostabilizer Blueprint", "cost": 300, "cur": "c", "bp": true, "price": "Republic Fleet Gyrostabilizer" },
+    { "g": "Republic Fleet", "n": "Republic Fleet Tracking Enhancer Blueprint", "cost": 175, "cur": "c", "bp": true, "price": "Republic Fleet Tracking Enhancer" },
+    { "g": "Republic Fleet", "n": "Republic Fleet Large Shield Extender Blueprint", "cost": 100, "cur": "c", "bp": true, "price": "Republic Fleet Large Shield Extender" },
+    { "g": "Republic Fleet", "n": "Republic Fleet Target Painter Blueprint", "cost": 100, "cur": "c", "bp": true, "price": "Republic Fleet Target Painter" },
+    { "g": "Republic Fleet", "n": "Republic Fleet EM Shield Amplifier Blueprint", "cost": 75, "cur": "c", "bp": true, "price": "Republic Fleet EM Shield Amplifier" },
+
+    { "g": "SKIN", "n": "Rorqual Frostline HazOps SKIN", "cost": 1500, "cur": "c", "price": "Rorqual Frostline HazOps SKIN" },
+    { "g": "SKIN", "n": "Skiff Frostline HazOps SKIN", "cost": 750, "cur": "c", "price": "Skiff Frostline HazOps SKIN" },
+    { "g": "SKIN", "n": "Porpoise Frostline HazOps SKIN", "cost": 600, "cur": "c", "price": "Porpoise Frostline HazOps SKIN" },
+    { "g": "SKIN", "n": "Retriever Frostline HazOps SKIN", "cost": 350, "cur": "c", "price": "Retriever Frostline HazOps SKIN" },
+    { "g": "SKIN", "n": "Covetor Frostline HazOps SKIN", "cost": 250, "cur": "c", "price": "Covetor Frostline HazOps SKIN" },
+    { "g": "Nanocoating", "n": "Cryo-Convergence - Unlimited", "cost": 350, "cur": "c", "price": "Cryo-Convergence - Unlimited" },
+    { "g": "Nanocoating", "n": "True Chaos - Unlimited", "cost": 350, "cur": "c", "price": "True Chaos - Unlimited" },
+
+    { "g": "Booster", "n": "Extended 'Brainfreeze' Cerebral Accelerator", "cost": 400, "cur": "c", "price": "Extended 'Brainfreeze' Cerebral Accelerator" },
+    { "g": "Crate", "n": "Yoiul Festival Brainfreeze Crate", "cost": 250, "cur": "c", "price": "Yoiul Festival Brainfreeze Crate" },
+    { "g": "Booster", "n": "Wightstorm Cetana Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Cetana Booster IV" },
+    { "g": "Booster", "n": "Wightstorm Manasikara Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Manasikara Booster IV" },
+    { "g": "Booster", "n": "Wightstorm Nirvana Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Nirvana Booster IV" },
+    { "g": "Booster", "n": "Wightstorm Rapture Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Rapture Booster IV" },
+    { "g": "Booster", "n": "Wightstorm Sunyata Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Sunyata Booster IV" },
+    { "g": "Booster", "n": "Wightstorm Vitarka Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Vitarka Booster IV" },
+    { "g": "Crate", "n": "Yoiul Festival Booster Crate", "cost": 75, "cur": "c", "price": "Yoiul Festival Booster Crate" },
+
+    { "g": "Officer rig", "n": "Kattar's Modified Large Cryonic Synchronizer Blueprint", "cost": 400, "cur": "t", "bp": true, "price": "Kattar's Modified Large Cryonic Synchronizer" },
+    { "g": "Officer rig", "n": "Kattar's Modified Medium Cryonic Synchronizer Blueprint", "cost": 400, "cur": "t", "bp": true, "price": "Kattar's Modified Medium Cryonic Synchronizer" },
+    { "g": "Ship", "n": "Perseverance Blueprint", "cost": 400, "cur": "t", "bp": true, "price": "Perseverance" },
+    { "g": "Rig", "n": "Large Cryonic Synchronizer Blueprint", "cost": 100, "cur": "t", "bp": true, "price": "Large Cryonic Synchronizer" },
+    { "g": "Rig", "n": "Medium Cryonic Synchronizer Blueprint", "cost": 100, "cur": "t", "bp": true, "price": "Medium Cryonic Synchronizer" },
+    { "g": "Cosmetic", "n": "LAD Foundry Background", "cost": 100, "cur": "t", "price": "LAD Foundry Background" },
+    { "g": "Cryonic module", "n": "Cryonic Heavy Capacitor Booster Blueprint", "cost": 60, "cur": "t", "bp": true, "price": "Cryonic Heavy Capacitor Booster" },
+    { "g": "Cryonic module", "n": "Cryonic Target Painter Blueprint", "cost": 50, "cur": "t", "bp": true, "price": "Cryonic Target Painter" },
+    { "g": "Cryonic module", "n": "Cryonic Medium Capacitor Booster Blueprint", "cost": 40, "cur": "t", "bp": true, "price": "Cryonic Medium Capacitor Booster" },
+    { "g": "Cryonic module", "n": "Cryonic Thermal Armor Hardener Blueprint", "cost": 40, "cur": "t", "bp": true, "price": "Cryonic Thermal Armor Hardener" },
+    { "g": "Cryonic module", "n": "Cryonic Thermal Shield Hardener Blueprint", "cost": 40, "cur": "t", "bp": true, "price": "Cryonic Thermal Shield Hardener" }
+  ],
+  "priceNames": ["Cryonic Component", "True Cryonic Component", "Historic Yoiul Festival SKIN Crate", "Ice Storm Filaments Crate", "Verity Tech Crate"],
+
+  "crates": [
+    ["Ice Storm Filaments Crate", "A random selection of Ice Storm filaments", "Login days 3, 8, 13, 19 and 20; reward track at 150"],
+    ["Verity Tech Crate", "A randomly selected Verity Cryo Tech", "Reward track at 350"],
+    ["Yoiul Festival Booster Crate", "Two randomly selected Yoiul Festival boosters", "Login days 15, 28 and 29; reward track at 250 and 600; store, 75 Cryonic Components"],
+    ["Historic Yoiul Festival SKIN Crate", "A randomly selected SKIN from previous Yoiul Festivals", "Login days 11, 26 and 30; reward track at 650"],
+    ["Yoiul Festival Brainfreeze Crate", "A randomly selected 'Brainfreeze' cerebral accelerator", "Login day 30; reward track at 1,075; store, 250 Cryonic Components"],
+    ["Sansha Ship Blueprint Crate", "A single-run blueprint for a Sansha's Nation ship; CCP says any of them, up to the Revenant supercarrier", "Reward track at 1,500"]
+  ],
+
+  "achievements": [
+    ["Slaying Wights", "Destroy 150 Sansha's Nation hostiles in Wightstorm sites", "Any Frostwight, Icewight, Stormwight or Stormlord counts"],
+    ["Plunder the Storm", "Hack 35 containers in Wightstorm sites", "Communications Relay, Strategic Node, Cryptographic Array, and the Hackable relays"],
+    ["Ice Breaker", "Mine 500 Volatile Ice in Volatile Ice Fields", "Faded, Fresh or Friable"],
+    ["Unwelcome Guests", "Combat scan down and destroy all 13 kinds of InterBus Yoiul LAD", "One of each; all 13 are in every storm"]
+  ],
+  "achievementTitle": "Wightstorm Sovereign",
+  "hiddenAchievement": "Cancelling Dinner",
+
+  "sources": [
+    ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
+    ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"]
+  ]
+}

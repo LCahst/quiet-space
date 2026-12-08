@@ -17,7 +17,7 @@ import { esi, pool, stats } from "../lib/esi.mjs";
 const REGION = 10000002, STATION = 60003760;
 const OUT = process.env.EV_OUT || "events/data";
 const CACHE = process.env.EV_CACHE || "events/.cache";
-const EVENTS = ["fractured-skies"];
+const EVENTS = ["fractured-skies", "winter-nexus"];
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 await mkdir(OUT, { recursive: true });
 await mkdir(`${CACHE}/market-history`, { recursive: true });
@@ -26,7 +26,11 @@ await mkdir(`${CACHE}/market-history`, { recursive: true });
 const names = new Set();
 for (const ev of EVENTS) {
   const d = JSON.parse(await readFile(`events/data/${ev}.json`, "utf8"));
-  for (const e of Object.values(d.empires)) {
+  // an event file lists what to price in whichever of these it has: empires (tokens, turn-in items, trader shops),
+  // store (rows with a "price" name: the item itself, or what a blueprint builds) and priceNames (anything else)
+  for (const s of d.store || []) if (s.price) names.add(s.price);
+  for (const n of d.priceNames || []) names.add(n);
+  for (const e of Object.values(d.empires || {})) {
     names.add(e.token); names.add(e.ore);
     for (const it of Object.values(e.items)) names.add(it);
     for (const s of e.shop) names.add(s[1]);

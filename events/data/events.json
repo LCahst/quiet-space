@@ -1,7 +1,12 @@
 {
-  "checked": "2026-11-25",
+  "checked": "2026-12-08",
   "note": "Hand-written. An event with an end date in the past moves to the past list by itself; dates are UTC.",
   "current": [
+    {
+      "id": "winter-nexus", "name": "Winter Nexus 2026", "page": "winter-nexus.html",
+      "start": "2026-12-08T11:00:00Z", "end": "2027-01-07T11:00:00Z",
+      "summary": "Sansha ice storms in high-sec, low-sec and null-sec: combat, hacking and ice mining sites, a hunt for 13 Yoiul LADs, a 1,500-point reward track ending in a Sansha ship blueprint, a new event store and 30 days of login gifts."
+    },
     {
       "id": "fractured-skies", "name": "Fractured Skies: Military Campaigns", "page": "fractured-skies.html",
       "start": "2026-11-10T11:00:00Z", "end": "2027-01-10T11:00:00Z", "endApprox": true,
@@ -20,9 +25,10 @@
   ],
   "upcoming": [
     { "date": "2026-11-27T11:00:00Z", "name": "Black Friday login gifts start", "detail": "The second round of Fractured Skies daily login gifts.", "source": "https://www.eveonline.com/news/view/patch-notes-version-24-02" },
-    { "date": null, "approx": "December 2026 (expected)", "name": "Winter event", "detail": "Not announced yet. Last year's Winter Nexus was announced in late November or early December and ran 9 December to 12 January. CCP changes these events every year.", "source": null },
+    { "date": "2026-12-15T23:59:00Z", "name": "Winter Nexus: last day to start the login gifts", "detail": "Start logging in by 15 December to reach the day-23 gift (75,000 skill points, plus 250,000 for Omega) before the event ends.", "source": "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december" },
     { "date": "2027-01-05T11:00:00Z", "name": "Campaign bonuses switch on", "detail": "Each objective an empire completed unlocks a system-wide bonus in its space until the first Conquest.", "source": "https://www.eveonline.com/news/view/military-campaigns-update" },
-    { "date": "2027-01-10T11:00:00Z", "approx": "about 10 January", "name": "Military Campaigns end", "detail": "From the in-game timers. Turn in before then.", "source": null },
+    { "date": "2027-01-07T11:00:00Z", "name": "Winter Nexus ends", "detail": "At downtime. The reward track, the event store and the achievements close with it.", "source": "https://www.eveonline.com/news/view/patch-notes-version-24-02" },
+    { "date": "2027-01-10T11:00:00Z", "approx": "about 10 January", "name": "Military Campaigns end", "detail": "From the in-game timers. Turn in before then.", "source":null },
     { "date": null, "approx": "mid-January 2027", "name": "Battle for the Emergent Artifact", "detail": "A four-way battle in low-sec. The empire that finished its campaign first in each race brings its general, who gives bonuses to enlisted pilots.", "source": "https://www.eveonline.com/news/view/military-campaigns-update" },
     { "date": null, "approx": "February 2027", "name": "First Conquest", "detail": "The campaign bonuses last until then.", "source": "https://www.eveonline.com/news/view/military-campaigns-update" }
   ],
