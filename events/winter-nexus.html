@@ -48,6 +48,10 @@
   <div class="tablewrap"><table class="t" id="npcTable"></table></div>
   <p class="note">The scramblers and the Stormlord's disruptor stop you warping out, and a scrambler also shuts off a microwarpdrive. The webs slow you down: with all three Hailburst Frostwights on us, our battlecruiser dropped to about 55 m/s. That is from the six-ship run, read from the effect tooltips above the HUD. In a nine-ship run a Numbing Icewight cruiser neutralized 39 GJ of our capacitor about every five seconds until it died, so kill it early if your fit leans on capacitor; that's from the combat log, which can't show webs, so the Icewights' other effects and their resistances are <span class="tbd">TBD</span>. We've seen no jamming or sensor dampening. The numbers under each entry are in the order EM / thermal / kinetic / explosive. "Deals mostly" names its two biggest damage types, so tank those first. These ships are shield tanked, so "weak to" goes by their shield resistances, lowest first: that's the damage to bring. The armor resistances matter much less and are listed for reference. Read from each ship's Attributes tab on 8 December; the low-sec and null-sec ships are <span class="tbd">TBD</span> too.</p>
 
+  <h3 class="sub3">Cryo Tech: which item goes where</h3>
+  <div class="tablewrap"><table class="t" id="cryoTable"></table></div>
+  <p class="note">Each piece of Cryo Tech works in one kind of site only. They come from Yoiul LADs, the Verity Tech Crate on the reward track and, rarely, regular sites, and they can be bought and sold on the market. Uses are from each item's own description.</p>
+
   <h2 id="track">Reward track and challenges</h2>
   <p id="trackIntro"></p>
   <div class="tablewrap"><table class="t" id="chTable"></table></div>
@@ -122,6 +126,9 @@
   const blank = `<td>${TBD}</td>`;
   $("npcTable").innerHTML = `<thead><tr><th>Ship</th><th>Electronic warfare</th><th class="num">Bounty</th><th>Deals mostly<small>% of its damage</small></th><th>Weak to<small>shield, then armor resistances, %</small></th></tr></thead><tbody>` +
     wn.npcs.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar === "tbd" ? TBD : ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td>${dmg ? cell(deals(dmg), dmg) : blank}${!sh ? blank : `<td><b>${cap(weak(sh))}</b><br><span class="nowrap">Shield ${four(sh)}</span><br><span class="muted nowrap">Armor ${four(ar)}</span></td>`}</tr>`).join("") + `</tbody>`;
+
+  $("cryoTable").innerHTML = `<thead><tr><th>Item</th><th>Works in</th><th>What it does</th><th class="num">Jita sell</th></tr></thead><tbody>` +
+    wn.cryoTech.map(([n, kind, where, what], i, all) => `${i === 0 || all[i - 1][1] !== kind ? `<tr class="grp"><td colspan="4">${EV.esc(kind)} sites</td></tr>` : ""}<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(where)}</td><td>${EV.esc(what)}</td><td class="num">${P(n)?.thin ? `<span class="muted">${EV.isk(P(n)?.sell ?? null)}</span>` : EV.isk(P(n)?.sell ?? null)}</td></tr>`).join("") + `</tbody>`;
 
   $("acts").addEventListener("click", ev => {
     const b = ev.target.closest("button.copyfit"); if (!b) return;

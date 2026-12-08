@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "the low-sec and null-sec Cryo Tech item names", "blueprint build costs"],
+  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -33,7 +33,7 @@
     {
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
       "rows": [
-        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. Every one we've found has been level 4 difficulty to scan down. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
+        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. Every one we've found has been level 4 difficulty to scan down. The other two kinds are the <b>Wightstorm Strategic Node</b> and <b>Wightstorm Crypto Facility</b>, whose Strategic Node and Cryptographic Array containers also count for the challenge."],
         ["What happens", "Hack the container with a Data Analyzer. There's one container and often several pilots after it: at our first high-sec site two other explorers were already there and had it open before we could, so be quick. The hack itself is short."],
         ["Ships", "Any exploration ship with a Data Analyzer. One with extra mid slots is nice: they take scan strength modules, and more scan strength gets the level 4 sites scanned down faster. A budget fit and a tech 2 one are below."],
         ["With Cryo Tech", "A second container sits about 30 km from the first as a <b>Scrambled Signaling Relay</b>, and neither a Data nor a Relic Analyzer works on it. The site's optional objective is to deposit a <b>Cryostatic Estimator</b> in the <b>Sansha's Stormfield Projector</b> beside it, which opens like a cargo container. We watched another pilot do that, and the relay became a <b>Hackable Signaling Relay</b> to hack for more loot. Without the item there's nothing to do at the projector."]
@@ -217,7 +217,19 @@
     { "g": "Cryonic module", "n": "Cryonic Thermal Armor Hardener Blueprint", "cost": 40, "cur": "t", "bp": true, "price": "Cryonic Thermal Armor Hardener" },
     { "g": "Cryonic module", "n": "Cryonic Thermal Shield Hardener Blueprint", "cost": 40, "cur": "t", "bp": true, "price": "Cryonic Thermal Shield Hardener" }
   ],
-  "priceNames": ["Cryonic Component", "True Cryonic Component", "Historic Yoiul Festival SKIN Crate", "Ice Storm Filaments Crate", "Verity Tech Crate"],
+  "cryoTechNote": "From each item's own description in CCP's item data (ESI), 2026-12-08. [item, kind, site it works in, what it does]. Security band is given only where CCP or our own runs confirm it.",
+  "cryoTech": [
+    ["Cryostorm Clarifier", "Combat", "Wightstorm Forward Base (high-sec)", "Deposit in the Sansha's Transit Modulator by the entry gate for a more dangerous sector that also lets marauders in"],
+    ["Cryostorm Reconciler", "Combat", "Wightstorm Muster Point (low-sec)", "Deposit in the Sansha's Transit Modulator by the entry gate for a more dangerous sector"],
+    ["Cryostorm Mapper", "Combat", "Wightstorm Transit Site (null-sec)", "Deposit in the Sansha's Transit Modulator by the entry gate for a more dangerous sector"],
+    ["Cryostatic Estimator", "Data", "Wightstorm Comms Relay (high-sec)", "Deposit in the Sansha's Stormfield Projector to make the scrambled relay hackable"],
+    ["Cryostatic Nullifier", "Data", "Wightstorm Strategic Node", "Deposit in the Sansha's Stormfield Projector to make the scrambled relay hackable"],
+    ["Cryostatic Suppressor", "Data", "Wightstorm Crypto Facility", "Deposit in the Sansha's Stormfield Projector to make the scrambled relay hackable"],
+    ["Cryograph Diffractor", "Ice", "Fading Volatile Ice Field (high-sec)", "Exchange it with Faded Volatile Ice for enhanced salvage packages"],
+    ["Cryograph Resolver", "Ice", "Fresh Volatile Ice Field", "Exchange it with Fresh Volatile Ice for enhanced salvage packages"],
+    ["Cryograph Exactor", "Ice", "Friable Volatile Ice Field", "Exchange it with Friable Volatile Ice for enhanced salvage packages"]
+  ],
+  "priceNames": ["Cryostorm Clarifier", "Cryostorm Reconciler", "Cryostorm Mapper", "Cryostatic Estimator", "Cryostatic Nullifier", "Cryostatic Suppressor", "Cryograph Diffractor", "Cryograph Resolver", "Cryograph Exactor", "Cryonic Component", "True Cryonic Component", "Historic Yoiul Festival SKIN Crate", "Ice Storm Filaments Crate", "Verity Tech Crate"],
 
   "crates": [
     ["Ice Storm Filaments Crate", "A random selection of Ice Storm filaments", "Login days 3, 8, 13, 19 and 20; reward track at 150"],
