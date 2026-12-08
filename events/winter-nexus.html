@@ -79,6 +79,10 @@
   <p>The game only says what kind of item each crate holds; which one you get is random.</p>
   <div class="tablewrap"><table class="t" id="crateTable"></table></div>
 
+  <h3 class="sub3">What the Wightstorm boosters do</h3>
+  <div class="tablewrap"><table class="t" id="boostTable"></table></div>
+  <p class="note">They last 2 hours before skills. The boosters and the Brainfreeze accelerators stop working after 14 January 2027, a week after the event, and wckg.net gives 8 January as the last day to redeem unclaimed rewards.</p>
+
   <h2 id="achievements">Achievements</h2>
   <p id="achIntro"></p>
   <div class="tablewrap"><table class="t" id="achTable"></table></div>
@@ -144,7 +148,7 @@
   $("trackIntro").innerHTML = `All ${EV.num(wn.trackPoints)} points are open from the first day; nothing is held back for the last week. Points come from the challenges below, which you can do in any order and repeat for the same points each time. The track is in the Agency under Encounters, Winter Nexus.`;
   $("chTable").innerHTML = `<thead><tr><th>Challenge</th><th class="num">Count</th><th class="num">Points</th></tr></thead><tbody>` +
     wn.challenges.map(([t, n, p]) => `<tr><td>${EV.esc(t)}</td><td class="num">${EV.num(n)}</td><td class="num"><b>${EV.num(p)}</b></td></tr>`).join("") + `</tbody>`;
-  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike.`;
+  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike. After the snowball warm-up, wckg.net reports that hitting another pilot with one is worth 5 more points and a high-sec filament.`;
   const half = Math.ceil(wn.track.length / 2);
   const trackTable = rows => `<thead><tr><th class="num">Points</th><th>Reward</th></tr></thead><tbody>` + rows.map(([p, r]) => `<tr${p === wn.trackPoints ? ` class="top"` : ""}><td class="num">${EV.num(p)}</td><td>${EV.esc(r)}</td></tr>`).join("") + `</tbody>`;
   $("trackA").innerHTML = trackTable(wn.track.slice(0, half));
@@ -189,10 +193,13 @@
   for (const id of ["storeC", "storeT"]) $(id).addEventListener("click", ev => { const b = ev.target.closest("button[data-sort]"); if (b) { sort = b.dataset.sort; renderStore(); } });
   renderStore();
   const maxC = trackC + trackT * k;
-  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}Under each cost is what that many Components would fetch if you sold them to Jita buyers instead. ISK per Component uses the item's Jita buy price (what you'd get selling it now) and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Component prices are new and thinly traded, so expect them to move. For blueprints the prices shown are for the finished item; what it costs to build is ${TBD}, so they aren't profit. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites.`;
+  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}Under each cost is what that many Components would fetch if you sold them to Jita buyers instead. ISK per Component uses the item's Jita buy price (what you'd get selling it now) and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Component prices are new and thinly traded, so expect them to move. For blueprints the prices shown are for the finished item; what it costs to build is ${TBD}, so they aren't profit (wckg.net puts the Shadow at about 20m ISK of materials). Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites.`;
 
   $("crateTable").innerHTML = `<thead><tr><th>Crate</th><th>Gives</th><th>Where you get it</th></tr></thead><tbody>` +
     wn.crates.map(([n, g, w]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(g)}</td><td>${EV.esc(w)}</td></tr>`).join("") + `</tbody>`;
+
+  $("boostTable").innerHTML = `<thead><tr><th>Booster</th><th>Effect</th><th class="num">Level I / II / III / IV</th></tr></thead><tbody>` +
+    wn.boosters.map(([n, e, v]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(e)}</td><td class="num">${EV.esc(v)}</td></tr>`).join("") + `</tbody>`;
 
   $("achIntro").innerHTML = `Four achievements under "Winter Nexus YC128" in the Achievements window. Finishing all four completes a fifth, which gives the title <b>${EV.esc(wn.achievementTitle)}</b>. They expire when the event ends.`;
   $("achTable").innerHTML = `<thead><tr><th>Achievement</th><th>Do this</th><th>What counts</th></tr></thead><tbody>` +

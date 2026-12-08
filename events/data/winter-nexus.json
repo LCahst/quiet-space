@@ -10,7 +10,7 @@
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
     "On the star map, pick the <b>Metaliminal Storms</b> colour filter: a storm shows as a red centre system with orange systems one jump out and yellow systems two jumps out.",
-    "<b>Ice Storm filaments</b> take you straight into a storm. The name says where and how many ships: DSHR-01H is high-sec for one ship, VXN-01N is null-sec for one ship. They come from the daily login gifts and Ice Storm Filaments Crates.",
+    "<b>Ice Storm filaments</b> take you straight into a storm. The name says where and how many ships: DSHR-01H is high-sec for one ship, VXN-01N is null-sec for one ship. The bigger ones take longer to fire: 15 seconds for one ship, 30 for five and 45 for ten. They come from the daily login gifts and Ice Storm Filaments Crates.",
     "Inside a storm every pilot gets a bonus to thermal resistance and takes less damage from overheating modules."
   ],
 
@@ -80,6 +80,16 @@
     ["Sansha's Numbing Icewight", "Cruiser", "Energy neutralizer: 39 GJ about every 5 seconds", 125000, null, null, null],
     ["Sansha's Hailburst Stormwight", "Battlecruiser", null, 250000, [38, 25, 18, 18], [55, 64, 73, 78], [58, 45, 37, 32]],
     ["Sansha's Direwight Stormlord", "Battleship, the boss", "Warp disruptor and stasis webifier", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
+  ],
+
+  "boostersNote": "Effects at levels I to IV, from the items' own descriptions (ESI) for I and IV and wckg.net for II and III. Base duration 2 hours; they stop working after 14 January 2027.",
+  "boosters": [
+    ["Wightstorm Cetana", "Afterburner speed boost", "+8 / 12 / 16 / 20%"],
+    ["Wightstorm Manasikara", "Energy turret tracking speed", "+8 / 12 / 16 / 20%"],
+    ["Wightstorm Nirvana", "Shield hit points", "+4 / 6 / 8 / 10%"],
+    ["Wightstorm Rapture", "Capacitor recharge time", "-4 / 6 / 8 / 10%"],
+    ["Wightstorm Sunyata", "Module heat damage", "-8 / 12 / 16 / 20%"],
+    ["Wightstorm Vitarka", "Energy turret damage", "+4 / 6 / 8 / 10%"]
   ],
 
   "challenges": [
@@ -251,6 +261,7 @@
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
-    ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"]
+    ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"],
+    ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"]
   ]
 }
