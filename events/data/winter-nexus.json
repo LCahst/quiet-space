@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
+  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for data sites, ice mining and the low-sec and null-sec sites", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -55,10 +55,14 @@
       "name": "Yoiul LAD hunt", "sub": "13 InterBus Yoiul LADs roam every storm, moving between stations, planets and moons",
       "rows": [
         ["Finding them", "Combat probes are the quick way; the directional scanner works too. All 13 kinds are in every storm, so you never have to leave high-sec."],
-        ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive. Fit a <b>warp scrambler</b> to hold it, then shoot it."],
+        ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive, and you can't lock one while it's entering warp. One got away from us like that. Fit a <b>warp scrambler</b> to hold it."],
+        ["Killing them", "Easy once it's held. They don't shoot back, there are no other NPCs with them, and ours died after about 4,800 damage."],
         ["Why", "Every LAD is guaranteed to drop <b>Verity Cryo Tech</b>, of the kind that fits that storm's space (high-sec, low-sec or null-sec)."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
-        ["Ships and fits", null]
+        ["Ships", "Something fast to lock, with a probe launcher for combat probes and a warp scrambler. We used the Jackdaw below."]
+      ],
+      "fits": [
+        {"name":"Jackdaw, probes and a scrambler","where":"High-sec Yoiul LAD hunting, solo","verdict":"A very easy kill once it's held.","notes":"An Expanded Probe Launcher with combat probes finds the LAD quickly, and the Warp Scrambler holds it. It didn't shoot back and there were no other NPCs around. The Power-Drainer died to six volleys of Scourge Fury light missiles in about half a minute, roughly 4,800 damage.","eft":"[Jackdaw, AN]\n[Empty Low slot]\nBallistic Control System II\nBallistic Control System II\n\nWarp Scrambler II\nGistum C-Type Medium Shield Booster\nRepublic Fleet Small Cap Battery\nMultispectrum Shield Hardener II\n1MN Afterburner II\n\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nSisters Expanded Probe Launcher\n\nSmall Warhead Calefaction Catalyst II\nSmall EM Shield Reinforcer I\nSmall EM Shield Reinforcer I\n\nSisters Combat Scanner Probe x8"}
       ],
       "pays": "The Power-Drainer we caught in high-sec dropped a <b>Cryostorm Clarifier</b>, the Cryo Tech for the high-sec combat site, and a Power-Drainer Display, a keepsake named after it. What the other twelve drop, and whether the kind of Cryo Tech varies: <span class=\"tbd\">TBD</span>", "paysUnit": "what else they drop"
     }
