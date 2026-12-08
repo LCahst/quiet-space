@@ -33,7 +33,7 @@
     {
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
       "rows": [
-        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
+        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. Every one we've found has been level 4 difficulty to scan down. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
         ["What happens", "Hack the container with a Data Analyzer. There's one container and often several pilots after it: at our first high-sec site two other explorers were already there and had it open before we could, so be quick. The hack itself is short."],
         ["Ships", "Any exploration ship with a Data Analyzer. We used a Buzzard with a Data Analyzer II. Fits: <span class=\"tbd\">TBD</span>"],
         ["With Cryo Tech", "A second container sits about 30 km from the first as a <b>Scrambled Signaling Relay</b>, and neither a Data nor a Relic Analyzer works on it. The site's optional objective is to deposit a <b>Cryostatic Estimator</b> in the <b>Sansha's Stormfield Projector</b> beside it, which opens like a cargo container. We watched another pilot do that, and the relay became a <b>Hackable Signaling Relay</b> to hack for more loot. Without the item there's nothing to do at the projector."]
