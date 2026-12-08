@@ -106,12 +106,19 @@
 
   $("stormList").innerHTML = wn.storm.map(s => `<li>${s}</li>`).join("");
 
+  // a fit, folded away until it's opened: our verdict, notes, and the fit in the game's import format with a copy button
+  const fitBox = f => `<details class="fit"><summary><b>${EV.esc(f.name)}</b> <span class="muted">· ${EV.esc(f.where)} · ${EV.esc(f.verdict)}</span></summary><p>${EV.esc(f.notes)}</p><pre>${EV.esc(f.eft)}</pre><button type="button" class="copyfit">Copy fit</button> <span class="muted">Paste it in game with Fitting, Import from clipboard.</span></details>`;
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
-    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}</div></div>`).join("");
+    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits we've flown</dt><dd>${a.fits.map(fitBox).join("")}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}</div></div>`).join("");
 
   const four = (v, low) => v.map(x => x == null ? "–" : low && x === Math.min(...v.filter(y => y != null)) ? `<b>${x}</b>` : x).join(" / ");
   $("npcTable").innerHTML = `<thead><tr><th>Ship</th><th>Electronic warfare</th><th class="num">Bounty</th><th class="num">Damage dealt<small>% of its damage</small></th><th class="num">Shield resists<small>%</small></th><th class="num">Armor resists<small>%</small></th></tr></thead><tbody>` +
     wn.npcs.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td><td class="num">${four(dmg)}</td><td class="num">${four(sh, true)}</td><td class="num">${four(ar, true)}</td></tr>`).join("") + `</tbody>`;
+
+  $("acts").addEventListener("click", ev => {
+    const b = ev.target.closest("button.copyfit"); if (!b) return;
+    navigator.clipboard.writeText(b.closest("details").querySelector("pre").textContent).then(() => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy fit"; }, 1500); }, () => { b.textContent = "Couldn't copy: select the text instead"; });
+  });
 
   // ----- reward track -----
   const big = wn.challenges.filter(c => c[2] >= 50), perRun = big[0][2];

@@ -115,4 +115,13 @@ footer p{max-width:none;margin:0 0 6px}
 .t tr.top td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 /* four activity cards: two by two, so no card is left alone on a row */
 .acts.acts2{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}
+/* a ship fit that opens on a click */
+details.fit{border:1px solid var(--line);border-radius:4px;background:var(--panel2);margin:4px 0;padding:0 10px}
+details.fit summary{cursor:pointer;padding:6px 0}
+details.fit summary:hover b{color:#fff}
+details.fit[open]{padding-bottom:10px}
+details.fit p{margin:4px 0 8px;max-width:none}
+details.fit pre{margin:0 0 8px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:.85rem;line-height:1.4;overflow-x:auto;white-space:pre}
+button.copyfit{font:inherit;font-family:var(--cond);color:var(--ink);background:#1e3350;border:1px solid var(--accent);border-radius:3px;padding:3px 10px;cursor:pointer}
+button.copyfit:hover{color:#fff}
 h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--accent)}
