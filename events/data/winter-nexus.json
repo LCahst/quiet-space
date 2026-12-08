@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
+  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "the low-sec and null-sec Cryo Tech item names", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -51,7 +51,7 @@
         ["What happens", "Mine the ice, then trade it at the <b>ORE Volatile Ice Processor</b> in the site for ORE Salvage Packages."],
         ["Ice per package", null],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
-        ["With Cryo Tech", "Hand it in with the ice at the same processor for extra recipes that give an enhanced ORE Cache."]
+        ["With Cryo Tech", "Hand it in with the ice at the same processor for extra recipes that give an enhanced ORE Cache. In high-sec the item is a <b>Cryograph Diffractor</b>; a Yoiul LAD dropped one for us."]
       ],
       "pays": null, "paysUnit": "Cryonic Components per package"
     },
@@ -68,7 +68,7 @@
       "fits": [
         {"name":"Jackdaw, probes and a scrambler","where":"High-sec Yoiul LAD hunting, solo","verdict":"A very easy kill once it's held.","notes":"An Expanded Probe Launcher with combat probes finds the LAD quickly, and the Warp Scrambler holds it. It didn't shoot back and there were no other NPCs around. The Power-Drainer died to six volleys of Scourge Fury light missiles in about half a minute, roughly 4,800 damage.","eft":"[Jackdaw, Jackdaw Winter Nexus]\n[Empty Low slot]\nBallistic Control System II\nBallistic Control System II\n\nWarp Scrambler II\nGistum C-Type Medium Shield Booster\nRepublic Fleet Small Cap Battery\nMultispectrum Shield Hardener II\n1MN Afterburner II\n\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nSisters Expanded Probe Launcher\n\nSmall Warhead Calefaction Catalyst II\nSmall EM Shield Reinforcer I\nSmall EM Shield Reinforcer I\n\nSisters Combat Scanner Probe x8"}
       ],
-      "pays": "The Power-Drainer we caught in high-sec dropped a <b>Cryostorm Clarifier</b>, the Cryo Tech for the high-sec combat site, and a Power-Drainer Display, a keepsake named after it. What the other twelve drop, and whether the kind of Cryo Tech varies: <span class=\"tbd\">TBD</span>", "paysUnit": "what else they drop"
+      "pays": "One piece of Cryo Tech each, and which kind varies. In high-sec our Power-Drainer dropped a <b>Cryostorm Clarifier</b> (for the combat site) with a Power-Drainer Display, a keepsake named after it; our Water-Sucker dropped only a <b>Cryograph Diffractor</b> (for the ice field). What the other eleven drop: <span class=\"tbd\">TBD</span>", "paysUnit": "what else they drop"
     }
   ],
 
