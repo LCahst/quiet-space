@@ -250,7 +250,7 @@
     ["Yoiul Festival Booster Crate", "Two randomly selected Yoiul Festival boosters", "Login days 15, 28 and 29; reward track at 250 and 600; store, 75 Cryonic Components"],
     ["Historic Yoiul Festival SKIN Crate", "A randomly selected SKIN from previous Yoiul Festivals", "Login days 11, 26 and 30; reward track at 650"],
     ["Yoiul Festival Brainfreeze Crate", "A randomly selected 'Brainfreeze' cerebral accelerator", "Login day 30; reward track at 1,075; store, 250 Cryonic Components"],
-    ["Sansha Ship Blueprint Crate", "A single-run blueprint for a Sansha's Nation ship; CCP says any of them, up to the Revenant supercarrier", "Reward track at 1,500"]
+    ["Sansha Ship Blueprint Crate", "A single-run blueprint for one Sansha's Nation ship: CCP names the Succubus, Phantasm, Nightmare and Revenant supercarrier", "Reward track at 1,500"]
   ],
 
   "achievements": [
@@ -261,10 +261,11 @@
   ],
   "achievementTitle": "Wightstorm Sovereign",
   "hiddenAchievement": "Cancelling Dinner",
-  "hiddenHow": "We haven't done it ourselves. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> says it comes from finishing a hidden site called <b>DarkCity Processing</b>, which you find by following Yoiul LADs when they warp, most likely only in a storm's centre system. A system with an unfinished one has a Darkcity effect that cuts everyone's scan strength by 10%. Inside are a cruiser and a battleship that keeps launching drones; they killed it in a Sleipnir.",
+  "hiddenHow": "We haven't done it ourselves. CCP's launch post hints that following LADs, not destroying them at once, leads to something. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> says it comes from finishing a hidden site called <b>DarkCity Processing</b>, which you find by following Yoiul LADs when they warp, most likely only in a storm's centre system. A system with an unfinished one has a Darkcity effect that cuts everyone's scan strength by 10%. Inside are a cruiser and a battleship that keeps launching drones; they killed it in a Sleipnir.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
+    ["CCP: Winter Nexus Is Live: Brave the Storms (8 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-is-live-brave-the-storms"],
     ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"],
     ["Erstschlag wiki: Winter Nexus 2026 (low-sec and upgraded combat sites, more fits, the hidden achievement; checked 8 Dec 2026)", "https://wiki.erst.live/shelves/winter-nexus"],
     ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"]
