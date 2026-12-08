@@ -92,6 +92,10 @@
 (async () => {
   const [wn, prices] = await Promise.all([EV.load("winter-nexus"), EV.optional("prices")]);
   const P = name => prices?.items?.[name] || null;
+  // what Jita buyers pay for the two event currencies right now (from the hourly price run); null when unknown
+  const compBuy = P("Cryonic Component")?.buy ?? null, trueBuy = P("True Cryonic Component")?.buy ?? null;
+  const priceTime = prices ? new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "";
+  const range = (lo, hi) => lo === hi ? EV.isk(lo) : `${EV.isk(lo)} to ${EV.isk(hi)}`;
   const $ = id => document.getElementById(id);
   const TBD = `<span class="tbd">TBD</span>`;
 
@@ -113,7 +117,7 @@
   // a fit, folded away until it's opened: our verdict, notes, and the fit in the game's import format with a copy button
   const fitBox = f => `<details class="fit"><summary><b>${EV.esc(f.name)}</b> <span class="muted">· ${EV.esc(f.where)} · ${EV.esc(f.verdict)}</span></summary><p>${EV.esc(f.notes)}</p><pre>${EV.esc(f.eft)}</pre><button type="button" class="copyfit">Copy fit</button> <span class="muted">Paste it in game with Fitting, Import from clipboard.</span></details>`;
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
-    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits</dt><dd>${a.fits.map(fitBox).join("")}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}</div></div>`).join("");
+    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits</dt><dd>${a.fits.map(fitBox).join("")}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}${a.components && compBuy ? ` <span class="worth">At the Jita buy price of ${EV.isk(compBuy)} a Component, the Components alone are worth about <b>${range(Math.min(...a.components) * compBuy, Math.max(...a.components) * compBuy)} ISK</b>.</span>` : ""}</div></div>`).join("");
 
   // each enemy in plain words first (what it mostly deals, what each layer is weakest to), with the numbers underneath
   const TYPES = ["EM", "thermal", "kinetic", "explosive"];
@@ -147,7 +151,7 @@
   $("trackB").innerHTML = trackTable(wn.track.slice(half));
   const sum = re => wn.track.reduce((a, [, r]) => { const m = r.match(re); return a + (m ? +m[1].replace(/,/g, "") : 0); }, 0);
   const trackC = sum(/^([\d,]+) × Cryonic Component/), trackT = sum(/^([\d,]+) × True Cryonic Component/), trackSp = sum(/^([\d,]+) Skill Points/);
-  $("trackNote").innerHTML = `In total the track gives ${EV.num(trackC)} Cryonic Components, ${EV.num(trackT)} True Cryonic Components and ${EV.num(trackSp)} skill points, besides the SKINs and crates. The last reward is a single-run blueprint for a Sansha's Nation ship.`;
+  $("trackNote").innerHTML = `In total the track gives ${EV.num(trackC)} Cryonic Components, ${EV.num(trackT)} True Cryonic Components and ${EV.num(trackSp)} skill points, besides the SKINs and crates. The last reward is a single-run blueprint for a Sansha's Nation ship.${compBuy && trueBuy ? ` Sold at Jita's buy prices, the track's Components come to about ${EV.isk(trackC * compBuy + trackT * trueBuy)} ISK.` : ""}`;
 
   // ----- daily login -----
   const T = wn.loginTotals, day0 = new Date(wn.start.slice(0, 10) + "T00:00:00Z"), big23 = 22;
@@ -164,27 +168,28 @@
 
   // ----- store -----
   const k = wn.trueToRegular;
-  $("storeIntro").innerHTML = `The item traders of past years are gone. The event store is a <b>Nexus FreeNet</b> tab in the normal Loyalty Point Store window, at DED stations and empire navy stations (we used ${EV.esc(wn.storeStation)}). Nothing costs LP or ISK: you pay in <b>Cryonic Components</b>, from regular event content, and <b>True Cryonic Components</b>, which only come from content upgraded with Cryo Tech. One True Cryonic Component can be swapped for ${k} Cryonic Components, but not the other way. Every module, rig and ship here is a <b>single-run blueprint copy</b>, so it still has to be built.`;
+  $("storeIntro").innerHTML = `The item traders of past years are gone. The event store is a <b>Nexus FreeNet</b> tab in the normal Loyalty Point Store window, at DED stations and empire navy stations (we used ${EV.esc(wn.storeStation)}). Nothing costs LP or ISK: you pay in <b>Cryonic Components</b>, from regular event content, and <b>True Cryonic Components</b>, which only come from content upgraded with Cryo Tech. One True Cryonic Component can be swapped for ${k} Cryonic Components, but not the other way. Every module, rig and ship here is a <b>single-run blueprint copy</b>, so it still has to be built.${compBuy || trueBuy ? ` Both Components can also be sold: Jita buyers are paying <b>${EV.isk(compBuy)} ISK</b> for a Cryonic Component and <b>${EV.isk(trueBuy)} ISK</b> for a True one (${priceTime}, refreshed hourly).` : ""}`;
   let sort = "cost"; // cheapest first by default; the headers switch to name or ISK per Component
   function storeTable(cur, unit) {
+    const each = cur === "t" ? trueBuy : compBuy; // what one unit of this table's currency sells for
     const rows = wn.store.filter(s => s.cur === cur).map(s => {
       const p = P(s.price), dead = !p || (p.buy == null && p.sell == null && !p.traded30d);
       return { ...s, buy: p?.buy ?? null, sell: p?.sell ?? null, thin: p?.thin, dead, per: !s.bp && p?.buy != null && !p.thin ? p.buy / s.cost : null };
     });
     rows.sort((a, b) => sort === "value" ? (b.per ?? -1) - (a.per ?? -1) : sort === "name" ? a.g.localeCompare(b.g) || a.n.localeCompare(b.n) : a.cost - b.cost || a.n.localeCompare(b.n));
     const th = (key, label, cls = "") => `<th class="${cls}"><button type="button" data-sort="${key}">${label}${sort === key ? " ▾" : ""}</button></th>`;
-    return `<thead><tr>${th("name", "Item")}${th("cost", unit, "num")}<th class="num">Jita buy<small>built item, for blueprints</small></th><th class="num">Jita sell</th>${th("value", "ISK per Component", "num")}</tr></thead><tbody>` +
-      rows.map(r => `<tr><td>${EV.esc(r.n)}<br><span class="muted">${EV.esc(r.g)}${r.thin && !r.dead ? " · rarely traded" : ""}${r.dead ? " · no market data yet" : ""}</span></td><td class="num">${EV.num(r.cost)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.buy)}</span>` : EV.isk(r.buy)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.sell)}</span>` : EV.isk(r.sell)}</td><td class="num">${r.bp ? "–" : `<b>${EV.isk(r.per)}</b>`}</td></tr>`).join("") + `</tbody>`;
+    return `<thead><tr>${th("name", "Item")}${th("cost", `${unit}<small>and what they'd sell for</small>`, "num")}<th class="num">Jita buy<small>built item, for blueprints</small></th><th class="num">Jita sell</th>${th("value", "ISK per Component", "num")}</tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${EV.esc(r.n)}<br><span class="muted">${EV.esc(r.g)}${r.thin && !r.dead ? " · rarely traded" : ""}${r.dead ? " · no market data yet" : ""}</span></td><td class="num">${EV.num(r.cost)}${each ? `<br><span class="muted">≈ ${EV.isk(r.cost * each)}</span>` : ""}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.buy)}</span>` : EV.isk(r.buy)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.sell)}</span>` : EV.isk(r.sell)}</td><td class="num">${r.bp ? "–" : r.per != null && each ? `<b class="${r.per > each ? "good" : "bad"}">${EV.isk(r.per)}</b>` : `<b>${EV.isk(r.per)}</b>`}</td></tr>`).join("") + `</tbody>`;
   }
   function renderStore() {
     $("storeC").innerHTML = storeTable("c", "Cryonic");
     $("storeT").innerHTML = storeTable("t", "True Cryonic") +
-      `<tbody><tr><td>${k} × Cryonic Component<br><span class="muted">Swap down, one way only</span></td><td class="num">1</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr></tbody>`;
+      `<tbody><tr><td>${k} × Cryonic Component<br><span class="muted">Swap down, one way only${compBuy && trueBuy ? ` · ${k} Cryonic sell for about ${EV.isk(k * compBuy)}, one True for about ${EV.isk(trueBuy)}` : ""}</span></td><td class="num">1</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr></tbody>`;
   }
   for (const id of ["storeC", "storeT"]) $(id).addEventListener("click", ev => { const b = ev.target.closest("button[data-sort]"); if (b) { sort = b.dataset.sort; renderStore(); } });
   renderStore();
   const maxC = trackC + trackT * k;
-  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}ISK per Component uses the Jita buy price (what you'd get selling now) and is only worked out for things you can sell as they are. For blueprints the prices shown are for the finished item; what it costs to build is ${TBD}, so they aren't profit. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites.`;
+  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}Under each cost is what that many Components would fetch if you sold them to Jita buyers instead. ISK per Component uses the item's Jita buy price (what you'd get selling it now) and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Component prices are new and thinly traded, so expect them to move. For blueprints the prices shown are for the finished item; what it costs to build is ${TBD}, so they aren't profit. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites.`;
 
   $("crateTable").innerHTML = `<thead><tr><th>Crate</th><th>Gives</th><th>Where you get it</th></tr></thead><tbody>` +
     wn.crates.map(([n, g, w]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(g)}</td><td>${EV.esc(w)}</td></tr>`).join("") + `</tbody>`;
