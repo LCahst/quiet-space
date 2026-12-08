@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, LADs and the low-sec and null-sec sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
+  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -54,12 +54,13 @@
     {
       "name": "Yoiul LAD hunt", "sub": "13 InterBus Yoiul LADs roam every storm, moving between stations, planets and moons",
       "rows": [
-        ["Finding them", "Combat probes or the directional scanner. All 13 kinds are in every storm, so you never have to leave high-sec."],
+        ["Finding them", "Combat probes are the quick way; the directional scanner works too. All 13 kinds are in every storm, so you never have to leave high-sec."],
+        ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive. Fit a <b>warp scrambler</b> to hold it, then shoot it."],
         ["Why", "Every LAD is guaranteed to drop <b>Verity Cryo Tech</b>, of the kind that fits that storm's space (high-sec, low-sec or null-sec)."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
         ["Ships and fits", null]
       ],
-      "pays": null, "paysUnit": "what else they drop"
+      "pays": "The Power-Drainer we caught in high-sec dropped a <b>Cryostorm Clarifier</b>, the Cryo Tech for the high-sec combat site, and a Power-Drainer Display, a keepsake named after it. What the other twelve drop, and whether the kind of Cryo Tech varies: <span class=\"tbd\">TBD</span>", "paysUnit": "what else they drop"
     }
   ],
 
