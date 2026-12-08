@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what the data sites, ice trades, LADs and the low-sec and null-sec combat sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier", "blueprint build costs"],
+  "tbd": ["what the data sites, ice trades, LADs and the low-sec and null-sec combat sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -33,17 +33,17 @@
     {
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
       "rows": [
-        ["Sites", "The containers are called <b>Communications Relay</b>, <b>Strategic Node</b> and <b>Cryptographic Array</b>."],
-        ["What happens", "Hack the container with a Data Analyzer."],
+        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
+        ["What happens", "Hack the container with a Data Analyzer. There's one container and several pilots after it: when we got to a high-sec site two other explorers were already there, and they had it open before we could. Be quick."],
         ["Ships and fits", null],
-        ["With Cryo Tech", "Use it in the <b>Sansha's Stormfield Projector</b> to clear the storm interference from an extra container you can then hack for more loot."]
+        ["With Cryo Tech", "The site's optional objective asks for a <b>Cryostatic Estimator</b>, deposited in the <b>Sansha's Stormfield Projector</b>. We watched another pilot do it: a second container, a <b>Hackable Signaling Relay</b>, appeared next to the projector, about 40 km from the first, to hack for more loot."]
       ],
       "pays": null, "paysUnit": "Cryonic Components per container"
     },
     {
       "name": "Ice mining", "sub": "Volatile Ice Fields in storm systems; small and medium mining and hauling ships only",
       "rows": [
-        ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined."],
+        ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined. The high-sec field is listed in the probe scanner as a Fading Volatile Ice Field, an ore site you can warp to without probes."],
         ["What happens", "Mine the ice, then trade it at the <b>ORE Volatile Ice Processor</b> in the site for ORE Salvage Packages."],
         ["Ice per package", null],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
