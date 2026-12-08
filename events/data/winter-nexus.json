@@ -19,7 +19,7 @@
       "name": "Combat sites", "sub": "Wightstorm combat anomalies, found in storm systems and listed in the Agency",
       "rows": [
         ["Sites", "<b>Wightstorm Forward Base</b> in high-sec (easiest), <b>Wightstorm Transit Site</b> in null-sec (medium), <b>Wightstorm Muster Point</b> in low-sec (hardest, best rewards)."],
-        ["What happens", "Take the acceleration gate. In the high-sec site we met one wave of six (two Daunting Frostwights that warp scramble, three Hailburst Frostwights that web, and a Hailburst Stormwight battlecruiser), then the boss, a <b>Direwight Stormlord</b> battleship."],
+        ["What happens", "Take the acceleration gate. In the high-sec site we met one wave of six (two Daunting Frostwights, three Hailburst Frostwights and a Hailburst Stormwight battlecruiser), then the boss, a <b>Direwight Stormlord</b> battleship."],
         ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can. We ran the high-sec site solo in a Hurricane Fleet Issue in about 12 minutes."],
         ["Fits", null],
         ["Challenges", "One high-sec run counted as 1 Stormlord and 6 ships: the boss doesn't count toward the 50-ship challenge."],
@@ -60,12 +60,12 @@
     }
   ],
 
-  "npcsNote": "High-sec Wightstorm Forward Base, read from each ship's Attributes tab in game. [name, kind, bounty, damage dealt EM/thermal/kinetic/explosive %, shield resists, armor resists]",
+  "npcsNote": "High-sec Wightstorm Forward Base, read from each ship's Attributes tab in game. [name, class, electronic warfare (null = none seen), bounty, damage dealt EM/thermal/kinetic/explosive %, shield resists, armor resists]",
   "npcs": [
-    ["Sansha's Daunting Frostwight", "Frigate · warp scrambles", 50000, [45, 30, null, 24], [39, 51, 64, 70], [58, 45, 37, 60]],
-    ["Sansha's Hailburst Frostwight", "Frigate · webs", 50000, [40, 27, 34, null], [39, 51, 64, 70], [58, 45, 37, 32]],
-    ["Sansha's Hailburst Stormwight", "Battlecruiser", 250000, [38, 25, 18, 18], [55, 64, 73, 78], [58, 45, 37, 32]],
-    ["Sansha's Direwight Stormlord", "Battleship · the boss", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
+    ["Sansha's Daunting Frostwight", "Frigate", "Warp scrambler", 50000, [45, 30, null, 24], [39, 51, 64, 70], [58, 45, 37, 60]],
+    ["Sansha's Hailburst Frostwight", "Frigate", "Stasis webifier", 50000, [40, 27, 34, null], [39, 51, 64, 70], [58, 45, 37, 32]],
+    ["Sansha's Hailburst Stormwight", "Battlecruiser", null, 250000, [38, 25, 18, 18], [55, 64, 73, 78], [58, 45, 37, 32]],
+    ["Sansha's Direwight Stormlord", "Battleship, the boss", "Warp scrambler and stasis webifier", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
   ],
 
   "challenges": [
