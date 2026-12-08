@@ -49,10 +49,10 @@
   <h2 id="turnin">Turning in</h2>
   <ol class="steps" id="steps"></ol>
   <div class="tablewrap"><table class="t" id="payTable"></table></div>
-  <p class="note">The LP is paid per 100 items, so a 450-item trade leaves part of an LP block unpaid. Trading in multiples of 900 (two tokens at a time) loses nothing. The LP for expedition and cache items goes to the empire's navy; for intel, to its faction warfare militia.</p>
+  <p class="note">The LP is paid per 100 items, so a 450-item trade leaves part of an LP block unpaid. Trading in multiples of 900 (two tokens at a time) loses nothing. The LP for expedition and cache items goes to the empire's navy; for intel, to its faction warfare militia. Since 7 December, handing in Strategic Intel also gives a booster crate on top of the token; CCP added it so intel gets handed in sooner, as the boosters lose value near their expiry date.</p>
 
   <h2 id="worth">Turn in or sell?</h2>
-  <p>What each item is worth if you sell it at Jita now, against what turning it in pays: the ISK and LP for the item plus a 450th of a token at its Jita price. Set what an LP is worth to you; 800 ISK is a cautious figure for empire navy LP.</p>
+  <p>What each item is worth if you sell it at Jita now, against what turning it in pays: the ISK and LP for the item plus a 450th of a token at its Jita price. Set what an LP is worth to you; 800 ISK is a cautious figure for empire navy LP. The booster crate that intel turn-ins have given since 7 December isn't counted, so intel is worth a little more to turn in than shown.</p>
   <form class="controls" onsubmit="return false"><label>Your ISK per LP<input type="number" id="lpValue" value="800" min="0" step="50"></label></form>
   <div class="tablewrap"><table class="t" id="worthTable"></table></div>
   <p class="note" id="worthNote"></p>
@@ -140,7 +140,7 @@
       fact("General", EV.esc(e.general)) +
       fact("LP goes to", `${EV.esc(e.navy)} (expedition, cache) · ${EV.esc(e.militia)} (intel)`);
 
-    const rew = a => `<div class="pay">Pays <b>${EV.num(R[a].iskPerItem)} ISK</b> and <b>${EV.num(R[a].lpPer100 / 100)} LP</b> per item, plus 1 ${EV.esc(e.token)} per ${N} items.</div>`;
+    const rew = (a, extra = "") => `<div class="pay">Pays <b>${EV.num(R[a].iskPerItem)} ISK</b> and <b>${EV.num(R[a].lpPer100 / 100)} LP</b> per item, plus 1 ${EV.esc(e.token)} per ${N} items.${extra}</div>`;
     const cacheHow = key === "gallente"
       ? `The Federation has no Drifter technology, so Gallente pilots hack <b>Rogue Fabricated Cache</b> sites instead (Rogue Hoard, Stockpile and Trove containers) with a Relic Analyzer.`
       : `Three containers wait inside; you can hack only one, and the other two explode. Hack the <b>${EV.esc(e.cacheContainer)}</b> with a Relic Analyzer to get ${EV.esc(e.name)} items.`;
@@ -158,7 +158,8 @@
       <div class="act"><h3>Faction warfare intel</h3><p class="sub">Enemy-held complexes · bring <b>${EV.esc(e.items.intel)}</b> to ${EV.esc(e.warHq)}</p><dl>
         <dt>Where</dt><dd>Faction warfare complexes held by the ${EV.esc(rv.state)}. Kill the ${EV.esc(e.enemyNavy)} NPCs defending them; they drop the intel.</dd>
         <dt>Enlisting</dt><dd>Not required, but recommended: unenlisted pilots get a <b>suspect timer</b> on entering a complex, so anyone can shoot them. See our <a href="../fw-guide.html">faction warfare guide</a> and the live <a href="../fw.html">warzone map</a>.</dd>
-        <dt>Ships</dt><dd>Whatever the complex allows: each complex size has its own ship limit.</dd></dl>${rew("intel")}</div>`;
+        <dt>Ships</dt><dd>Whatever the complex allows: each complex size has its own ship limit.</dd>
+        <dt>Since 7 December</dt><dd>The complex NPCs can drop a rare <b>jackpot of up to 900 intel items</b>; cruisers and battlecruisers are more likely to than frigates. CCP says intel drops have about doubled on average.</dd></dl>${rew("intel", ` Since 7 December an intel turn-in also gives a <b>booster crate</b> with the token.`)}</div>`;
 
     document.getElementById("steps").innerHTML = [
       `In the Opportunities window, open the objective (for example "Deliver ${EV.esc(e.items.expedition)} in ${EV.esc(e.warHq)}") and click <b>Participate now</b>. Do it once for each objective you'll hand items in for.`,
