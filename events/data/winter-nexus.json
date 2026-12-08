@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for data sites, ice mining and the low-sec and null-sec sites", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
+  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -35,8 +35,12 @@
       "rows": [
         ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. Every one we've found has been level 4 difficulty to scan down. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
         ["What happens", "Hack the container with a Data Analyzer. There's one container and often several pilots after it: at our first high-sec site two other explorers were already there and had it open before we could, so be quick. The hack itself is short."],
-        ["Ships", "Any exploration ship with a Data Analyzer. We used a Buzzard with a Data Analyzer II. Fits: <span class=\"tbd\">TBD</span>"],
+        ["Ships", "Any exploration ship with a Data Analyzer. One with extra mid slots is nice: they take scan strength modules, and more scan strength gets the level 4 sites scanned down faster. A budget fit and a tech 2 one are below."],
         ["With Cryo Tech", "A second container sits about 30 km from the first as a <b>Scrambled Signaling Relay</b>, and neither a Data nor a Relic Analyzer works on it. The site's optional objective is to deposit a <b>Cryostatic Estimator</b> in the <b>Sansha's Stormfield Projector</b> beside it, which opens like a cargo container. We watched another pilot do that, and the relay became a <b>Hackable Signaling Relay</b> to hack for more loot. Without the item there's nothing to do at the projector."]
+      ],
+      "fits": [
+        {"name":"Heron, budget explorer","where":"Data sites, any security band","verdict":"Cheap, and scans well enough for the level 4 sites.","notes":"A cheap tech 1 scanning frigate. Its extra mid slots are the point: two Scan Rangefinding Arrays, with two Gravity Capacitor rigs, add the scan strength that gets a level 4 signature scanned down faster. A Data Analyzer I does the hack.","eft":"[Heron, *iBeast-HiSec,LowSec,NullSec Scan-Heron]\nInertial Stabilizers II\nMicro Auxiliary Power Core I\n\n5MN Quad LiF Restrained Microwarpdrive\nMedium Azeotropic Restrained Shield Extender\nScan Rangefinding Array I\nScan Rangefinding Array I\nData Analyzer I\n\n[Empty High slot]\n[Empty High slot]\nCore Probe Launcher I\n\nSmall Gravity Capacitor Upgrade I\nSmall Gravity Capacitor Upgrade I\n\nHornet I x7\n\nCore Scanner Probe I x16"},
+        {"name":"Buzzard, tech 2 explorer","where":"Data sites, any security band","verdict":"The more expensive version: cloaked, nullified and a better hacker.","notes":"The same idea in a covert ops frigate: two Scan Rangefinding Array IIs for scan strength, a Data Analyzer II, a Covert Ops Cloak to travel and wait unseen, and an Interdiction Nullifier for null-sec bubbles. We ran our high-sec data site in a Buzzard.","eft":"[Buzzard, *Simulated Buzzard Fitting]\nInertial Stabilizers II\nMicro Auxiliary Power Core I\nInertial Stabilizers II\n\nData Analyzer II\nScan Rangefinding Array II\nScan Rangefinding Array II\nSensor Booster II\n5MN Y-T8 Compact Microwarpdrive\n\nSisters Core Probe Launcher\nCovert Ops Cloaking Device II\nCompact Interdiction Nullifier\n\nSmall Low Friction Nozzle Joints II\nSmall Low Friction Nozzle Joints II\n\nSisters Core Scanner Probe x16\nTargeting Range Script x1\nECCM Script x1"}
       ],
       "pays": "The loot is random. Our one hacked Communications Relay in high-sec held <b>8 Cryonic Components</b>, a Nation Stormhive Shard, 200 fireworks, two boosters, a Vexor Aurora Universalis SKIN and some ordinary data-site parts; the game valued it at 2.79m ISK. The bonus container, and low-sec and null-sec sites: <span class=\"tbd\">TBD</span>", "paysUnit": "Cryonic Components per container"
     },
