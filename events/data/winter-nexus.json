@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what the data sites, ice trades, LADs and the low-sec and null-sec combat sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
+  "tbd": ["what ice trades, LADs and the low-sec and null-sec sites pay", "ship fits for everything but the high-sec combat site", "the Cryo Tech item names besides the Cryostorm Clarifier and Cryostatic Estimator", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -34,11 +34,11 @@
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
       "rows": [
         ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. The challenge also counts Strategic Nodes and Cryptographic Arrays, the containers of the other two kinds of site."],
-        ["What happens", "Hack the container with a Data Analyzer. There's one container and several pilots after it: when we got to a high-sec site two other explorers were already there, and they had it open before we could. Be quick."],
-        ["Ships and fits", null],
-        ["With Cryo Tech", "The site's optional objective asks for a <b>Cryostatic Estimator</b>, deposited in the <b>Sansha's Stormfield Projector</b>. We watched another pilot do it: a second container, a <b>Hackable Signaling Relay</b>, appeared next to the projector, about 40 km from the first, to hack for more loot."]
+        ["What happens", "Hack the container with a Data Analyzer. There's one container and often several pilots after it: at our first high-sec site two other explorers were already there and had it open before we could, so be quick. The hack itself is short."],
+        ["Ships", "Any exploration ship with a Data Analyzer. We used a Buzzard with a Data Analyzer II. Fits: <span class=\"tbd\">TBD</span>"],
+        ["With Cryo Tech", "A second container sits about 30 km from the first as a <b>Scrambled Signaling Relay</b>, and neither a Data nor a Relic Analyzer works on it. The site's optional objective is to deposit a <b>Cryostatic Estimator</b> in the <b>Sansha's Stormfield Projector</b> beside it, which opens like a cargo container. We watched another pilot do that, and the relay became a <b>Hackable Signaling Relay</b> to hack for more loot. Without the item there's nothing to do at the projector."]
       ],
-      "pays": null, "paysUnit": "Cryonic Components per container"
+      "pays": "The loot is random. Our one hacked Communications Relay in high-sec held <b>8 Cryonic Components</b>, a Nation Stormhive Shard, 200 fireworks, two boosters, a Vexor Aurora Universalis SKIN and some ordinary data-site parts; the game valued it at 2.79m ISK. The bonus container, and low-sec and null-sec sites: <span class=\"tbd\">TBD</span>", "paysUnit": "Cryonic Components per container"
     },
     {
       "name": "Ice mining", "sub": "Volatile Ice Fields in storm systems; small and medium mining and hauling ships only",
