@@ -44,6 +44,9 @@
   <h2 id="what">What to do</h2>
   <p>Four activities, each with its own challenge on the reward track. Every one of them can be done in high-sec. <b>Cryo Tech</b> is the new twist: an item you can spend at a site to make it harder and richer.</p>
   <div class="acts acts2" id="acts"></div>
+  <h3 class="sub3">Enemies in the high-sec combat site</h3>
+  <div class="tablewrap"><table class="t" id="npcTable"></table></div>
+  <p class="note">Percentages of the damage they deal, and their resistances, in the order EM / thermal / kinetic / explosive. They deal mostly EM and thermal. The lowest resistance on each layer is in bold: that's the best damage type to use on it. Read from each ship's Attributes tab on 8 December; the low-sec and null-sec ships are <span class="tbd">TBD</span>.</p>
 
   <h2 id="track">Reward track and challenges</h2>
   <p id="trackIntro"></p>
@@ -105,6 +108,10 @@
 
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
     a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}</div></div>`).join("");
+
+  const four = (v, low) => v.map(x => x == null ? "–" : low && x === Math.min(...v.filter(y => y != null)) ? `<b>${x}</b>` : x).join(" / ");
+  $("npcTable").innerHTML = `<thead><tr><th>Ship</th><th class="num">Bounty</th><th class="num">Damage dealt<small>% of its damage</small></th><th class="num">Shield resists<small>%</small></th><th class="num">Armor resists<small>%</small></th></tr></thead><tbody>` +
+    wn.npcs.map(([n, kind, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td class="num">${EV.isk(bounty)}</td><td class="num">${four(dmg)}</td><td class="num">${four(sh, true)}</td><td class="num">${four(ar, true)}</td></tr>`).join("") + `</tbody>`;
 
   // ----- reward track -----
   const big = wn.challenges.filter(c => c[2] >= 50), perRun = big[0][2];

@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["how many Components each site, ice trade and LAD pays", "recommended ship fits", "the Cryo Tech item names", "blueprint build costs"],
+  "tbd": ["what the data sites, ice trades, LADs and the low-sec and null-sec combat sites pay", "recommended ship fits", "the Cryo Tech item names", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -19,12 +19,13 @@
       "name": "Combat sites", "sub": "Wightstorm combat anomalies, found in storm systems and listed in the Agency",
       "rows": [
         ["Sites", "<b>Wightstorm Forward Base</b> in high-sec (easiest), <b>Wightstorm Transit Site</b> in null-sec (medium), <b>Wightstorm Muster Point</b> in low-sec (hardest, best rewards)."],
-        ["What happens", "Sansha's Nation Frostwight frigates, Icewight cruisers and Hailburst Stormwight battlecruisers, then a Stormlord battleship at the end."],
-        ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can."],
+        ["What happens", "Take the acceleration gate. In the high-sec site we met one wave of six (two Daunting Frostwights that warp scramble, three Hailburst Frostwights that web, and a Hailburst Stormwight battlecruiser), then the boss, a <b>Direwight Stormlord</b> battleship."],
+        ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can. We ran the high-sec site solo in a Hurricane Fleet Issue in about 12 minutes."],
         ["Fits", null],
-        ["With Cryo Tech", "Deposit it in the <b>Sansha's Transit Modulator</b> and the gate sends you to a hidden pocket: the same number of hostiles, but stronger, and a tougher Stormlord. This is where True Cryonic Components and most Cryonic modules come from."]
+        ["Challenges", "One high-sec run counted as 1 Stormlord and 6 ships: the boss doesn't count toward the 50-ship challenge."],
+        ["With Cryo Tech", "Deposit it in the <b>Sansha's Transit Modulator</b> <b>before</b> you activate the gate; afterwards it's too late. The gate then sends you to a hidden pocket: the same number of hostiles, but stronger, and a tougher Stormlord. This is where True Cryonic Components and most Cryonic modules come from."]
       ],
-      "pays": null, "paysUnit": "Cryonic Components per site"
+      "pays": "<b>20 Cryonic Components</b> from the Stormlord's wreck in the high-sec site, with snowballs, filaments, Nation Stormhive Shards and a booster (one run; the game valued the loot at 4m ISK), plus 2.5m ISK in bounties. Low-sec, null-sec and upgraded sites: <span class=\"tbd\">TBD</span>", "paysUnit": "Cryonic Components per site"
     },
     {
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
@@ -57,6 +58,14 @@
       ],
       "pays": null, "paysUnit": "what else they drop"
     }
+  ],
+
+  "npcsNote": "High-sec Wightstorm Forward Base, read from each ship's Attributes tab in game. [name, kind, bounty, damage dealt EM/thermal/kinetic/explosive %, shield resists, armor resists]",
+  "npcs": [
+    ["Sansha's Daunting Frostwight", "Frigate · warp scrambles", 50000, [45, 30, null, 24], [39, 51, 64, 70], [58, 45, 37, 60]],
+    ["Sansha's Hailburst Frostwight", "Frigate · webs", 50000, [40, 27, 34, null], [39, 51, 64, 70], [58, 45, 37, 32]],
+    ["Sansha's Hailburst Stormwight", "Battlecruiser", 250000, [38, 25, 18, 18], [55, 64, 73, 78], [58, 45, 37, 32]],
+    ["Sansha's Direwight Stormlord", "Battleship · the boss", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
   ],
 
   "challenges": [
