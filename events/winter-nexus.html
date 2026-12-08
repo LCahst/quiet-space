@@ -46,7 +46,7 @@
   <div class="acts acts2" id="acts"></div>
   <h3 class="sub3">Enemies in the high-sec combat site</h3>
   <div class="tablewrap"><table class="t" id="npcTable"></table></div>
-  <p class="note">The scramblers and the Stormlord's disruptor stop you warping out, and a scrambler also shuts off a microwarpdrive. The webs slow you down: with all three Hailburst Frostwights on us, our battlecruiser dropped to about 55 m/s. We saw no energy neutralizing, jamming or sensor dampening in the high-sec site. Read from the effect tooltips above the HUD. Percentages of the damage they deal, and their resistances, in the order EM / thermal / kinetic / explosive. They deal mostly EM and thermal. The lowest resistance on each layer is in bold: that's the best damage type to use on it. Read from each ship's Attributes tab on 8 December; the low-sec and null-sec ships are <span class="tbd">TBD</span>.</p>
+  <p class="note">The scramblers and the Stormlord's disruptor stop you warping out, and a scrambler also shuts off a microwarpdrive. The webs slow you down: with all three Hailburst Frostwights on us, our battlecruiser dropped to about 55 m/s. We saw no energy neutralizing, jamming or sensor dampening in the high-sec site. Read from the effect tooltips above the HUD. The numbers under each entry are in the order EM / thermal / kinetic / explosive. "Deals mostly" names its two biggest damage types, so tank those first. These ships are shield tanked, so "weak to" goes by their shield resistances, lowest first: that's the damage to bring. The armor resistances matter much less and are listed for reference. Read from each ship's Attributes tab on 8 December; the low-sec and null-sec ships are <span class="tbd">TBD</span>.</p>
 
   <h2 id="track">Reward track and challenges</h2>
   <p id="trackIntro"></p>
@@ -111,9 +111,16 @@
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
     a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits we've flown</dt><dd>${a.fits.map(fitBox).join("")}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}</div></div>`).join("");
 
-  const four = (v, low) => v.map(x => x == null ? "–" : low && x === Math.min(...v.filter(y => y != null)) ? `<b>${x}</b>` : x).join(" / ");
-  $("npcTable").innerHTML = `<thead><tr><th>Ship</th><th>Electronic warfare</th><th class="num">Bounty</th><th class="num">Damage dealt<small>% of its damage</small></th><th class="num">Shield resists<small>%</small></th><th class="num">Armor resists<small>%</small></th></tr></thead><tbody>` +
-    wn.npcs.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td><td class="num">${four(dmg)}</td><td class="num">${four(sh, true)}</td><td class="num">${four(ar, true)}</td></tr>`).join("") + `</tbody>`;
+  // each enemy in plain words first (what it mostly deals, what each layer is weakest to), with the numbers underneath
+  const TYPES = ["EM", "thermal", "kinetic", "explosive"];
+  const four = v => v.map(x => x == null ? "–" : x).join(" / ");
+  const deals = v => v.map((x, i) => [x ?? 0, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(([, i]) => TYPES[i]).join(" and ");
+  // the two lowest resistances, lowest first
+  const weak = v => v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, i]) => TYPES[i]).join(", then ");
+  const cap = s => s === "EM" ? s : s[0].toUpperCase() + s.slice(1);
+  const cell = (words, v) => `<td><b>${cap(words)}</b><br><span class="muted nowrap">${four(v)}</span></td>`;
+  $("npcTable").innerHTML = `<thead><tr><th>Ship</th><th>Electronic warfare</th><th class="num">Bounty</th><th>Deals mostly<small>% of its damage</small></th><th>Weak to<small>shield, then armor resistances, %</small></th></tr></thead><tbody>` +
+    wn.npcs.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td>${cell(deals(dmg), dmg)}<td><b>${cap(weak(sh))}</b><br><span class="nowrap">Shield ${four(sh)}</span><br><span class="muted nowrap">Armor ${four(ar)}</span></td></tr>`).join("") + `</tbody>`;
 
   $("acts").addEventListener("click", ev => {
     const b = ev.target.closest("button.copyfit"); if (!b) return;
