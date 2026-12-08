@@ -20,7 +20,7 @@
       "rows": [
         ["Sites", "<b>Wightstorm Forward Base</b> in high-sec (easiest), <b>Wightstorm Transit Site</b> in null-sec (medium), <b>Wightstorm Muster Point</b> in low-sec (hardest, best rewards)."],
         ["What happens", "Take the acceleration gate. In the high-sec site we met one wave of six (two Daunting Frostwights, three Hailburst Frostwights and a Hailburst Stormwight battlecruiser), then the boss, a <b>Direwight Stormlord</b> battleship."],
-        ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can. We ran the high-sec site solo in a Hurricane Fleet Issue in about 12 minutes."],
+        ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can. We ran the high-sec site solo in about 12 minutes in an armor-tanked Hurricane Fleet Issue: six 425mm AutoCannon IIs with Hail (about 436 DPS from the guns), a Medium Armor Repairer II, a Reactive Armor Hardener and Warrior II drones."],
         ["Fits", null],
         ["Challenges", "One high-sec run counted as 1 Stormlord and 6 ships: the boss doesn't count toward the 50-ship challenge."],
         ["With Cryo Tech", "Deposit it in the <b>Sansha's Transit Modulator</b> <b>before</b> you activate the gate; afterwards it's too late. The gate then sends you to a hidden pocket: the same number of hostiles, but stronger, and a tougher Stormlord. This is where True Cryonic Components and most Cryonic modules come from."]
@@ -65,7 +65,7 @@
     ["Sansha's Daunting Frostwight", "Frigate", "Warp scrambler", 50000, [45, 30, null, 24], [39, 51, 64, 70], [58, 45, 37, 60]],
     ["Sansha's Hailburst Frostwight", "Frigate", "Stasis webifier", 50000, [40, 27, 34, null], [39, 51, 64, 70], [58, 45, 37, 32]],
     ["Sansha's Hailburst Stormwight", "Battlecruiser", null, 250000, [38, 25, 18, 18], [55, 64, 73, 78], [58, 45, 37, 32]],
-    ["Sansha's Direwight Stormlord", "Battleship, the boss", "Warp scrambler and stasis webifier", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
+    ["Sansha's Direwight Stormlord", "Battleship, the boss", "Warp disruptor and stasis webifier", 2000000, [28, 28, 22, 22], [55, 64, 73, 78], [58, 45, 37, 32]]
   ],
 
   "challenges": [
