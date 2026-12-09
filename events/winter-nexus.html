@@ -148,7 +148,7 @@
     list.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar === "tbd" ? TBD : ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td>${dmg ? cell(deals(dmg), dmg) : blank}${!sh ? blank : `<td><b>${cap(weak(sh))}</b><br><span class="nowrap">Shield ${four(sh)}</span><br><span class="muted nowrap">Armor ${four(ar)}</span></td>`}</tr>`).join("") + `</tbody>`;
   $("npcTable").innerHTML = npcHtml(wn.npcs);
   const dc = wn.darkCity;
-  $("darkcity").innerHTML = `<h3>Hidden site: DarkCity Processing</h3><p class="sub">${EV.esc(dc.sub)}</p><dl>${dc.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v}</dd>`).join("")}</dl><div class="tablewrap"><table class="t">${npcHtml(wn.darkNpcs)}</table></div><p class="note">${dc.note}</p>`;
+  $("darkcity").innerHTML = `<h3>Hidden site: DarkCity Processing</h3><p class="sub">${EV.esc(dc.sub)}</p>${dc.warn ? `<p class="warnbox">${dc.warn}</p>` : ""}<dl>${dc.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v}</dd>`).join("")}</dl><div class="tablewrap"><table class="t">${npcHtml(wn.darkNpcs)}</table></div><p class="note">${dc.note}</p>`;
 
   $("cryoTable").innerHTML = `<thead><tr><th>Item</th><th>Works in</th><th>What it does</th><th class="num">Jita sell</th></tr></thead><tbody>` +
     wn.cryoTech.map(([n, kind, where, what], i, all) => `${i === 0 || all[i - 1][1] !== kind ? `<tr class="grp"><td colspan="4">${EV.esc(kind)} sites</td></tr>` : ""}<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(where)}</td><td>${EV.esc(what)}</td><td class="num">${P(n)?.thin ? `<span class="muted">${EV.isk(P(n)?.sell ?? null)}</span>` : EV.isk(P(n)?.sell ?? null)}</td></tr>`).join("") + `</tbody>`;

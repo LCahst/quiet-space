@@ -109,6 +109,7 @@
   ],
 
   "darkCity": {
+    "warn": "<b>Warning: pure speculation.</b> GRYLA may be the NPC that drops the new <b>True Sansha Reactive Shield Hardener</b>, but nothing confirms it yet. Take this with a grain of salt!",
     "sub": "Where the Yoiul LADs lead. Destroying its GRYLA battleship gives the hidden achievement.",
     "rows": [
       ["1. Find the right system", "Look above your HUD for a <b>DarkCity Interference</b> effect: everyone's core and combat probes are 10% weaker. The site only appears in a system with that effect, most often a storm's centre system."],
