@@ -237,7 +237,7 @@
     wn.achievements.map(([n, t, c]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${t}</td><td>${c}</td></tr>`).join("") + `</tbody>`;
 
   $("sourceList").innerHTML = wn.sources.map(([t, u]) => `<li><a href="${EV.esc(u)}" target="_blank" rel="noopener">${EV.esc(t)}</a></li>`).join("") +
-    `<li>Our own in-game checks on ${EV.date(wn.checked)}: the reward track and its challenges, all 30 login gifts, the achievements, the Nexus FreeNet store, the crate descriptions and the storm effects; two high-sec combat site runs with their combat logs and one upgraded with Cryo Tech; a high-sec data site; ice mining and a salvage package; and six Yoiul LAD kills.</li>`;
+    `<li>Our own in-game checks on ${EV.date(wn.checked)}: the reward track and its challenges, all 30 login gifts, the achievements, the Nexus FreeNet store, the crate descriptions and the storm effects; two high-sec combat site runs with their combat logs and one upgraded with Cryo Tech; a high-sec data site; ice mining, a salvage package and two ORE Faded Caches; and six Yoiul LAD kills.</li>`;
 
   setInterval(() => { const l = $("left"); if (l) l.textContent = EV.until(wn.end); }, 60000);
   EV.footer(`<p>Event facts checked ${EV.date(wn.checked)}.${prices ? ` Prices ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC.` : ""}</p>`);
