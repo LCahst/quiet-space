@@ -53,7 +53,7 @@
         ["What happens", "Mine the ice (the high-sec field we used had 20 asteroids), then fly to the processor in the site, in high-sec an <b>ORE Faded Volatile Ice Processor</b>, and open its Item Trader."],
         ["Hostiles", "Expect light resistance. There were Sansha frigate wrecks in the high-sec field when we got there, so a few frigates can turn up: bring drones or a little tank."],
         ["Worth knowing", "From <a href=\"https://www.youtube.com/watch?v=IzXZLlBNYjo\" target=\"_blank\" rel=\"noopener\">Ashterothi's launch-day show</a>: once the last of the field's original asteroids is mined out, the site's beacon disappears but the ice respawns. Stay inside and you can keep mining where others can only find you with combat probes. Mining crits aren't happening on event ice; a CCP developer in his chat called that unintended, so it may be fixed."],
-        ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500. Open the packages by double-clicking them once you're docked."],
+        ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500. Open the packages by double-clicking them once you're docked. Each processor only takes the ice from its own kind of space: Faded Volatile Ice mined in high-sec can't be traded at a low-sec or null-sec processor, and the same goes the other way."],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Two fits are below: a tanked Skiff and a cheap, fast Endurance."],
         ["With Cryo Tech", "The enhanced cache is the ORE Faded Cache trade above. In high-sec the item is a <b>Cryograph Diffractor</b>; Yoiul LADs drop them, and one came out of our first package. We haven't opened a Faded Cache; a viewer on Ashterothi's show reported Cryonic Sensor Booster and Cryonic X-Large Shield Booster blueprints from two of them."]
       ],
@@ -69,7 +69,7 @@
         ["Finding them", "Turn on <b>InterBus Yoiul LADs</b> in your overview settings so they show up. Combat probes are the quick way; the directional scanner works too. All 13 kinds are in every storm, so you never have to leave high-sec."],
         ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive, and you can't lock one while it's entering warp. One got away from us like that. Fit a <b>warp scrambler</b> or disruptor to hold it. The Erstschlag wiki times their warps at every 30 to 60 seconds, which fits with what I've seen."],
         ["Killing them", "Easy once it's held. They have no weapons and no other NPCs with them. Each has 5,000 hit points (800 shield, 1,800 armor, 2,400 hull) and is weakest to EM, at 10% resistance, then explosive at 28%; kinetic is the worst choice at 55%."],
-        ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site called <b>DarkCity Processing</b>. Destroying the <a href=\"#darkcity\"><b>GRYLA</b></a> battleship there gives the <a href=\"#achievements\">hidden achievement</a>. It's guarded by <a href=\"#darkcity\"><b>LPLUDI</b></a> cruisers, and both ships' stats are in the <a href=\"#darkcity\">DarkCity table</a> below. We haven't found one ourselves yet."],
+        ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site called <b>DarkCity Processing</b>. It only appears in a system with a <b>DarkCity Interference</b> effect above your HUD (10% weaker core and combat probes), so look for that first. Destroying the <a href=\"#darkcity\"><b>GRYLA</b></a> battleship there gives the <a href=\"#achievements\">hidden achievement</a>. It's guarded by <a href=\"#darkcity\"><b>LPLUDI</b></a> cruisers, and both ships' stats are in the <a href=\"#darkcity\">DarkCity table</a> below. We haven't found one ourselves yet."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
         ["Ships", "Something fast to lock, with a probe launcher for combat probes and a warp scrambler. We used the Jackdaw below."]
       ],
@@ -110,7 +110,7 @@
 
   "darkNpcsNote": "The hidden DarkCity Processing site, from the game's data files as published by Hoboleaks (build 3798390). Same columns as npcs. Damage and resistances are worked out from the raw attributes; neither ship has a bounty.",
   "darkNpcs": [
-    ["GRYLA", "Battleship, Nightmare class · 40,000 hit points · 427 DPS", "Stasis webifier, 85% slower (1 km); warp disruptor (15 km); Poki SW-600 webbing drones; repairs shields", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
+    ["GRYLA", "Battleship, Nightmare class · 40,000 hit points · 427 DPS", "Stasis webifier, 85% slower (1 km); warp disruptor (15 km); Poki SW-600 webbing drones, replaced when killed; repairs shields", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
     ["LPLUDI", "Cruiser, Phantasm class · 11,000 hit points · 24 DPS", "Energy neutralizer, 35 GJ every 5 seconds (12 km); target painter (20 km); repairs shields", 0, [58, 42, null, null], [60, 66, 73, 77], [58, 45, 37, 32]]
   ],
 
@@ -120,7 +120,9 @@
     ["Hack into 5 Communications Relays, Strategic Nodes or Cryptographic Arrays", 5, 75],
     ["Trade Volatile Ice at an ORE Volatile Ice Processor for 12 ORE Salvage Packages", 12, 75],
     ["Scan down and destroy 5 Yoiul LADs in Volatile Ice Storms", 5, 75],
-    ["Target Practice: hit any NPC with a snowball (festival introduction, step 1 of 2)", 1, 5]
+    ["Snowballs, step 1: hit any NPC with a snowball", 1, 5],
+    ["Snowballs, step 2: hit another pilot with a snowball (no damage, no aggression; also gives a high-sec Ice Storm filament)", 1, 5],
+    ["Snowballs, step 3: hit the hackable tower in a Wightstorm data site with a snowball", 1, 10]
   ],
 
   "track": [
@@ -322,7 +324,7 @@
   ],
   "achievementTitle": "Wightstorm Sovereign",
   "hiddenAchievement": "Cancelling Dinner",
-  "hiddenHow": "The game's own data gives the requirement: discover a <b>DarkCity Processing</b> site and destroy a <b>GRYLA</b> battleship. CCP's launch post hints at how: follow Yoiul LADs when they warp, don't destroy them at once. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> found theirs that way, most likely only in a storm's centre system. A system with one has a DarkCity Interference effect that cuts everyone's core and combat probe strength by 10%. We haven't done it ourselves; the ships are listed under <a href=\"#what\">What to do</a>.",
+  "hiddenHow": "The game's own data gives the requirement: discover a <b>DarkCity Processing</b> site and destroy a <b>GRYLA</b> battleship. CCP's launch post hints at how: follow Yoiul LADs when they warp, don't destroy them at once. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> found theirs that way, most likely only in a storm's centre system. The site only appears in a system with a <b>DarkCity Interference</b> effect above your HUD, which cuts everyone's core and combat probe strength by 10%; if you see it, start following LADs. We haven't done it ourselves; the ships are listed under <a href=\"#what\">What to do</a>.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
@@ -331,7 +333,9 @@
     ["Erstschlag wiki: Winter Nexus 2026 (low-sec and upgraded combat sites, more fits, the hidden achievement; checked 8 Dec 2026)", "https://wiki.erst.live/shelves/winter-nexus"],
     ["CCP's item data through ESI (every enemy ship's stats, the Cryo Tech and booster descriptions)", "https://developers.eveonline.com/"],
     ["Hoboleaks: game data changes in the Winter Nexus build (the hidden achievement's requirement, the DarkCity ships)", "https://www.hoboleaks.space/Tranquility_3787317-3798390"],
-    ["Ashterothi: EVE Universe Show, launch day (ice field tips, a Faded Cache report)", "https://www.youtube.com/watch?v=IzXZLlBNYjo"],
+    ["Lynne Rankin: Winter Nexus 2026, Everything You Need to Know (5 Dec 2026; ice is only traded in its own kind of space)", "https://www.youtube.com/watch?v=KTZaSlT2IV4"],
+  ["Lynne Rankin: The LADs Lead You Somewhere, Winter Nexus 2026 (8 Dec 2026; snowball steps, Cryonic module overloads, Frostthorn SKINs)", "https://www.youtube.com/watch?v=kqWgthNK_e8"],
+  ["Ashterothi: EVE Universe Show, launch day (ice field tips, a Faded Cache report)", "https://www.youtube.com/watch?v=IzXZLlBNYjo"],
     ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"]
   ]
 }
