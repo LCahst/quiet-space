@@ -78,6 +78,7 @@
   <h3 class="sub3">Bought with True Cryonic Components</h3>
   <div class="tablewrap"><table class="t" id="storeT"></table></div>
   <p class="note" id="storeNote"></p>
+  <details class="fit" id="buildBox"><summary><b>Blueprint build costs</b> <span class="muted">· what the materials cost, and whether building beats selling the Components</span></summary><div id="buildBody"></div></details>
 
   <h2 id="crates">What the crates give</h2>
   <p>The game only says what kind of item each crate holds; which one you get is random.</p>
@@ -199,7 +200,23 @@
   for (const id of ["storeC", "storeT"]) $(id).addEventListener("click", ev => { const b = ev.target.closest("button[data-sort]"); if (b) { sort = b.dataset.sort; renderStore(); } });
   renderStore();
   const maxC = trackC + trackT * k;
-  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}Under each cost is what that many Components would fetch if you sold them to Jita buyers instead. ISK per Component uses the item's Jita buy price (what you'd get selling it now) and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Component prices are new and thinly traded, so expect them to move. For blueprints the prices shown are for the finished item; what it costs to build is ${TBD}, so they aren't profit (wckg.net puts the Shadow at about 20m ISK of materials). Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites. Two rules for the Cryonic gear, from CCP: a ship can fit one Cryonic Synchronizer rig, which boosts up to four Cryonic modules, and only one Cryonic module of each type. SKINs and boosters you loot from Sansha ships can be sold or handed to another character; the ones from the reward track are bound to you. The new True Sansha Reactive Shield Hardener isn't in the store: CCP says only that rumours have "a mysterious entity" carrying it.`;
+  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}Under each cost is what that many Components would fetch if you sold them to Jita buyers instead. ISK per Component uses the item's Jita buy price (what you'd get selling it now) and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Component prices are new and thinly traded, so expect them to move. For blueprints the prices shown are for the finished item, which still has to be built: open <b>Blueprint build costs</b> below for the materials and what's left after them. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites. Two rules for the Cryonic gear, from CCP: a ship can fit one Cryonic Synchronizer rig, which boosts up to four Cryonic modules, and only one Cryonic module of each type. SKINs and boosters you loot from Sansha ships can be sold or handed to another character; the ones from the reward track are bound to you. The new True Sansha Reactive Shield Hardener isn't in the store: CCP says only that rumours have "a mysterious entity" carrying it.`;
+
+  // ----- build costs (folded away under the store) -----
+  {
+    const sellOf = n => P(n)?.sell ?? null;
+    const rows = wn.store.filter(r => r.bp && wn.build[r.n]).map(r => {
+      const mats = wn.build[r.n], missing = mats.filter(([n]) => sellOf(n) == null).map(([n]) => n);
+      const matCost = missing.length ? null : mats.reduce((a, [n, q]) => a + q * sellOf(n), 0);
+      const p = P(r.price), each = r.cur === "t" ? trueBuy : compBuy;
+      const net = p?.buy != null && matCost != null ? (p.buy - matCost) / r.cost : null;
+      return { ...r, mats, missing, matCost, buy: p?.buy ?? null, sell: p?.sell ?? null, thin: p?.thin, net, each };
+    }).sort((a, b) => (a.cur > b.cur) - (a.cur < b.cur) || a.cost - b.cost || a.n.localeCompare(b.n));
+    const grp = cur => `<tr class="grp"><td colspan="6">Bought with ${cur === "t" ? "True Cryonic" : "Cryonic"} Components</td></tr>`;
+    $("buildBody").innerHTML = `<p>Each blueprint is a single run. "Materials" is what the parts cost at Jita sell prices today, with no material efficiency or facility bonus and no job fee. "Per Component after materials" takes the finished item's Jita buy price, subtracts the materials and divides by the Components the blueprint cost: green means building and selling pays more than selling the Components themselves, red means less. Many of the new items have hardly traded yet, so their prices are greyed and no verdict is given.</p>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Blueprint</th><th class="num">Components</th><th class="num">Materials</th><th class="num">Item Jita buy</th><th class="num">Item Jita sell</th><th class="num">Per Component<small>after materials</small></th></tr></thead><tbody>` +
+      rows.map((r, i) => `${i === 0 || rows[i - 1].cur !== r.cur ? grp(r.cur) : ""}<tr><td>${EV.esc(r.n.replace(/ Blueprint$/, ""))}<br><span class="muted">${r.mats.map(([n, q]) => `${EV.num(q)} ${EV.esc(n)}`).join(", ")}</span></td><td class="num">${EV.num(r.cost)}</td><td class="num">${r.matCost == null ? `<span class="muted" title="No Jita price for: ${EV.esc(r.missing.join(", "))}">–</span>` : EV.isk(r.matCost)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.buy)}</span>` : EV.isk(r.buy)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.sell)}</span>` : EV.isk(r.sell)}</td><td class="num">${r.net == null || r.thin ? "–" : `<b class="${r.each && r.net > r.each ? "good" : r.each ? "bad" : ""}">${EV.isk(r.net)}</b>`}</td></tr>`).join("") + `</tbody></table></div>`;
+  }
 
   $("crateTable").innerHTML = `<thead><tr><th>Crate</th><th>Gives</th><th>Where you get it</th></tr></thead><tbody>` +
     wn.crates.map(([n, g, w]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(g)}</td><td>${EV.esc(w)}</td></tr>`).join("") + `</tbody>`;

@@ -120,6 +120,8 @@ details.fit{border:1px solid var(--line);border-radius:4px;background:var(--pane
 details.fit summary{cursor:pointer;padding:6px 0}
 details.fit summary:hover b{color:#fff}
 details.fit[open]{padding-bottom:10px}
+#buildBox{margin-top:10px}
+#buildBox .tablewrap{margin-bottom:6px}
 details.fit p{margin:4px 0 8px;max-width:none}
 details.fit pre{margin:0 0 8px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:.85rem;line-height:1.4;overflow-x:auto;white-space:pre}
 .morefits{margin-top:6px;font-size:.9rem;color:var(--muted)}
