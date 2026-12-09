@@ -58,6 +58,14 @@
   <p id="trackIntro"></p>
   <div class="tablewrap"><table class="t" id="chTable"></table></div>
   <p class="note" id="chNote"></p>
+  <div class="tipbox"><b>Finishing the track with one activity</b>
+    <ul class="tiplist">
+      <li>Data sites: <b>100</b> hacked containers</li>
+      <li>Ice mining: <b>240</b> ORE Salvage Packages</li>
+      <li>LAD hunting: <b>100</b> Yoiul LADs</li>
+      <li>Combat: <b>100</b> Stormlords or <b>1,000</b> hostiles, but every site counts toward both, so it takes roughly <b>55 to 65</b> high-sec sites</li>
+    </ul>
+  </div>
   <div class="cols2">
     <div class="tablewrap"><table class="t" id="trackA"></table></div>
     <div class="tablewrap"><table class="t" id="trackB"></table></div>
@@ -155,7 +163,7 @@
   $("trackIntro").innerHTML = `All ${EV.num(wn.trackPoints)} points are open from the first day; nothing is held back for the last week. Points come from the challenges below, which you can do in any order and repeat for the same points each time. The track is in the Agency under Encounters, Winter Nexus.`;
   $("chTable").innerHTML = `<thead><tr><th>Challenge</th><th class="num">Count</th><th class="num">Points</th></tr></thead><tbody>` +
     wn.challenges.map(([t, n, p]) => `<tr><td>${EV.esc(t)}</td><td class="num">${EV.num(n)}</td><td class="num"><b>${EV.num(p)}</b></td></tr>`).join("") + `</tbody>`;
-  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike, and starts again as soon as you finish it: after our fifth Yoiul LAD the counter read 1 of 5. Doing just one activity, that's 100 hacked containers, 240 ORE Salvage Packages or 100 Yoiul LADs. In combat it's 100 Stormlords or 1,000 hostiles, but every site counts toward both, so combat alone takes roughly 55 to 65 high-sec sites. The three snowball steps unlock one after another.`;
+  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike, and starts again as soon as you finish it: after our fifth Yoiul LAD the counter read 1 of 5. The three snowball steps unlock one after another.`;
   const half = Math.ceil(wn.track.length / 2);
   const trackTable = rows => `<thead><tr><th class="num">Points</th><th>Reward</th></tr></thead><tbody>` + rows.map(([p, r]) => `<tr${p === wn.trackPoints ? ` class="top"` : ""}><td class="num">${EV.num(p)}</td><td>${EV.esc(r)}</td></tr>`).join("") + `</tbody>`;
   $("trackA").innerHTML = trackTable(wn.track.slice(0, half));
