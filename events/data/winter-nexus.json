@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what the Cryo Tech upgrades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "blueprint build costs"],
+  "tbd": ["what the Cryo Tech upgrades, most LADs and the low-sec and null-sec sites pay", "ship fits for the low-sec and null-sec sites", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -54,8 +54,11 @@
         ["Hostiles", "Expect light resistance. There were Sansha frigate wrecks in the high-sec field when we got there, so a few frigates can turn up: bring drones or a little tank."],
         ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500."],
         ["Opening them", "Back in a station, double-click a package to open it."],
-        ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
+        ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. A tanked Skiff fit is below."],
         ["With Cryo Tech", "The enhanced cache is the ORE Faded Cache trade above. In high-sec the item is a <b>Cryograph Diffractor</b>; Yoiul LADs drop them, and one came out of our first package."]
+      ],
+      "fits": [
+        {"name":"Skiff, tanked ice miner","where":"High-sec Fading Volatile Ice Field","verdict":"Safe from ganks, but slow to move and slow to mine.","notes":"A good choice if you're worried about high-sec ganking: it has a decent tank against other players, and a flight of drones for the Sansha frigates. The price is speed. It's very slow to get around and mines ice slowly too, so it's probably not the best fit for a quiet, low-population area where nobody is likely to bother you.","eft":"[Skiff, Skiff Winter Nexus]\nIce Harvester Upgrade II\nAE-K Compact Drone Damage Amplifier\nIFFA Compact Damage Control\n\nCompact EM Shield Amplifier\nRepublic Fleet Large Shield Extender\nCompact Thermal Shield Amplifier\nMultispectrum Shield Hardener II\nInitiated Compact Warp Scrambler\n\nIce Harvester II\nIce Harvester II\n\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II\n\nHobgoblin II x5\nHammerhead II x5\n\n10MN Afterburner II x1\nIce Harvester Upgrade II x1"}
       ],
       "pays": "The contents are random. Our one ORE Green Salvage Package held <b>8 Cryonic Components</b>, 2 Nation Stormhive Shards, a Cryograph Diffractor and two salvage parts. The ORE Faded Cache, and low-sec and null-sec fields: <span class=\"tbd\">TBD</span>", "paysUnit": "Cryonic Components per package", "components": [8]
     },
