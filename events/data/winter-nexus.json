@@ -5,13 +5,13 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what ice trades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "blueprint build costs"],
+  "tbd": ["what the Cryo Tech upgrades, most LADs and the low-sec and null-sec sites pay", "ship fits for ice mining and the low-sec and null-sec combat sites", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
     "On the star map, pick the <b>Metaliminal Storms</b> colour filter: a storm shows as a red centre system with orange systems one jump out and yellow systems two jumps out.",
     "<b>Ice Storm filaments</b> take you straight into a storm. The name says where and how many ships: DSHR-01H is high-sec for one ship, VXN-01N is null-sec for one ship. The bigger ones take longer to fire: 15 seconds for one ship, 30 for five and 45 for ten. They come from the daily login gifts and Ice Storm Filaments Crates.",
-    "Inside a storm every pilot gets a bonus to thermal resistance and takes less damage from overheating modules."
+    "Inside a storm every pilot gets a bonus, shown as an effect above your HUD. A <b>Weak Volatile Ice Storm</b> gives 10% less heat damage from overloading modules, 4% more thermal resistance and 5% more Cryonic Synchronizer overload bonus. A <b>Strong Volatile Ice Storm</b> gives 25%, 10% and 10%."
   ],
 
   "activities": [
@@ -50,12 +50,13 @@
       "name": "Ice mining", "sub": "Volatile Ice Fields in storm systems; small and medium mining and hauling ships only",
       "rows": [
         ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined. The high-sec field is listed in the probe scanner as a Fading Volatile Ice Field, an ore site you can warp to without probes."],
-        ["What happens", "Mine the ice, then trade it at the <b>ORE Volatile Ice Processor</b> in the site for ORE Salvage Packages."],
-        ["Ice per package", null],
+        ["What happens", "Mine the ice (the high-sec field we used had 20 asteroids), then fly to the processor in the site, in high-sec an <b>ORE Faded Volatile Ice Processor</b>, and open its Item Trader."],
+        ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500."],
+        ["Opening them", "Back in a station, double-click a package to open it."],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
-        ["With Cryo Tech", "Hand it in with the ice at the same processor for extra recipes that give an enhanced ORE Cache. In high-sec the item is a <b>Cryograph Diffractor</b>; a Yoiul LAD dropped one for us."]
+        ["With Cryo Tech", "The enhanced cache is the ORE Faded Cache trade above. In high-sec the item is a <b>Cryograph Diffractor</b>; Yoiul LADs drop them, and one came out of our first package."]
       ],
-      "pays": null, "paysUnit": "Cryonic Components per package"
+      "pays": "The contents are random. Our one ORE Green Salvage Package held <b>8 Cryonic Components</b>, 2 Nation Stormhive Shards, a Cryograph Diffractor and two salvage parts. The ORE Faded Cache, and low-sec and null-sec fields: <span class=\"tbd\">TBD</span>", "paysUnit": "Cryonic Components per package", "components": [8]
     },
     {
       "name": "Yoiul LAD hunt", "sub": "13 InterBus Yoiul LADs roam every storm, moving between stations, planets and moons",

@@ -148,7 +148,7 @@
   $("trackIntro").innerHTML = `All ${EV.num(wn.trackPoints)} points are open from the first day; nothing is held back for the last week. Points come from the challenges below, which you can do in any order and repeat for the same points each time. The track is in the Agency under Encounters, Winter Nexus.`;
   $("chTable").innerHTML = `<thead><tr><th>Challenge</th><th class="num">Count</th><th class="num">Points</th></tr></thead><tbody>` +
     wn.challenges.map(([t, n, p]) => `<tr><td>${EV.esc(t)}</td><td class="num">${EV.num(n)}</td><td class="num"><b>${EV.num(p)}</b></td></tr>`).join("") + `</tbody>`;
-  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike. After the snowball warm-up, wckg.net reports that hitting another pilot with one is worth 5 more points and a high-sec filament.`;
+  $("chNote").innerHTML = `The whole track is ${Math.ceil(wn.trackPoints / perRun)} completions of the ${perRun}-point challenges, in any mix. Each one counts in high-sec, low-sec or null-sec alike, and starts again as soon as you finish it: after our fifth Yoiul LAD the counter read 1 of 5. After the snowball warm-up, wckg.net reports that hitting another pilot with one is worth 5 more points and a high-sec filament.`;
   const half = Math.ceil(wn.track.length / 2);
   const trackTable = rows => `<thead><tr><th class="num">Points</th><th>Reward</th></tr></thead><tbody>` + rows.map(([p, r]) => `<tr${p === wn.trackPoints ? ` class="top"` : ""}><td class="num">${EV.num(p)}</td><td>${EV.esc(r)}</td></tr>`).join("") + `</tbody>`;
   $("trackA").innerHTML = trackTable(wn.track.slice(0, half));
