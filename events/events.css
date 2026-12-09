@@ -139,4 +139,6 @@ button.copyfit{font:inherit;font-family:var(--cond);color:var(--ink);background:
 button.copyfit:hover{color:#fff}
 .act .pay .worth{display:block;margin-top:6px;color:var(--muted)}
 .act .pay .worth b{color:var(--ink)}
+.act .pay details.loot{margin-top:8px}
+.act .pay details.loot table{font-size:.88rem}
 h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--accent)}
