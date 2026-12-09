@@ -51,6 +51,7 @@
       "rows": [
         ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined. The high-sec field is listed in the probe scanner as a Fading Volatile Ice Field, an ore site you can warp to without probes."],
         ["What happens", "Mine the ice (the high-sec field we used had 20 asteroids), then fly to the processor in the site, in high-sec an <b>ORE Faded Volatile Ice Processor</b>, and open its Item Trader."],
+        ["Hostiles", "Expect light resistance. There were Sansha frigate wrecks in the high-sec field when we got there, so a few frigates can turn up: bring drones or a little tank."],
         ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500."],
         ["Opening them", "Back in a station, double-click a package to open it."],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Fits: <span class=\"tbd\">TBD</span>"],
