@@ -69,7 +69,7 @@
         ["Finding them", "Turn on <b>InterBus Yoiul LADs</b> in your overview settings so they show up. Combat probes are the quick way; the directional scanner works too. All 13 kinds are in every storm, so you never have to leave high-sec."],
         ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive, and you can't lock one while it's entering warp. One got away from us like that. Fit a <b>warp scrambler</b> or disruptor to hold it. The Erstschlag wiki times their warps at every 30 to 60 seconds, which fits with what I've seen."],
         ["Killing them", "Easy once it's held. They have no weapons and no other NPCs with them. Each has 5,000 hit points (800 shield, 1,800 armor, 2,400 hull) and is weakest to EM, at 10% resistance, then explosive at 28%; kinetic is the worst choice at 55%."],
-        ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site called <b>DarkCity Processing</b>. It only appears in a system with a <b>DarkCity Interference</b> effect above your HUD (10% weaker core and combat probes), so look for that first. Destroying the <a href=\"#darkcity\"><b>GRYLA</b></a> battleship there gives the <a href=\"#achievements\">hidden achievement</a>. It's guarded by <a href=\"#darkcity\"><b>LPLUDI</b></a> cruisers, and both ships' stats are in the <a href=\"#darkcity\">DarkCity table</a> below. We haven't found one ourselves yet."],
+        ["Hidden site", "Following a LAD can lead to a hidden <b>DarkCity Processing</b> site, worth the hidden achievement. How to find it and what's inside is <a href=\"#darkcity\">just below</a>."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
         ["Ships", "Something fast to lock, with a probe launcher for combat probes and a warp scrambler. We used the Jackdaw below."]
       ],
@@ -108,6 +108,17 @@
     ["Wightstorm Vitarka", "Energy turret damage", "+4 / 6 / 8 / 10%"]
   ],
 
+  "darkCity": {
+    "sub": "Where the Yoiul LADs lead. Destroying its GRYLA battleship gives the hidden achievement.",
+    "rows": [
+      ["1. Find the right system", "Look above your HUD for a <b>DarkCity Interference</b> effect: everyone's core and combat probes are 10% weaker. The site only appears in a system with that effect, most often a storm's centre system."],
+      ["2. Follow a LAD", "Don't kill the first LAD you catch. Follow it when it warps: the LADs lead to the site."],
+      ["Inside", "One <b>GRYLA</b> battleship guarded by <b>LPLUDI</b> cruisers. Their stats are in the table below; neither has a bounty."],
+      ["Fighting it", "GRYLA deals kinetic and thermal. Its own web only reaches about 1 km, but its webbing drones come back when you kill them, so expect to be slow. The LPLUDI barely hurt you but drain your capacitor and paint you. Shoot EM or thermal: both ships' shields are weakest to those."],
+      ["What it gives", "Destroying GRYLA completes the hidden <b>Cancelling Dinner</b> achievement (one site is enough, as CCP words it) and removes the interference effect from the system."]
+    ],
+    "note": "We haven't found one ourselves yet. How to find it is from the <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a>; the ships are from the game's data files, not a fight of ours."
+  },
   "darkNpcsNote": "The hidden DarkCity Processing site, from the game's data files as published by Hoboleaks (build 3798390). Same columns as npcs. Damage and resistances are worked out from the raw attributes; neither ship has a bounty.",
   "darkNpcs": [
     ["GRYLA", "Battleship, Nightmare class · 40,000 hit points · 427 DPS", "Stasis webifier, 85% slower (1 km); warp disruptor (15 km); Poki SW-600 webbing drones, replaced when killed; repairs shields", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
@@ -324,7 +335,7 @@
   ],
   "achievementTitle": "Wightstorm Sovereign",
   "hiddenAchievement": "Cancelling Dinner",
-  "hiddenHow": "The game's own data gives the requirement: discover a <b>DarkCity Processing</b> site and destroy a <b>GRYLA</b> battleship. CCP's launch post hints at how: follow Yoiul LADs when they warp, don't destroy them at once. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> found theirs that way, most likely only in a storm's centre system. The site only appears in a system with a <b>DarkCity Interference</b> effect above your HUD, which cuts everyone's core and combat probe strength by 10%; if you see it, start following LADs. We haven't done it ourselves; the ships are listed under <a href=\"#what\">What to do</a>.",
+  "hiddenHow": "Destroy the <b>GRYLA</b> battleship in a hidden <b>DarkCity Processing</b> site. <a href=\"#darkcity\">How to find it</a> is under What to do.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],

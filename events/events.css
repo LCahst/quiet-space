@@ -75,6 +75,11 @@ ol.timeline b,ul.past b{font-family:var(--sans);font-weight:600}
 .act dd{margin:0}
 .act .pay{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .act .pay b{font-family:var(--sans)}
+/* a full-width card under the activity grid (the hidden DarkCity site) */
+.act.darkcity{margin-top:12px}
+.act.darkcity dl{display:grid;grid-template-columns:minmax(9em,max-content) 1fr;gap:6px 14px;margin-bottom:10px}
+.act.darkcity dt{margin:0;padding-top:2px}
+@media (max-width:600px){.act.darkcity dl{display:block}.act.darkcity dt{margin-top:7px}}
 ol.steps{margin:0 0 12px;padding-left:1.4em;max-width:80ch}
 ol.steps li{margin:4px 0}
 ul.points{margin:0 0 12px;padding-left:1.2em;max-width:80ch}

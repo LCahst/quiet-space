@@ -45,13 +45,10 @@
   <h2 id="what">What to do</h2>
   <p>Four activities, each with its own challenge on the reward track. Every one of them can be done in high-sec. <b>Cryo Tech</b> is the new twist: an item you can spend at a site to make it harder and richer.</p>
   <div class="acts acts2" id="acts"></div>
+  <div class="act darkcity" id="darkcity"></div>
   <h3 class="sub3">Enemies in the combat sites</h3>
   <div class="tablewrap"><table class="t" id="npcTable"></table></div>
   <p class="note">The same frigates, cruisers and battlecruiser turn up in every security band; the boss is what changes. Scramblers and disruptors stop you warping out, a scrambler also shuts off a microwarpdrive, and webs slow you down: with three Hailburst Frostwights on us, our battlecruiser dropped to about 55 m/s. Kill the neutralizing ships early if your fit leans on capacitor. The numbers under each entry are in the order EM / thermal / kinetic / explosive. "Deals mostly" names its two biggest damage types, so tank those first. These ships are shield tanked, so "weak to" goes by their shield resistances, lowest first: that's the damage to bring. The armor resistances matter much less and are listed for reference. Hit points add up shield, armor and hull, and DPS is before your resistances. All of it is worked out from CCP's item data and matches the four ships we opened in game. Which boss is in which site is from our own high-sec runs, and from the Erstschlag and EVE University wikis for the rest.</p>
-
-  <h3 class="sub3" id="darkcity">Enemies in the hidden DarkCity Processing site</h3>
-  <div class="tablewrap"><table class="t" id="darkTable"></table></div>
-  <p class="note">From the game's data files, not from a fight of ours: we haven't found this site yet. GRYLA's web only reaches about a kilometre but its drones web too, and neither ship has a bounty. Both are weakest to EM and thermal on shields.</p>
 
   <h3 class="sub3">Cryo Tech: which item goes where</h3>
   <div class="tablewrap"><table class="t" id="cryoTable"></table></div>
@@ -143,7 +140,8 @@
   const npcHtml = list => `<thead><tr><th>Ship</th><th>Electronic warfare</th><th class="num">Bounty</th><th>Deals mostly<small>% of its damage</small></th><th>Weak to<small>shield, then armor resistances, %</small></th></tr></thead><tbody>` +
     list.map(([n, kind, ewar, bounty, dmg, sh, ar]) => `<tr><td>${EV.esc(n)}<br><span class="muted">${EV.esc(kind)}</span></td><td>${ewar === "tbd" ? TBD : ewar ? `<b>${EV.esc(ewar)}</b>` : `<span class="muted">None seen</span>`}</td><td class="num">${EV.isk(bounty)}</td>${dmg ? cell(deals(dmg), dmg) : blank}${!sh ? blank : `<td><b>${cap(weak(sh))}</b><br><span class="nowrap">Shield ${four(sh)}</span><br><span class="muted nowrap">Armor ${four(ar)}</span></td>`}</tr>`).join("") + `</tbody>`;
   $("npcTable").innerHTML = npcHtml(wn.npcs);
-  $("darkTable").innerHTML = npcHtml(wn.darkNpcs);
+  const dc = wn.darkCity;
+  $("darkcity").innerHTML = `<h3>Hidden site: DarkCity Processing</h3><p class="sub">${EV.esc(dc.sub)}</p><dl>${dc.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v}</dd>`).join("")}</dl><div class="tablewrap"><table class="t">${npcHtml(wn.darkNpcs)}</table></div><p class="note">${dc.note}</p>`;
 
   $("cryoTable").innerHTML = `<thead><tr><th>Item</th><th>Works in</th><th>What it does</th><th class="num">Jita sell</th></tr></thead><tbody>` +
     wn.cryoTech.map(([n, kind, where, what], i, all) => `${i === 0 || all[i - 1][1] !== kind ? `<tr class="grp"><td colspan="4">${EV.esc(kind)} sites</td></tr>` : ""}<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(where)}</td><td>${EV.esc(what)}</td><td class="num">${P(n)?.thin ? `<span class="muted">${EV.isk(P(n)?.sell ?? null)}</span>` : EV.isk(P(n)?.sell ?? null)}</td></tr>`).join("") + `</tbody>`;
