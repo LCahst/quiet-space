@@ -31,6 +31,9 @@ p{margin:0 0 12px;max-width:78ch}
 .note{font-family:var(--cond);font-size:.88rem;color:var(--muted)}
 .warnbox{background:rgba(240,190,70,.08);border:1px solid rgba(240,190,70,.35);border-radius:4px;padding:8px 12px;font-family:var(--cond);color:#e8d4a0;margin:10px 0 14px;max-width:90ch}
 .warnbox b{color:var(--warn)}
+/* a getting-started tip, in the event's own colour */
+.tipbox{background:color-mix(in srgb,var(--emp,#5fc3d6) 9%,transparent);border:1px solid color-mix(in srgb,var(--emp,#5fc3d6) 45%,transparent);border-left-width:4px;border-radius:4px;padding:8px 12px;font-family:var(--cond);margin:10px 0 14px;max-width:90ch}
+.tipbox b{color:var(--emp,#5fc3d6)}
 .good{color:var(--good)} .bad{color:var(--bad)}
 .nowrap{white-space:nowrap}
 
