@@ -69,7 +69,7 @@
         ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive, and you can't lock one while it's entering warp. One got away from us like that. Fit a <b>warp scrambler</b> or disruptor to hold it. The Erstschlag wiki times their warps at every 30 to 60 seconds, which fits with what I've seen."],
         ["Killing them", "Easy once it's held. They don't shoot back, there are no other NPCs with them, and ours died after about 4,800 damage."],
         ["Why", "Every LAD is guaranteed to drop <b>Verity Cryo Tech</b>, of the kind that fits that storm's space (high-sec, low-sec or null-sec)."],
-        ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> calls it <b>DarkCity Processing</b> and found it holds a cruiser named <b>LPLUDI</b> and a battleship named <b>GRYLA</b>, which launches <b>Poki SW-600</b> drones and replaces any you kill. Finishing it gives the <a href=\"#achievements\">hidden achievement</a>. We haven't found one ourselves yet."],
+        ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site called <b>DarkCity Processing</b>. Destroying the <b>GRYLA</b> battleship there gives the <a href=\"#achievements\">hidden achievement</a>. Its ships are in the table below. We haven't found one ourselves yet."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
         ["Ships", "Something fast to lock, with a probe launcher for combat probes and a warp scrambler. We used the Jackdaw below."]
       ],
@@ -99,6 +99,12 @@
     ["Wightstorm Rapture", "Capacitor recharge time", "-4 / 6 / 8 / 10%"],
     ["Wightstorm Sunyata", "Module heat damage", "-8 / 12 / 16 / 20%"],
     ["Wightstorm Vitarka", "Energy turret damage", "+4 / 6 / 8 / 10%"]
+  ],
+
+  "darkNpcsNote": "The hidden DarkCity Processing site, from the game's data files as published by Hoboleaks (build 3798390). Same columns as npcs. Damage and resistances are worked out from the raw attributes; neither ship has a bounty.",
+  "darkNpcs": [
+    ["GRYLA", "Battleship, Nightmare class · 15,000 shield, 13,000 armor, 12,000 hull", "Stasis webifier, warp disruptor (15 km), and Poki SW-600 webbing drones", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
+    ["LPLUDI", "Cruiser, Phantasm class · 6,000 shield", "Energy neutralizer (35 GJ every 5 seconds, 12 km), target painter, repairs shields", 0, [58, 42, null, null], [60, 66, 73, 77], [58, 45, 37, 32]]
   ],
 
   "challenges": [
@@ -267,13 +273,14 @@
   ],
   "achievementTitle": "Wightstorm Sovereign",
   "hiddenAchievement": "Cancelling Dinner",
-  "hiddenHow": "We haven't done it ourselves. CCP's launch post hints that following LADs, not destroying them at once, leads to something. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> says it comes from finishing a hidden site called <b>DarkCity Processing</b>, which you find by following Yoiul LADs when they warp, most likely only in a storm's centre system. A system with an unfinished one has a Darkcity effect that cuts everyone's scan strength by 10%. Inside are a cruiser and a battleship that keeps launching drones; they killed it in a Sleipnir.",
+  "hiddenHow": "The game's own data gives the requirement: discover a <b>DarkCity Processing</b> site and destroy a <b>GRYLA</b> battleship. CCP's launch post hints at how: follow Yoiul LADs when they warp, don't destroy them at once. The <a href=\"https://wiki.erst.live/books/yoiul-lads-rvu/page/darkcity-processing\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> found theirs that way, most likely only in a storm's centre system. A system with one has a DarkCity Interference effect that cuts everyone's core and combat probe strength by 10%. We haven't done it ourselves; the ships are listed under <a href=\"#what\">What to do</a>.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
     ["CCP: Winter Nexus Is Live: Brave the Storms (8 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-is-live-brave-the-storms"],
     ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"],
     ["Erstschlag wiki: Winter Nexus 2026 (low-sec and upgraded combat sites, more fits, the hidden achievement; checked 8 Dec 2026)", "https://wiki.erst.live/shelves/winter-nexus"],
+    ["Hoboleaks: game data changes in the Winter Nexus build (the hidden achievement's requirement, the DarkCity ships)", "https://www.hoboleaks.space/Tranquility_3787317-3798390"],
     ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"]
   ]
 }
