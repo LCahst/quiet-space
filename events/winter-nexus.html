@@ -50,7 +50,7 @@
 
   <h3 class="sub3">Enemies in the hidden DarkCity Processing site</h3>
   <div class="tablewrap"><table class="t" id="darkTable"></table></div>
-  <p class="note">From the game's data files, not from a fight of ours: we haven't found this site yet. GRYLA shoots with energy turrets for kinetic and thermal damage, about 430 a second on paper, webs you at close range, holds you from 15 km and repairs its shields; its drones web too. LPLUDI drains your capacitor and paints you. Both are weakest to EM and thermal on shields.</p>
+  <p class="note">From the game's data files, not from a fight of ours: we haven't found this site yet. GRYLA's web only reaches about a kilometre but its drones web too, and neither ship has a bounty. Both are weakest to EM and thermal on shields.</p>
 
   <h3 class="sub3">Cryo Tech: which item goes where</h3>
   <div class="tablewrap"><table class="t" id="cryoTable"></table></div>
@@ -118,7 +118,7 @@
   }
   $("tbdbox").hidden = over;
   $("dates").innerHTML = over ? `Ran <b>${EV.date(wn.start)}</b> to <b>${EV.date(wn.end)}</b>` : `Started <b>${EV.date(wn.start, true)}</b> · ends <b>${EV.date(wn.end, true)}</b> · <span id="left">${EV.until(wn.end)}</span>`;
-  $("tbdbox").innerHTML = `<b>Still being checked:</b> ${wn.tbd.map(EV.esc).join("; ")}. These are marked ${TBD} below and will be filled in once we've run the sites ourselves. Everything else was read from the game on ${EV.date(wn.checked)}.`;
+  $("tbdbox").innerHTML = `<b>Still being checked:</b> ${wn.tbd.map(EV.esc).join("; ")}. Where a figure is missing it's marked ${TBD}, and we'll fill it in as we run those sites. Everything else is from the game itself, CCP's item data or a source named next to it; last checked ${EV.date(wn.checked)}.`;
 
   $("stormList").innerHTML = wn.storm.map(s => `<li>${s}</li>`).join("");
 
@@ -213,7 +213,7 @@
   $("achNote").innerHTML = `A sixth, hidden achievement called <b>${EV.esc(wn.hiddenAchievement)}</b> stays secret until you complete it. You don't need it for the title. ${wn.hiddenHow ?? `What triggers it: ${TBD}`}`;
 
   $("sourceList").innerHTML = wn.sources.map(([t, u]) => `<li><a href="${EV.esc(u)}" target="_blank" rel="noopener">${EV.esc(t)}</a></li>`).join("") +
-    `<li>Our own in-game checks on ${EV.date(wn.checked)}: the reward track and its challenges, all 30 login gifts, the achievements, the Nexus FreeNet store and the crate descriptions.</li>`;
+    `<li>Our own in-game checks on ${EV.date(wn.checked)}: the reward track and its challenges, all 30 login gifts, the achievements, the Nexus FreeNet store, the crate descriptions and the storm effects; two high-sec combat site runs with their combat logs; a high-sec data site; ice mining and a salvage package; and six Yoiul LAD kills.</li>`;
 
   setInterval(() => { const l = $("left"); if (l) l.textContent = EV.until(wn.end); }, 60000);
   EV.footer(`<p>Event facts checked ${EV.date(wn.checked)}.${prices ? ` Prices ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC.` : ""}</p>`);

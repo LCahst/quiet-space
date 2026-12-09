@@ -5,7 +5,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what the Cryo Tech upgrades, most LADs and the low-sec and null-sec sites pay", "ship fits for the low-sec and null-sec sites", "blueprint build costs"],
+  "tbd": ["what the Cryo Tech upgrades and the low-sec and null-sec sites pay", "ship fits for the low-sec and null-sec sites", "blueprint build costs"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -21,7 +21,7 @@
         ["Sites", "<b>Wightstorm Forward Base</b> in high-sec (easiest), <b>Wightstorm Transit Site</b> in null-sec (medium), <b>Wightstorm Muster Point</b> in low-sec (hardest, best rewards)."],
         ["What happens", "Take the acceleration gate. In the high-sec site you fight one wave, then the boss, a <b>Direwight Stormlord</b> battleship. The wave changes from run to run: we've had six ships (five Daunting and Hailburst Frostwights and a Hailburst Stormwight battlecruiser) and nine (six of those frigates and three Hailburst and Numbing Icewight cruisers). You can't lock the Stormlord while it's still warping in."],
         ["Ships", "CCP recommends at least a battlecruiser. Marauders can't enter the high-sec site unless you use Cryo Tech; in low-sec and null-sec they can. We ran the high-sec site solo in about 12 minutes in the Hurricane Fleet Issue below."],
-        ["Low-sec and upgrades", "Not run by us yet. The <a href=\"https://wiki.erst.live/shelves/winter-nexus\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> reports three waves in the low-sec Muster Point and a much stronger boss with a 15m ISK bounty, rates low-sec sites the most valuable, then null-sec, then high-sec, and says an upgraded high-sec site is about 30% harder with a 3m ISK boss."],
+        ["Low-sec and upgrades", "Not run by us yet. The <a href=\"https://wiki.erst.live/shelves/winter-nexus\" target=\"_blank\" rel=\"noopener\">Erstschlag wiki</a> reports three waves in the low-sec Muster Point and rates low-sec sites the most valuable, then null-sec, then high-sec. Each site's boss is in the table below."],
         ["Challenges", "Each run counts as 1 Stormlord, plus however many ships are in the wave (six and nine in our runs): the boss doesn't count toward the 50-ship challenge."],
         ["With Cryo Tech", "Deposit it in the <b>Sansha's Transit Modulator</b> <b>before</b> you activate the gate; afterwards it's too late. The gate then sends you to a hidden pocket: the same number of hostiles, but stronger, and a tougher Stormlord. This is where True Cryonic Components and most Cryonic modules come from. For the high-sec site the item is a <b>Cryostorm Clarifier</b>; one dropped from the Stormlord in our second run."]
       ],
@@ -53,8 +53,7 @@
         ["What happens", "Mine the ice (the high-sec field we used had 20 asteroids), then fly to the processor in the site, in high-sec an <b>ORE Faded Volatile Ice Processor</b>, and open its Item Trader."],
         ["Hostiles", "Expect light resistance. There were Sansha frigate wrecks in the high-sec field when we got there, so a few frigates can turn up: bring drones or a little tank."],
         ["Worth knowing", "From <a href=\"https://www.youtube.com/watch?v=IzXZLlBNYjo\" target=\"_blank\" rel=\"noopener\">Ashterothi's launch-day show</a>: once the last of the field's original asteroids is mined out, the site's beacon disappears but the ice respawns. Stay inside and you can keep mining where others can only find you with combat probes. Mining crits aren't happening on event ice; a CCP developer in his chat called that unintended, so it may be fixed."],
-        ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500."],
-        ["Opening them", "Back in a station, double-click a package to open it."],
+        ["The trades", "<b>7 Faded Volatile Ice</b> buys 1 ORE Green Salvage Package. With Cryo Tech, 7 Faded Volatile Ice and 1 Cryograph Diffractor buys 1 <b>ORE Faded Cache</b>. The challenge's 12 packages is 84 ice; the Ice Breaker achievement wants 500. Open the packages by double-clicking them once you're docked."],
         ["Ships", "The <b>Perseverance</b> ice-mining destroyer was improved for the event (28,000 m³ ore hold, 250 m/s) and gets 20% more warp speed and a 10% overload bonus inside a storm. Two fits are below: a tanked Skiff and a cheap, fast Endurance."],
         ["With Cryo Tech", "The enhanced cache is the ORE Faded Cache trade above. In high-sec the item is a <b>Cryograph Diffractor</b>; Yoiul LADs drop them, and one came out of our first package. We haven't opened a Faded Cache; a viewer on Ashterothi's show reported Cryonic Sensor Booster and Cryonic X-Large Shield Booster blueprints from two of them."]
       ],
@@ -70,7 +69,6 @@
         ["Finding them", "Turn on <b>InterBus Yoiul LADs</b> in your overview settings so they show up. Combat probes are the quick way; the directional scanner works too. All 13 kinds are in every storm, so you never have to leave high-sec."],
         ["Catching them", "They're hard to pin down: a LAD keeps moving and tries to warp off when you arrive, and you can't lock one while it's entering warp. One got away from us like that. Fit a <b>warp scrambler</b> or disruptor to hold it. The Erstschlag wiki times their warps at every 30 to 60 seconds, which fits with what I've seen."],
         ["Killing them", "Easy once it's held. They have no weapons and no other NPCs with them. Each has 5,000 hit points (800 shield, 1,800 armor, 2,400 hull) and is weakest to EM, at 10% resistance, then explosive at 28%; kinetic is the worst choice at 55%."],
-        ["Why", "Every LAD is guaranteed to drop <b>Verity Cryo Tech</b>, of the kind that fits that storm's space (high-sec, low-sec or null-sec)."],
         ["Hidden site", "Following a LAD when it warps, instead of killing it at once, can lead to a hidden site called <b>DarkCity Processing</b>. Destroying the <b>GRYLA</b> battleship there gives the <a href=\"#achievements\">hidden achievement</a>. Its ships are in the table below. We haven't found one ourselves yet."],
         ["The 13", "Airlock-Slammer, Data-Sniffer, Ectoplasm-Skimmer, Express Radiation-Rogue, Freezer-Thief, Fuel-Stealer, Livestock-Liberator, Power-Drainer, Ration-Grabber, Recycler-Raider, Scanner-Jacker, Tool-Swiper, Water-Sucker."],
         ["Ships", "Something fast to lock, with a probe launcher for combat probes and a warp scrambler. We used the Jackdaw below."]
@@ -79,7 +77,7 @@
       "fits": [
         {"name":"Jackdaw, probes and a scrambler","where":"High-sec Yoiul LAD hunting, solo","verdict":"A very easy kill once it's held.","notes":"An Expanded Probe Launcher with combat probes finds the LAD quickly, and the Warp Scrambler holds it. It didn't shoot back and there were no other NPCs around. The Power-Drainer died to six volleys of Scourge Fury light missiles in about half a minute, roughly 4,800 damage.","eft":"[Jackdaw, Jackdaw Winter Nexus]\n[Empty Low slot]\nBallistic Control System II\nBallistic Control System II\n\nWarp Scrambler II\nGistum C-Type Medium Shield Booster\nRepublic Fleet Small Cap Battery\nMultispectrum Shield Hardener II\n1MN Afterburner II\n\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nLight Missile Launcher II\nSisters Expanded Probe Launcher\n\nSmall Warhead Calefaction Catalyst II\nSmall EM Shield Reinforcer I\nSmall EM Shield Reinforcer I\n\nSisters Combat Scanner Probe x8"}
       ],
-      "pays": "One piece of Cryo Tech each, of a random kind for the space you're in. Our six high-sec kills gave <b>3 Cryostatic Estimators</b> (data sites), <b>2 Cryostorm Clarifiers</b> (combat sites) and <b>1 Cryograph Diffractor</b> (ice fields). Only one of the six, the Power-Drainer, also dropped its Display, a keepsake named after it. At Jita prices that's a few million ISK a kill; the Cryo Tech table below has the current figures. The other seven LADs: <span class=\"tbd\">TBD</span>", "paysUnit": "what else they drop"
+      "pays": "Every LAD is guaranteed one piece of Cryo Tech, of a random kind for the space you're in (high-sec, low-sec or null-sec). Our six high-sec kills gave <b>3 Cryostatic Estimators</b> (data sites), <b>2 Cryostorm Clarifiers</b> (combat sites) and <b>1 Cryograph Diffractor</b> (ice fields). Only one of the six, the Power-Drainer, also dropped its Display, a keepsake named after it. At Jita prices that's a few million ISK a kill; the Cryo Tech table below has the current figures.", "paysUnit": "what else they drop"
     }
   ],
 
@@ -112,8 +110,8 @@
 
   "darkNpcsNote": "The hidden DarkCity Processing site, from the game's data files as published by Hoboleaks (build 3798390). Same columns as npcs. Damage and resistances are worked out from the raw attributes; neither ship has a bounty.",
   "darkNpcs": [
-    ["GRYLA", "Battleship, Nightmare class · 15,000 shield, 13,000 armor, 12,000 hull", "Stasis webifier, warp disruptor (15 km), and Poki SW-600 webbing drones", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
-    ["LPLUDI", "Cruiser, Phantasm class · 6,000 shield", "Energy neutralizer (35 GJ every 5 seconds, 12 km), target painter, repairs shields", 0, [58, 42, null, null], [60, 66, 73, 77], [58, 45, 37, 32]]
+    ["GRYLA", "Battleship, Nightmare class · 40,000 hit points · 427 DPS", "Stasis webifier, 85% slower (1 km); warp disruptor (15 km); Poki SW-600 webbing drones; repairs shields", 0, [null, 40, 60, null], [60, 61, 76, 71], [50, 35, 20, 25]],
+    ["LPLUDI", "Cruiser, Phantasm class · 11,000 hit points · 24 DPS", "Energy neutralizer, 35 GJ every 5 seconds (12 km); target painter (20 km); repairs shields", 0, [58, 42, null, null], [60, 66, 73, 77], [58, 45, 37, 32]]
   ],
 
   "challenges": [
@@ -289,6 +287,7 @@
     ["CCP: Winter Nexus Is Live: Brave the Storms (8 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-is-live-brave-the-storms"],
     ["CCP: patch notes, version 24.02 (8 Dec 2026)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"],
     ["Erstschlag wiki: Winter Nexus 2026 (low-sec and upgraded combat sites, more fits, the hidden achievement; checked 8 Dec 2026)", "https://wiki.erst.live/shelves/winter-nexus"],
+    ["CCP's item data through ESI (every enemy ship's stats, the Cryo Tech and booster descriptions)", "https://developers.eveonline.com/"],
     ["Hoboleaks: game data changes in the Winter Nexus build (the hidden achievement's requirement, the DarkCity ships)", "https://www.hoboleaks.space/Tranquility_3787317-3798390"],
     ["Ashterothi: EVE Universe Show, launch day (ice field tips, a Faded Cache report)", "https://www.youtube.com/watch?v=IzXZLlBNYjo"],
     ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"]
