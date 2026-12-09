@@ -91,7 +91,6 @@
   <h2 id="achievements">Achievements</h2>
   <p id="achIntro"></p>
   <div class="tablewrap"><table class="t" id="achTable"></table></div>
-  <p class="note" id="achNote"></p>
 
   <h2 id="sources">Sources</h2>
   <ul class="points" id="sourceList"></ul>
@@ -225,10 +224,9 @@
   $("boostTable").innerHTML = `<thead><tr><th>Booster</th><th>Effect</th><th class="num">Level I / II / III / IV</th></tr></thead><tbody>` +
     wn.boosters.map(([n, e, v]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(e)}</td><td class="num">${EV.esc(v)}</td></tr>`).join("") + `</tbody>`;
 
-  $("achIntro").innerHTML = `Four achievements under "Winter Nexus YC128" in the Achievements window. Finishing all four completes a fifth, which gives the title <b>${EV.esc(wn.achievementTitle)}</b>. They expire when the event ends.`;
+  $("achIntro").innerHTML = `Six achievements under "Winter Nexus YC128" in the Achievements window (NeoCom, Paragon Services, Achievements): four to work on, a fifth for finishing those four, and a hidden one. They expire when the event ends.`;
   $("achTable").innerHTML = `<thead><tr><th>Achievement</th><th>Do this</th><th>What counts</th></tr></thead><tbody>` +
-    wn.achievements.map(([n, t, c]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(t)}</td><td>${EV.esc(c)}</td></tr>`).join("") + `</tbody>`;
-  $("achNote").innerHTML = `A sixth, hidden achievement called <b>${EV.esc(wn.hiddenAchievement)}</b> stays secret until you complete it. You don't need it for the title. ${wn.hiddenHow ?? `What triggers it: ${TBD}`}`;
+    wn.achievements.map(([n, t, c]) => `<tr><td><b>${EV.esc(n)}</b></td><td>${t}</td><td>${c}</td></tr>`).join("") + `</tbody>`;
 
   $("sourceList").innerHTML = wn.sources.map(([t, u]) => `<li><a href="${EV.esc(u)}" target="_blank" rel="noopener">${EV.esc(t)}</a></li>`).join("") +
     `<li>Our own in-game checks on ${EV.date(wn.checked)}: the reward track and its challenges, all 30 login gifts, the achievements, the Nexus FreeNet store, the crate descriptions and the storm effects; two high-sec combat site runs with their combat logs; a high-sec data site; ice mining and a salvage package; and six Yoiul LAD kills.</li>`;

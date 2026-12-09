@@ -331,11 +331,10 @@
     ["Slaying Wights", "Destroy 150 Sansha's Nation hostiles in Wightstorm sites", "Any Frostwight, Icewight, Stormwight or Stormlord counts"],
     ["Plunder the Storm", "Hack 35 containers in Wightstorm sites", "Communications Relay, Strategic Node, Cryptographic Array, and the Hackable relays"],
     ["Ice Breaker", "Mine 500 Volatile Ice in Volatile Ice Fields", "Faded, Fresh or Friable"],
-    ["Unwelcome Guests", "Combat scan down and destroy all 13 kinds of InterBus Yoiul LAD", "One of each; all 13 are in every storm"]
+    ["Unwelcome Guests", "Combat scan down and destroy all 13 kinds of InterBus Yoiul LAD", "One of each; all 13 are in every storm"],
+    ["Wightstorm Sovereign", "Complete the four achievements above", "Gives the title <b>Wightstorm Sovereign</b>"],
+    ["Cancelling Dinner", "Destroy the <b>GRYLA</b> battleship in a hidden DarkCity Processing site", "Hidden: it stays secret in the window until you complete it, and isn't needed for the title. <a href=\"#darkcity\">How to find the site</a>"]
   ],
-  "achievementTitle": "Wightstorm Sovereign",
-  "hiddenAchievement": "Cancelling Dinner",
-  "hiddenHow": "Destroy the <b>GRYLA</b> battleship in a hidden <b>DarkCity Processing</b> site. <a href=\"#darkcity\">How to find it</a> is under What to do.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
