@@ -158,8 +158,8 @@ h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--ac
 details.stormfind{margin:10px 0 4px;max-width:78ch;--ice:#6dd9fd;border-color:rgba(109,217,253,.45);border-left:3px solid var(--ice);background:linear-gradient(90deg,rgba(109,217,253,.10),rgba(109,217,253,.03) 60%),var(--panel2)}
 details.stormfind summary b{color:var(--ice)}
 details.stormfind summary:hover b{color:#c4f1ff}
-details.stormfind:not([open]){animation:sfGlow 2.4s ease-in-out 3}
-@keyframes sfGlow{50%{box-shadow:0 0 0 1px rgba(109,217,253,.5),0 0 12px rgba(109,217,253,.35)}}
+details.stormfind:not([open]){animation:sfGlow 2.2s ease-in-out 5}
+@keyframes sfGlow{50%{border-color:var(--ice);box-shadow:0 0 0 1px rgba(109,217,253,.9),0 0 18px 2px rgba(109,217,253,.6),0 0 40px 6px rgba(109,217,253,.25);background:linear-gradient(90deg,rgba(109,217,253,.22),rgba(109,217,253,.07) 60%),var(--panel2)}}
 @media (prefers-reduced-motion:reduce){details.stormfind:not([open]){animation:none}}
 details.stormfind ol{margin:4px 0 6px;padding-left:22px}
 .sf-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 8px}
