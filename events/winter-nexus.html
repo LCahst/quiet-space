@@ -235,6 +235,30 @@
   $("cryoTable").innerHTML = `<thead><tr><th>Item</th><th>Works in</th><th>What it does</th><th class="num">Jita price</th></tr></thead><tbody>` +
     wn.cryoTech.map(([n, kind, where, what], i, all) => `${i === 0 || all[i - 1][1] !== kind ? `<tr class="grp"><td colspan="4">${EV.esc(kind)} sites</td></tr>` : ""}<tr><td><b>${EV.esc(n)}</b></td><td>${EV.esc(where)}</td><td>${EV.esc(what)}</td><td class="num">${P(n)?.thin ? `<span class="muted">${EV.isk(V(n))}</span>` : EV.isk(V(n))}</td></tr>`).join("") + `</tbody>`;
 
+  // a small dot in the security colour before "high-sec", "low-sec" or "null-sec": in the tables, and in the card
+  // rows that say where each site is. Only the first mention of each band in a cell or row, so prose stays quiet.
+  const SEC_BANDS = { high: "High-sec", low: "Low-sec", null: "Null-sec" };
+  const markSec = root => {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) if (/\b(high|low|null)-sec\b/i.test(walk.currentNode.nodeValue)) nodes.push(walk.currentNode);
+    const seen = new Set();
+    for (const t of nodes) {
+      const frag = document.createDocumentFragment(); let last = 0;
+      t.nodeValue.replace(/\b(high|low|null)-sec\b/gi, (m, b, i) => {
+        b = b.toLowerCase();
+        if (seen.has(b)) return m;
+        seen.add(b);
+        const w = Object.assign(document.createElement("span"), { className: "nowrap" }); // dot and word stay on one line
+        w.append(Object.assign(document.createElement("i"), { className: `sec-dot sec-${b}`, title: SEC_BANDS[b] }), m);
+        frag.append(t.nodeValue.slice(last, i), w);
+        last = i + m.length; return m;
+      });
+      if (last) { frag.append(t.nodeValue.slice(last)); t.replaceWith(frag); }
+    }
+  };
+  document.querySelectorAll("#npcTable td, #cryoTable td, #acts details.loot td.lead-cell").forEach(markSec);
+  document.querySelectorAll("#acts dt").forEach(dt => { if (/^(Sites|Ice|Bounties|Low-sec and upgrades)$/.test(dt.textContent)) markSec(dt.nextElementSibling); });
+
   $("acts").addEventListener("click", ev => {
     const b = ev.target.closest("button.copyfit"); if (!b) return;
     navigator.clipboard.writeText(b.closest("details").querySelector("pre").textContent).then(() => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy fit"; }, 1500); }, () => { b.textContent = "Couldn't copy: select the text instead"; });

@@ -169,3 +169,8 @@ details.stormfind ol{margin:4px 0 6px;padding-left:22px}
 .sf-form .btn:hover{background:var(--line)}
 .sf-form .btn.off{opacity:.5;border-color:var(--line)}
 .sf-form .btn{border-color:var(--ice)}
+/* security band dots (Winter Nexus): the game's security colours, softened for the dark page */
+.sec-dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin:0 .32em .08em 0;vertical-align:middle;opacity:.9}
+.sec-high{background:#4f8fe8}
+.sec-low{background:#d9822b}
+.sec-null{background:#c84a4f}

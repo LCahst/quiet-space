@@ -46,7 +46,7 @@
     {
       "name": "Data sites", "sub": "Wightstorm data sites, scanned down with probes in storm systems",
       "rows": [
-        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. The other two kinds are the <b>Wightstorm Strategic Node</b> and <b>Wightstorm Crypto Facility</b>, whose Strategic Node and Cryptographic Array containers also count for the challenge."],
+        ["Sites", "In high-sec the site is a <b>Wightstorm Comms Relay</b>, a data signature holding one <b>Communications Relay</b> container. The other two kinds are the <b>Wightstorm Strategic Node</b> in low-sec and the <b>Wightstorm Crypto Facility</b> in null-sec, whose Strategic Node and Cryptographic Array containers also count for the challenge."],
         ["Scanning them down", "Every one we've found has been <b>level 4 difficulty</b>. You'll want <b>at least 85 probe strength</b>: it can be done with less, but 85 or more makes it much easier, and the more you have the faster it should go. <b>To check yours, hover over a loaded probe launcher in the fitting window.</b>"],
         ["What happens", "Hack the container with a Data Analyzer. There's one container and often several pilots after it: at our first high-sec site two other explorers were already there and had it open before we could, so be quick. The hack itself is short."],
         ["Ships", "Any exploration ship with a Data Analyzer. One with extra mid slots is nice: they take scan strength modules, and more scan strength gets the level 4 sites scanned down faster. A budget fit and a tech 2 one are below."],
@@ -65,7 +65,7 @@
     {
       "name": "Ice mining", "sub": "Volatile Ice Fields in storm systems; small and medium mining and hauling ships only",
       "rows": [
-        ["Ice", "<b>Faded</b>, <b>Fresh</b> and <b>Friable Volatile Ice</b>. It can't be refined. The high-sec field is listed in the probe scanner as a Fading Volatile Ice Field, an ore site you can warp to without probes."],
+        ["Ice", "<b>Faded</b> (high-sec), <b>Fresh</b> (low-sec) and <b>Friable Volatile Ice</b> (null-sec). It can't be refined. The high-sec field is listed in the probe scanner as a Fading Volatile Ice Field, an ore site you can warp to without probes."],
         ["What happens", "Mine the ice (the high-sec field we used had 20 asteroids), then fly to the processor in the site, in high-sec an <b>ORE Faded Volatile Ice Processor</b>, and open its Item Trader."],
         ["Hostiles", "Expect light resistance. There were Sansha frigate wrecks in the high-sec field when we got there, so a few frigates can turn up: bring drones or a little tank."],
         ["Worth knowing", "From <a href=\"https://www.youtube.com/watch?v=IzXZLlBNYjo\" target=\"_blank\" rel=\"noopener\">Ashterothi's launch-day show</a>: once the last of the field's original asteroids is mined out, the site's beacon disappears but the ice respawns. Stay inside and you can keep mining where others can only find you with combat probes. Mining crits aren't happening on event ice; a CCP developer in his chat called that unintended, so it may be fixed."],
