@@ -3108,7 +3108,9 @@ footer .contact p{margin:0 0 10px}
   const ADV_EXAMPLES = [
     ["Quiet industry base", "Low sec (0.1 to 0.4) with manufacturing, research and a clone bay in one station", { secMin: 0.1, secMax: 0.4, services: ["factory", "labratory", "cloning"] }],
     ["Level 4 mission hub", "High sec, a level 4 Security mission agent, with a market and clone bay in the agent’s station", { secMin: 0.5, services: ["market", "cloning"], agents: [{ levels: [4], div: "security", kind: "mission", corp: "", locator: false }] }],
-    ["Watchable mining spot", "At least 5 asteroid belts, a belt within d-scan range of every stargate, and no more than 2 stargates", { minBelts: 5, dscan: true, maxGates: 2 }]
+    ["Watchable mining spot", "At least 5 asteroid belts, a belt within d-scan range of every stargate, and no more than 2 stargates", { minBelts: 5, dscan: true, maxGates: 2 }],
+    // a Winter Nexus ice storm covers its centre and everything 2 jumps out; the player types the centre from the in-game map
+    ["Ice storm systems", "A storm's centre and every system within 2 jumps of it. Type the red centre system from the in-game map's Metaliminal Storms filter into Near a system", { nearJumps: 2 }]
   ];
 
   function loadAdvData() {
@@ -3378,7 +3380,7 @@ footer .contact p{margin:0 0 10px}
     const ex = el("div", "adv-chips"); ex.append(el("span", "adv-lbl", "Examples"));
     for (const [name, desc, o] of ADV_EXAMPLES) {
       const b = el("button", "btn adv-chip", name); b.type = "button"; b.title = desc;
-      b.addEventListener("click", () => { adv.draft = { ...advBlank(), ...JSON.parse(JSON.stringify(o)) }; adv.draft.agents = adv.draft.agents.map(a => ({ ...advAgentBlank(), ...a })); buildAdvForm(); advRefreshCount(); });
+      b.addEventListener("click", () => { adv.draft = { ...advBlank(), ...JSON.parse(JSON.stringify(o)) }; adv.draft.agents = adv.draft.agents.map(a => ({ ...advAgentBlank(), ...a })); buildAdvForm(); advRefreshCount(); if (o.nearJumps != null && !o.near) $("advNear")?.focus(); });
       ex.append(b);
     }
     top.append(ex);
@@ -3414,17 +3416,20 @@ footer .contact p{margin:0 0 10px}
     regF.append(regS, el("small", "adv-note", "To pick more than one region, hold Ctrl (⌘ on a Mac) while you click each one. Ctrl-click a picked region to unpick it. On a phone, just tap each region."));
     // Near a system: the jumps box only appears once a real system is typed, starting at 5 jumps
     const nearF = el("label", "r-field"); nearF.append("Near a system");
-    const nearI = document.createElement("input"); nearI.setAttribute("list", "rSystems"); nearI.autocomplete = "off"; nearI.spellcheck = false; nearI.placeholder = "Type a system name"; nearI.value = c.near;
+    const nearI = document.createElement("input"); nearI.setAttribute("list", "rSystems"); nearI.autocomplete = "off"; nearI.spellcheck = false; nearI.placeholder = "Type a system name"; nearI.value = c.near; nearI.id = "advNear";
     nearF.append(nearI);
     const jumpsF = el("label", "r-field"), jumpsT = document.createTextNode("");
     const jumpsI = document.createElement("input"); jumpsI.type = "number"; jumpsI.min = 0; jumpsI.max = 30; jumpsI.step = 1; jumpsI.inputMode = "numeric";
     jumpsF.append(jumpsT, jumpsI);
+    // the jump count waiting for a real system name (a starter search's, or the last one used), so it isn't lost
+    // while a name is half typed
+    let pendingJumps = c.nearJumps;
     const syncNear = () => {
       const id = findSystemByName(c.near);
       jumpsF.hidden = id === null;
-      if (id === null) { c.nearJumps = null; return; }
+      if (id === null) { if (c.nearJumps !== null) pendingJumps = c.nearJumps; c.nearJumps = null; return; }
       jumpsT.textContent = `Max jumps from ${catalog.systems[id].n}`;
-      if (c.nearJumps === null) c.nearJumps = 5;
+      if (c.nearJumps === null) c.nearJumps = pendingJumps ?? 5;
       jumpsI.value = c.nearJumps;
     };
     nearI.addEventListener("input", () => { c.near = nearI.value.trim(); syncNear(); changed(); });

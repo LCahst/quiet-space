@@ -41,6 +41,21 @@
 
   <h2 id="storms">Finding a storm</h2>
   <ul class="points" id="stormList"></ul>
+  <details class="fit stormfind" id="stormFind">
+    <summary><b>Find a quiet corner of a storm</b> <span class="muted">· on Quiet Space's system list</span></summary>
+    <ol>
+      <li>In game, open the map and pick the <b>Metaliminal Storms</b> colour filter. Find a storm's <b>red centre system</b>.</li>
+      <li>Type that system here:</li>
+    </ol>
+    <form class="sf-form" onsubmit="return false">
+      <input id="sfCentre" list="sfSystems" autocomplete="off" spellcheck="false" placeholder="Storm centre, e.g. Youl" aria-label="Storm centre system">
+      <datalist id="sfSystems"></datalist>
+      <label><input type="checkbox" id="sfHigh"> High-sec only</label>
+      <label><input type="checkbox" id="sfQuiet"> No kills in the last hour</label>
+      <a class="btn" id="sfGo" href="../" target="_blank" rel="noopener">Show this storm on Quiet Space</a>
+    </form>
+    <p class="muted" id="sfNote">It opens our system list searched to the centre and every system within 2 jumps of it, the whole storm. Sort by <b>Jumps</b> or <b>NPCs</b> in the last hour: the lower they are, the fewer people are there, and a system with far more NPC kills than its neighbours is probably where sites are being run.</p>
+  </details>
 
   <h2 id="what">What to do</h2>
   <p>Four activities, each with its own challenge on the reward track. Every one of them can be done in high-sec. <b>Cryo Tech</b> is the new twist: an item you can spend at a site to make it harder and richer.</p>
@@ -131,6 +146,39 @@
   $("tbdbox").innerHTML = `<b>Still being checked:</b> ${wn.tbd.map(EV.esc).join("; ")}. Where a figure is missing it's marked ${TBD}, and we'll fill it in as we run those sites. Everything else is from the game itself, CCP's item data or a source named next to it; last checked ${EV.date(wn.checked)}.`;
 
   $("stormList").innerHTML = wn.storm.map(s => `<li>${s}</li>`).join("");
+
+  // "Find a quiet corner of a storm": builds a link to the home page's advanced search (#adv=, the format the home
+  // page reads) for the centre and everything within 2 jumps of it. System names for the autocomplete come from the
+  // home page's catalog, loaded only when the box is first opened.
+  {
+    const sf = $("stormFind"), inp = $("sfCentre"), go = $("sfGo");
+    let names = null;
+    const known = () => names ? names.get(inp.value.trim().toLowerCase()) : inp.value.trim();
+    const update = () => {
+      const centre = known();
+      const c = { near: centre || inp.value.trim(), nearJumps: 2 };
+      if ($("sfHigh").checked) c.secMin = 0.5;
+      if ($("sfQuiet").checked) c.noKills1h = true;
+      const ok = !!centre;
+      go.href = ok ? "../#adv=" + encodeURIComponent(JSON.stringify(c)) : "../";
+      go.classList.toggle("off", !ok);
+      go.setAttribute("aria-disabled", String(!ok));
+    };
+    sf.addEventListener("toggle", async () => {
+      if (!sf.open || names) return;
+      names = new Map();
+      try {
+        const cat = await (await fetch("../data/catalog.json")).json();
+        const list = Object.entries(cat.systems).filter(([id]) => +id < 31000000).map(([, s]) => s.n).sort();
+        for (const n of list) names.set(n.toLowerCase(), n);
+        $("sfSystems").replaceChildren(...list.map(n => Object.assign(document.createElement("option"), { value: n })));
+      } catch { names = null; } // no catalog (e.g. opened locally): any name typed is passed on as it is
+      update();
+    });
+    for (const id of ["sfCentre", "sfHigh", "sfQuiet"]) $(id).addEventListener("input", update);
+    go.addEventListener("click", ev => { if (go.classList.contains("off")) { ev.preventDefault(); inp.focus(); } });
+    update();
+  }
 
   // a fit, folded away until it's opened: our verdict, notes, and the fit in the game's import format with a copy button
   const fitBox = f => `<details class="fit"><summary><b>${EV.esc(f.name)}</b> <span class="muted">· ${EV.esc(f.where)} · ${EV.esc(f.verdict)}</span></summary><p>${EV.esc(f.notes)}</p><pre>${EV.esc(f.eft)}</pre><button type="button" class="copyfit">Copy fit</button> <span class="muted">Paste it in game with Fitting, Import from clipboard.</span></details>`;
