@@ -38,6 +38,7 @@ p{margin:0 0 12px;max-width:78ch}
 .tipbox .tiplist b{color:inherit}
 .good{color:var(--good)} .bad{color:var(--bad)}
 .nowrap{white-space:nowrap}
+.t td.num .wrap{white-space:normal}
 
 /* event cards (overview) */
 .evcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
@@ -142,3 +143,14 @@ button.copyfit:hover{color:#fff}
 .act .pay details.loot{margin-top:8px}
 .act .pay details.loot table{font-size:.88rem}
 h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--accent)}
+/* the run-by-run boxes on narrow phones: each row becomes a small block of labelled lines instead of a table that scrolls */
+@media (max-width:520px){
+  .act details.loot table,.act details.loot tbody,.act details.loot tr,.act details.loot td{display:block;width:auto}
+  .act details.loot thead{display:none}
+  .act details.loot tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  .act details.loot td{border:0;padding:1px 0;text-align:left;white-space:normal}
+  .act details.loot td.lead-cell{font-weight:600}
+  .act details.loot td[data-label]:not(.lead-cell)::before{content:attr(data-label) ": ";color:var(--muted)}
+  .act details.loot td.num br{display:none}
+  .act details.loot td.num .wrap::before{content:" · "}
+}
