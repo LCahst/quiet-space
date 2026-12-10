@@ -30,6 +30,8 @@ for (const ev of EVENTS) {
   // store (rows with a "price" name: the item itself, or what a blueprint builds) and priceNames (anything else)
   for (const s of d.store || []) if (s.price) names.add(s.price);
   for (const n of d.priceNames || []) names.add(n);
+  // every item in our recorded runs (activities[].loot[].items: [name, count]), so each run is valued at Jita
+  for (const a of d.activities || []) for (const r of a.loot || []) for (const [n] of r.items || []) names.add(n);
   for (const e of Object.values(d.empires || {})) {
     names.add(e.token); names.add(e.ore);
     for (const it of Object.values(e.items)) names.add(it);
@@ -81,12 +83,29 @@ const failed = await pool(items, 6, async it => {
   }
   const traded30d = hist.reduce((a, d) => a + d.volume, 0);
   const last = hist.length ? hist[hist.length - 1] : null;
+  const sellVolume = sells.reduce((a, o) => a + o.volume_remain, 0);
+  // value: the site's one standard Jita price. The average of the cheapest sell orders that make up the first 5% of
+  // what's on sale, so one lowball order can't set it; for items with almost nothing on sale or hardly any trades,
+  // where the order book says little, Jita's latest daily average trade price instead.
+  let value = null, valueBasis = null;
+  if (sellVolume >= 10 && traded30d >= 10) {
+    const want = Math.max(1, Math.ceil(sellVolume * 0.05));
+    let got = 0, isk = 0;
+    for (const o of [...sells].sort((a, b) => a.price - b.price)) {
+      const q = Math.min(o.volume_remain, want - got);
+      got += q; isk += q * o.price;
+      if (got >= want) break;
+    }
+    value = isk / got; valueBasis = "sell";
+  } else if (last) { value = last.average; valueBasis = "average"; }
+  else if (sells.length) { value = Math.min(...sells.map(o => o.price)); valueBasis = "sell"; }
   prices[it.name] = {
     typeId: it.id,
+    value, valueBasis,
     buy: buys.length ? Math.max(...buys.map(o => o.price)) : null,
     sell: sells.length ? Math.min(...sells.map(o => o.price)) : null,
     buyVolume: buys.reduce((a, o) => a + o.volume_remain, 0),
-    sellVolume: sells.reduce((a, o) => a + o.volume_remain, 0),
+    sellVolume,
     traded30d, tradedDays: hist.filter(d => d.volume > 0).length,
     lastAverage: last ? last.average : null,
     // thin: hardly trades, so the order book says little about what it's worth
@@ -98,7 +117,7 @@ log(`${Object.keys(prices).length} priced, ${failed} failed, ${unknown.length} n
 await writeFile(`${OUT}/prices.json`, JSON.stringify({
   fetchedAt: new Date().toISOString(),
   market: "Jita IV - Moon 4 - Caldari Navy Assembly Plant (The Forge)", source: "CCP ESI market orders and history",
-  basis: "buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; thin = fewer than 10 traded in 30 days",
+  basis: "value = the site's standard Jita price: average of the cheapest Jita 4-4 sell orders making up the first 5% of units on sale, or the latest daily average trade price (valueBasis average) when fewer than 10 are on sale or fewer than 10 traded in 30 days; buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; thin = fewer than 10 traded in 30 days",
   failed, unknown, items: Object.fromEntries(Object.entries(prices).sort((a, b) => a[0].localeCompare(b[0])))
 }, null, 1));
 log(`wrote ${OUT}/prices.json`);
