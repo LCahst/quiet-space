@@ -155,7 +155,12 @@ h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--ac
   .act details.loot td.num .wrap::before{content:" · "}
 }
 /* Winter Nexus: "Find a quiet corner of a storm" fold-out */
-details.stormfind{margin:10px 0 4px;max-width:78ch}
+details.stormfind{margin:10px 0 4px;max-width:78ch;--ice:#6dd9fd;border-color:rgba(109,217,253,.45);border-left:3px solid var(--ice);background:linear-gradient(90deg,rgba(109,217,253,.10),rgba(109,217,253,.03) 60%),var(--panel2)}
+details.stormfind summary b{color:var(--ice)}
+details.stormfind summary:hover b{color:#c4f1ff}
+details.stormfind:not([open]){animation:sfGlow 2.4s ease-in-out 3}
+@keyframes sfGlow{50%{box-shadow:0 0 0 1px rgba(109,217,253,.5),0 0 12px rgba(109,217,253,.35)}}
+@media (prefers-reduced-motion:reduce){details.stormfind:not([open]){animation:none}}
 details.stormfind ol{margin:4px 0 6px;padding-left:22px}
 .sf-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 8px}
 .sf-form input[type=text],.sf-form input:not([type]){font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 9px;min-width:14em}
@@ -163,3 +168,4 @@ details.stormfind ol{margin:4px 0 6px;padding-left:22px}
 .sf-form .btn{display:inline-block;font-family:var(--cond);font-size:.95rem;color:var(--ink);text-decoration:none;background:var(--panel2);border:1px solid var(--accent);border-radius:4px;padding:6px 14px}
 .sf-form .btn:hover{background:var(--line)}
 .sf-form .btn.off{opacity:.5;border-color:var(--line)}
+.sf-form .btn{border-color:var(--ice)}
