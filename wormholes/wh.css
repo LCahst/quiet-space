@@ -170,3 +170,8 @@ footer p{max-width:none;margin:0 0 6px}
 .snote{font-family:var(--cond);font-size:.92rem;margin:6px 0 0}
 .ssrc{margin-top:10px;padding-top:6px;border-top:1px dashed #1d2a3c}
 .h-sub{font-family:var(--cond);font-size:.95rem;font-weight:400;color:var(--muted);margin-left:8px}
+/* generated system and wormhole-type pages (scripts/wh/build-pages.mjs) */
+.crumbs{margin:0 0 6px}
+.crumbs a{color:inherit}
+.syslist{line-height:1.9;word-spacing:.25em}
+.detail .card h2{font-size:1.05rem}

@@ -52,7 +52,7 @@
   <h2 id="sitesH">Sites</h2>
   <div id="sites"></div>
 
-  <p style="margin-top:22px"><a id="searchLink" href="search.html">List every system in this class</a></p>
+  <p style="margin-top:22px"><a id="searchLink" href="search.html">List every system in this class</a> · <a id="sysLink" href="systems/">each system's own page</a></p>
 </main>
 <script src="wh.js"></script>
 <script>
@@ -68,6 +68,7 @@
   const [note, srcs] = WH.CLASS_NOTES[g.key];
   document.getElementById("intro").innerHTML = WH.esc(note) + srcs.map(s => WH.src(s)).join("");
   document.getElementById("searchLink").href = `search.html?class=${g.key}`;
+  document.getElementById("sysLink").href = `systems/#${g.key}`;
 
   const [sys, holes, effects, ships, kills, sitesData, wand] = await Promise.all(["systems", "holes", "effects", "ships-fit", "kills", "sites", "wanderers"].map(n => WH.load(n).catch(() => null)));
   const list = sys.systems.filter(s => g.classes.includes(s.class));

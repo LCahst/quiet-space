@@ -116,7 +116,7 @@
           ${s.shattered ? `<p class="note" style="margin-top:8px">Shattered system: planetary interaction isn't possible here.${WH.src("euPI")}</p>` : ""}
           ${s.noAnchor.includes(65) ? '<p class="note" style="margin-top:8px">Player structures cannot be anchored here.</p>' : ""}</div>
       </div>
-      <p class="note" style="margin-top:10px">More on this system: <a href="https://zkillboard.com/system/${s.id}/" target="_blank" rel="noopener">zKillboard</a> · <a href="https://anoik.is/systems/${encodeURIComponent(s.name)}" target="_blank" rel="noopener">anoik.is</a></p>`;
+      <p class="note" style="margin-top:10px">More on this system: <a href="systems/${/^J\d{6}$/.test(s.name) ? s.name : s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}">its own page</a> · <a href="https://zkillboard.com/system/${s.id}/" target="_blank" rel="noopener">zKillboard</a> · <a href="https://anoik.is/systems/${encodeURIComponent(s.name)}" target="_blank" rel="noopener">anoik.is</a></p>`;
   }
   run();
   WH.footer();

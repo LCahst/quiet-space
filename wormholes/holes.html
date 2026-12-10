@@ -168,7 +168,7 @@
   function run() {
     const q = $("code").value.trim().toUpperCase(), to = $("to").value;
     $("holes").querySelector("tbody").innerHTML = H.filter(h => (!q || h.code.includes(q)) && (!to || h.targetLabel === to)).map(h =>
-      `<tr><td><b>${h.code}</b></td><td>${WH.esc(h.targetLabel)}</td><td class="num">${WH.massShort(h.maxJumpMass)}</td><td class="num">${WH.massShort(h.totalMass)}</td><td class="num">${h.regenPerDay ? WH.massShort(h.regenPerDay) : "–"}</td><td class="num">${WH.hours(h.lifetimeMin)}</td><td class="cond nowrap">${WH.sigText(sigs?.holes[h.code])}</td></tr>`).join("");
+      `<tr><td><b><a href="types/${h.code}">${h.code}</a></b></td><td>${WH.esc(h.targetLabel)}</td><td class="num">${WH.massShort(h.maxJumpMass)}</td><td class="num">${WH.massShort(h.totalMass)}</td><td class="num">${h.regenPerDay ? WH.massShort(h.regenPerDay) : "–"}</td><td class="num">${WH.hours(h.lifetimeMin)}</td><td class="cond nowrap">${WH.sigText(sigs?.holes[h.code])}</td></tr>`).join("");
   }
   $("code").addEventListener("input", run); $("to").addEventListener("input", run);
   run();
