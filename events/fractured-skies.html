@@ -60,7 +60,7 @@
   <h2 id="shop">Trader shop</h2>
   <p id="shopIntro"></p>
   <div class="tablewrap"><table class="t" id="shopTable"></table></div>
-  <p class="note">ISK per token uses the Jita buy price (what you'd get selling now). Items marked "rarely traded" changed hands fewer than 10 times in 30 days, so their order book says little about their worth. The scanning blueprint crates can't be sold on the market.</p>
+  <p class="note"><b>Jita price</b>, here and everywhere on this page, is worked out the way <a href="https://evetycoon.com/market" target="_blank" rel="noopener">EVE Tycoon</a> does it: the average of the cheapest Jita 4-4 sell orders making up the first 5% of what's on sale, leaving out orders priced over ten times the cheapest, so a single odd order can't set it. For items with fewer than 10 on sale or fewer than 10 traded in 30 days, it's the cheapest sell order, and with nothing on sale, Jita's latest daily average trade. ISK per token uses that price. Items marked "rarely traded" changed hands fewer than 10 times in 30 days, so their order book says little about their worth. The scanning blueprint crates can't be sold on the market.</p>
 
   <h2 id="achievements">Achievements</h2>
   <p id="achIntro"></p>
@@ -100,6 +100,8 @@
 (async () => {
   const [fs, prices] = await Promise.all([EV.load("fractured-skies"), EV.optional("prices")]);
   const P = name => prices?.items?.[name] || null;
+  // the site's standard Jita price (prices.json "value", worked out the way EVE Tycoon does); null when there's no market
+  const V = name => P(name)?.value ?? null;
   const R = fs.rewards, N = fs.itemsPerToken;
   const keys = ["amarr", "caldari", "gallente", "minmatar"];
   let key = localStorage.getItem("ev-empire");
@@ -136,7 +138,7 @@
       fact("Campaign", `<span class="emp">${EV.esc(e.campaign)}</span>`) +
       fact("Racing against", `${EV.esc(rv.name)}: ${EV.esc(rv.campaign)}`) +
       fact("War HQ and trader", `${EV.esc(e.trader)}, outside ${EV.esc(e.station)}`) +
-      fact("Token", EV.esc(e.token) + (P(e.token)?.buy ? ` <span class="muted">· Jita buy ${EV.isk(P(e.token).buy)}</span>` : "")) +
+      fact("Token", EV.esc(e.token) + (V(e.token) ? ` <span class="muted">· Jita ${EV.isk(V(e.token))}</span>` : "")) +
       fact("General", EV.esc(e.general)) +
       fact("LP goes to", `${EV.esc(e.navy)} (expedition, cache) · ${EV.esc(e.militia)} (intel)`);
 
@@ -176,33 +178,33 @@
   }
 
   function renderWorth() {
-    const e = fs.empires[key], tok = P(e.token)?.buy;
+    const e = fs.empires[key], tok = V(e.token);
     if (!prices) { document.getElementById("worthTable").innerHTML = `<tbody><tr><td>Prices aren't available right now.</td></tr></tbody>`; return; }
     const row = (name, label, perItem, units) => {
-      const p = P(name), buy = p?.buy;
+      const buy = V(name);
       const value = perItem + (tok ? tok / units : 0);
       const diff = buy != null ? value - buy : null;
-      const verdict = buy == null ? `<span class="muted">no buyers at Jita</span>` : diff >= 0 ? `<span class="verdict good">Turn in</span>` : `<span class="verdict bad">Sell</span>`;
+      const verdict = buy == null ? `<span class="muted">no Jita market</span>` : diff >= 0 ? `<span class="verdict good">Turn in</span>` : `<span class="verdict bad">Sell</span>`;
       return `<tr><td>${EV.esc(name)}<br><span class="muted">${label}</span></td><td class="num">${EV.isk(buy)}</td><td class="num">${EV.isk(perItem)}</td><td class="num">${EV.isk(tok ? tok / units : null)}</td><td class="num"><b>${EV.isk(value)}</b></td><td>${verdict}${diff != null ? ` <span class="muted">(${diff >= 0 ? "+" : ""}${EV.isk(diff)} each)</span>` : ""}</td></tr>`;
     };
-    document.getElementById("worthTable").innerHTML = `<thead><tr><th>Item</th><th class="num">Jita buy<small>sell it now</small></th><th class="num">ISK + LP<small>per item</small></th><th class="num">Token share<small>1/${N} of a token</small></th><th class="num">Turn-in value<small>per item</small></th><th>Better to</th></tr></thead><tbody>` +
+    document.getElementById("worthTable").innerHTML = `<thead><tr><th>Item</th><th class="num">Jita price<small>if you sell it</small></th><th class="num">ISK + LP<small>per item</small></th><th class="num">Token share<small>1/${N} of a token</small></th><th class="num">Turn-in value<small>per item</small></th><th>Better to</th></tr></thead><tbody>` +
       ["expedition", "cache", "intel"].map(a => row(e.items[a], R[a].label, pay(a), N)).join("") +
       row(e.ore, "Mining: objective finished, token only", 0, fs.orePerToken) + `</tbody>`;
-    document.getElementById("worthNote").innerHTML = `Token valued at the Jita buy price of ${EV.esc(e.token)}${tok ? ` (${EV.isk(tok)})` : " (no buy orders right now)"}. Prices from ${EV.esc(prices.market)}, ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC. If you buy the items on buy orders instead of farming them, the same sum tells you whether a trade pays for itself.`;
+    document.getElementById("worthNote").innerHTML = `Token valued at the Jita price of ${EV.esc(e.token)}${tok ? ` (${EV.isk(tok)})` : " (no market right now)"}; the Jita price is explained under the trader shop. Prices from ${EV.esc(prices.market)}, ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC. If you buy the items instead of farming them, the same sum tells you whether a trade pays for itself.`;
   }
 
   let shopSort = "cost"; // cheapest first by default; the headers switch to ISK per token or by name
   function renderShop() {
     const e = fs.empires[key];
     const rows = [...fs.commonShop, ...e.shop].map(([cat, name, cost, count = 1]) => {
-      const p = P(name), each = p?.buy ?? null;
-      return { cat, name, cost, count, buy: each, sell: p?.sell ?? null, perToken: each != null && !p.thin ? each * count / cost : null, thin: p?.thin, traded: p?.traded30d, noMarket: !p || (p.buy == null && p.sell == null && !p.traded30d) };
+      const p = P(name), each = V(name);
+      return { cat, name, cost, count, value: each, perToken: each != null && !p.thin ? each * count / cost : null, thin: p?.thin, traded: p?.traded30d, noMarket: !p || (p.buy == null && p.sell == null && !p.traded30d) };
     });
     rows.sort((a, b) => shopSort === "value" ? (b.perToken ?? -1) - (a.perToken ?? -1) : shopSort === "cost" ? a.cost - b.cost || a.name.localeCompare(b.name) : a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
     document.getElementById("shopIntro").innerHTML = `Everything the ${EV.esc(e.trader)} sells for ${EV.esc(e.token)}s, with what it fetches at Jita. When the campaign finishes, its navy modules move to the ${EV.esc(e.militia)} loyalty point store.`;
     const th = (k, label, cls = "") => `<th class="${cls}"><button type="button" data-sort="${k}">${label}${shopSort === k ? " ▾" : ""}</button></th>`;
-    document.getElementById("shopTable").innerHTML = `<thead><tr>${th("cat", "Item")}${th("cost", "Tokens", "num")}<th class="num">Jita buy</th><th class="num">Jita sell</th>${th("value", "ISK per token", "num")}</tr></thead><tbody>` +
-      rows.map(r => `<tr><td>${EV.esc(r.count > 1 ? `${r.count}× ${r.name}` : r.name)}<br><span class="muted">${r.cat}${r.thin && !r.noMarket ? " · rarely traded" : ""}${r.noMarket ? " · not on the market" : ""}</span></td><td class="num">${EV.num(r.cost)}</td><td class="num">${EV.isk(r.buy == null ? null : r.buy * r.count)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.sell == null ? null : r.sell * r.count)}</span>` : EV.isk(r.sell == null ? null : r.sell * r.count)}</td><td class="num"><b>${EV.isk(r.perToken)}</b></td></tr>`).join("") + `</tbody>`;
+    document.getElementById("shopTable").innerHTML = `<thead><tr>${th("cat", "Item")}${th("cost", "Tokens", "num")}<th class="num">Jita price</th>${th("value", "ISK per token", "num")}</tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${EV.esc(r.count > 1 ? `${r.count}× ${r.name}` : r.name)}<br><span class="muted">${r.cat}${r.thin && !r.noMarket ? " · rarely traded" : ""}${r.noMarket ? " · not on the market" : ""}</span></td><td class="num">${EV.num(r.cost)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.value == null ? null : r.value * r.count)}</span>` : EV.isk(r.value == null ? null : r.value * r.count)}</td><td class="num"><b>${EV.isk(r.perToken)}</b></td></tr>`).join("") + `</tbody>`;
   }
   document.getElementById("shopTable").addEventListener("click", ev => { const b = ev.target.closest("button[data-sort]"); if (b) { shopSort = b.dataset.sort; renderShop(); } });
 
