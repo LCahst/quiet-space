@@ -84,21 +84,25 @@ const failed = await pool(items, 6, async it => {
   const traded30d = hist.reduce((a, d) => a + d.volume, 0);
   const last = hist.length ? hist[hist.length - 1] : null;
   const sellVolume = sells.reduce((a, o) => a + o.volume_remain, 0);
-  // value: the site's one standard Jita price. The average of the cheapest sell orders that make up the first 5% of
-  // what's on sale, so one lowball order can't set it; for items with almost nothing on sale or hardly any trades,
-  // where the order book says little, Jita's latest daily average trade price instead.
+  // value: the site's one standard Jita price, worked out the way EVE Tycoon does. Sell orders priced more than 10 times
+  // the cheapest are dropped as outliers; value is the average of the cheapest remaining orders that make up the first
+  // 5% of what's on sale, so one odd order can't set it. Items with fewer than 10 on sale or fewer than 10 traded in
+  // 30 days take the cheapest sell order (what you'd pay); with nothing on sale, Jita's latest daily average trade.
   let value = null, valueBasis = null;
-  if (sellVolume >= 10 && traded30d >= 10) {
-    const want = Math.max(1, Math.ceil(sellVolume * 0.05));
+  const asc = [...sells].sort((a, b) => a.price - b.price);
+  const kept = asc.filter(o => o.price <= asc[0].price * 10);
+  const keptVolume = kept.reduce((a, o) => a + o.volume_remain, 0);
+  if (keptVolume >= 10 && traded30d >= 10) {
+    const want = Math.max(1, Math.ceil(keptVolume * 0.05));
     let got = 0, isk = 0;
-    for (const o of [...sells].sort((a, b) => a.price - b.price)) {
+    for (const o of kept) {
       const q = Math.min(o.volume_remain, want - got);
       got += q; isk += q * o.price;
       if (got >= want) break;
     }
     value = isk / got; valueBasis = "sell";
-  } else if (last) { value = last.average; valueBasis = "average"; }
-  else if (sells.length) { value = Math.min(...sells.map(o => o.price)); valueBasis = "sell"; }
+  } else if (asc.length) { value = asc[0].price; valueBasis = "cheapest"; }
+  else if (last) { value = last.average; valueBasis = "average"; }
   prices[it.name] = {
     typeId: it.id,
     value, valueBasis,
@@ -117,7 +121,7 @@ log(`${Object.keys(prices).length} priced, ${failed} failed, ${unknown.length} n
 await writeFile(`${OUT}/prices.json`, JSON.stringify({
   fetchedAt: new Date().toISOString(),
   market: "Jita IV - Moon 4 - Caldari Navy Assembly Plant (The Forge)", source: "CCP ESI market orders and history",
-  basis: "value = the site's standard Jita price: average of the cheapest Jita 4-4 sell orders making up the first 5% of units on sale, or the latest daily average trade price (valueBasis average) when fewer than 10 are on sale or fewer than 10 traded in 30 days; buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; thin = fewer than 10 traded in 30 days",
+  basis: "value = the site's standard Jita price, as EVE Tycoon works it out: sell orders over 10x the cheapest dropped, then the average of the cheapest Jita 4-4 sell orders making up the first 5% of units on sale (valueBasis sell); the cheapest sell order when fewer than 10 are on sale or fewer than 10 traded in 30 days (cheapest); the latest daily average trade price when nothing is on sale (average); buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; thin = fewer than 10 traded in 30 days",
   failed, unknown, items: Object.fromEntries(Object.entries(prices).sort((a, b) => a[0].localeCompare(b[0])))
 }, null, 1));
 log(`wrote ${OUT}/prices.json`);
