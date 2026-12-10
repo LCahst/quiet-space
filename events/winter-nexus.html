@@ -133,7 +133,21 @@
   // a fit, folded away until it's opened: our verdict, notes, and the fit in the game's import format with a copy button
   const fitBox = f => `<details class="fit"><summary><b>${EV.esc(f.name)}</b> <span class="muted">· ${EV.esc(f.where)} · ${EV.esc(f.verdict)}</span></summary><p>${EV.esc(f.notes)}</p><pre>${EV.esc(f.eft)}</pre><button type="button" class="copyfit">Copy fit</button> <span class="muted">Paste it in game with Fitting, Import from clipboard.</span></details>`;
   // everything each of our runs dropped, folded away under the card's short summary
-  const lootBox = rows => `<details class="fit loot"><summary><b>Our loot, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th><th class="num">Game's estimate</th></tr></thead><tbody>${rows.map(([r, c, o, v]) => `<tr><td>${r}</td><td class="nowrap">${c}</td><td>${o}</td><td class="num">${v}</td></tr>`).join("")}</tbody></table></div></details>`;
+  // what a run's Components fetch from Jita buyers; null when the row has none or the price is unknown
+  const compWorth = c => {
+    const m = /^(\d+) (Cryonic|True)/.exec(c), per = m && (m[2] === "True" ? trueBuy : compBuy);
+    return per ? +m[1] * per : null;
+  };
+  // under the game's estimate: the run's worth with the Components added at Jita (just the Components when there's no estimate)
+  const jitaLine = (c, est) => {
+    const comp = compWorth(c);
+    if (comp == null) return "";
+    return `<br>${est != null ? `<b class="nowrap">${EV.isk(est + comp)}</b> at Jita` : `<span class="nowrap">${EV.isk(comp)}</span> at Jita, Components only`}`;
+  };
+  const lootBox = rows => {
+    const jita = rows.some(([, c]) => compWorth(c) != null);
+    return `<details class="fit loot"><summary><b>Our loot, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th><th class="num">Game's estimate${jita ? "<br>and at Jita" : ""}</th></tr></thead><tbody>${rows.map(([r, c, o, v, est]) => `<tr><td>${r}</td><td class="nowrap">${c}</td><td>${o}</td><td class="num">${v}${jitaLine(c, est)}</td></tr>`).join("")}</tbody></table></div>${jita ? `<p class="muted">The game's estimate leaves out Components. <b>At Jita</b> adds them at the Jita buy price (${EV.isk(compBuy)} a Cryonic, ${EV.isk(trueBuy)} a True Cryonic Component, as of ${priceTime}). Bounties aren't included.</p>` : ""}</details>`;
+  };
   // other players' logged runs (EVE Journal): run count, average and best ISK per site, folded away like ours
   const journalBox = rows => `<details class="fit loot"><summary><b>Other players' runs</b> <span class="muted">· EVE Journal · ${rows.reduce((n, r) => n + r[1], 0)} runs</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Site</th><th class="num">Runs</th><th class="num">Average</th><th class="num">Best</th><th>What a run holds</th></tr></thead><tbody>${rows.map(([s, n, avg, best, note]) => `<tr><td>${EV.esc(s)}</td><td class="num">${n}</td><td class="num nowrap">${EV.isk(avg)}</td><td class="num nowrap">${EV.isk(best)}</td><td>${EV.esc(note)}</td></tr>`).join("")}</tbody></table></div>${wn.journalNote ? `<p class="muted">${wn.journalNote}</p>` : ""}</details>`;
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
