@@ -222,12 +222,31 @@
   };
   const lootBox = rows => {
     const jita = rows.some(r => r.items.length);
-    return `<details class="fit loot"><summary><b>Loot, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th>${jita ? `<th class="num">At Jita</th>` : ""}</tr></thead><tbody>${rows.map(r => `<tr><td data-label="Run" class="lead-cell">${r.run}</td><td data-label="Components" class="nowrap">${r.comps}</td><td data-label="Also in it">${r.also}${jita ? leftOut(r) : ""}</td>${jita ? jitaCell(r) : ""}</tr>`).join("")}</tbody></table></div>${jita ? `<p class="muted">At Jita is every item in the run at its Jita price (as of ${priceTime}; how it's worked out is under the store)${rows.some(r => r.bounty != null) ? ", plus the bounties" : ""}. Items we have no price for, such as blueprint copies, aren't counted.${rows.some(r => r.items.some(([, q]) => q == null)) ? " Snowballs and fireworks we didn't count are left out; they're worth a few thousand ISK at most." : ""}${rows.some(r => r.guessed) ? " ≈ marks an upgraded run where we only noted the boss's 3m bounty: its wave is counted at 0.6m, what our high-sec waves paid on average." : ""}</p>` : ""}</details>`;
+    return `<details class="fit loot"><summary><b>Every item, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th>${jita ? `<th class="num">At Jita</th>` : ""}</tr></thead><tbody>${rows.map(r => `<tr><td data-label="Run" class="lead-cell">${r.run}${r.other ? "*" : ""}</td><td data-label="Components" class="nowrap">${r.comps}</td><td data-label="Also in it">${r.also}${jita ? leftOut(r) : ""}</td>${jita ? jitaCell(r) : ""}</tr>`).join("")}</tbody></table></div>${jita ? `<p class="muted">At Jita is every item in the run at its Jita price (as of ${priceTime}; how it's worked out is under the store)${rows.some(r => r.bounty != null) ? ", plus the bounties" : ""}. Items we have no price for, such as blueprint copies, aren't counted.${rows.some(r => r.other) ? " * is another player's run." : ""}${rows.some(r => r.items.some(([, q]) => q == null)) ? " Snowballs and fireworks we didn't count are left out; they're worth a few thousand ISK at most." : ""}${rows.some(r => r.guessed) ? " ≈ marks an upgraded run where we only noted the boss's 3m bounty: its wave is counted at 0.6m, what our high-sec waves paid on average." : ""}</p>` : ""}</details>`;
   };
-  // other players' logged runs (EVE Journal): run count, average and best ISK per site, folded away like ours
-  const journalBox = rows => `<details class="fit loot"><summary><b>Other players' runs</b> <span class="muted">· EVE Journal · ${rows.reduce((n, r) => n + r[1], 0)} runs</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Site</th><th class="num">Runs</th><th class="num">Average</th><th class="num">Best</th><th>What a run holds</th></tr></thead><tbody>${rows.map(([s, n, avg, best, note]) => `<tr><td data-label="Site" class="lead-cell">${EV.esc(s)}</td><td data-label="Runs" class="num">${n}</td><td data-label="Average" class="num nowrap">${EV.isk(avg)}</td><td data-label="Best" class="num nowrap">${EV.isk(best)}</td><td data-label="What a run holds">${EV.esc(note)}</td></tr>`).join("")}</tbody></table></div>${wn.journalNote ? `<p class="muted">${wn.journalNote}</p>` : ""}</details>`;
+  // what each site pays, one row a site: our recorded runs (a.loot, at today's Jita prices) and other players' (marked *)
+  // in one average weighted by runs. others: [runs, average, best] from EVE Journal; a recorded run with other: true is also *
+  const payTable = a => {
+    let star = false;
+    const body = a.payouts.map(p => {
+      // a LAD drops one of three items: the average and the dearest of their Jita prices
+      if (p.oneOf) {
+        const v = p.oneOf.map(V), ok = v.every(x => x != null);
+        return `<tr><td data-label="Site" class="lead-cell">${EV.esc(p.site)}</td><td data-label="Average" class="num nowrap"><b>${ok ? EV.isk(v.reduce((x, y) => x + y, 0) / v.length) : "–"}</b></td><td data-label="Best" class="num nowrap">${ok ? EV.isk(Math.max(...v)) : "–"}</td><td data-label="Kills" class="num">${p.kills}</td><td data-label="What's in it">One of: ${p.oneOf.map((n, i) => `${EV.esc(n)}${v[i] != null ? ` (${EV.isk(v[i])})` : ""}`).join(", ")}</td></tr>`;
+      }
+      const runs = (a.loot || []).filter(r => r.site === p.site), worth = runs.map(r => runWorth(r).isk).filter(x => x != null);
+      const [on = 0, oavg = 0, obest = 0] = p.others || [];
+      const ours = runs.filter(r => !r.other).length, theirs = on + runs.length - ours, n = worth.length + on;
+      if (theirs) star = true;
+      const count = [ours || "", theirs ? `${theirs}*` : ""].filter(Boolean).join(" + ");
+      const uses = p.uses ? `. Upgrading uses a ${EV.esc(p.uses)}${V(p.uses) ? ` (${EV.isk(V(p.uses))})` : ""}${p.others ? "" : ", not taken off"}` : "";
+      return `<tr><td data-label="Site" class="lead-cell">${EV.esc(p.site)}</td>${n ? `<td data-label="Average" class="num nowrap"><b>${EV.isk((worth.reduce((x, y) => x + y, 0) + on * oavg) / n)}</b></td><td data-label="Best" class="num nowrap">${n > 1 ? EV.isk(Math.max(obest, ...worth)) : "–"}</td><td data-label="Runs" class="num nowrap">${count}</td>` : `<td data-label="Average" class="num">${TBD}</td><td data-label="Best" class="num">–</td><td data-label="Runs" class="num">0</td>`}<td data-label="What's in it">${p.holds ? EV.esc(p.holds) + uses : "Not run yet"}</td></tr>`;
+    }).join("");
+    const bounties = (a.loot || []).some(r => r.bounty != null);
+    return `<div class="loot payouts"><div class="tablewrap"><table class="t"><thead><tr><th>Site</th><th class="num">Average</th><th class="num">Best</th><th class="num">${a.payouts.some(p => p.oneOf) ? "Kills" : "Runs"}</th><th>What's in it</th></tr></thead><tbody>${body}</tbody></table></div><p class="muted">${a.payNote ? a.payNote : `${star ? `${wn.journalNote} ` : ""}Our own runs are at today's Jita prices${bounties ? ", bounties included" : ""}. There are few runs so far, so take these as a rough guide.`}</p></div>`;
+  };
   $("acts").innerHTML = wn.activities.map(a => `<div class="act"><h3>${EV.esc(a.name)}</h3><p class="sub">${EV.esc(a.sub)}</p><dl>${
-    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits</dt><dd>${a.fits.map(fitBox).join("")}${a.moreFits ? `<div class="morefits">${a.moreFits}</div>` : ""}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}${a.loot ? lootBox(a.loot) : ""}${a.journal ? journalBox(a.journal) : ""}${a.components && compVal ? ` <span class="worth">At the Jita price of ${EV.isk(compVal)} a Component, the Components alone are worth about <b>${range(Math.min(...a.components) * compVal, Math.max(...a.components) * compVal)} ISK</b>.</span>` : ""}</div></div>`).join("");
+    a.rows.map(([k, v]) => `<dt>${EV.esc(k)}</dt><dd>${v ?? TBD}</dd>`).join("")}${a.fits ? `<dt>Fits</dt><dd>${a.fits.map(fitBox).join("")}${a.moreFits ? `<div class="morefits">${a.moreFits}</div>` : ""}</dd>` : ""}</dl><div class="pay">Pays: ${a.pays ?? `${TBD} <span class="muted">(${EV.esc(a.paysUnit)})</span>`}${a.payouts ? payTable(a) : ""}${a.loot ? lootBox(a.loot) : ""}</div></div>`).join("");
 
   // each enemy in plain words first (what it mostly deals, what each layer is weakest to), with the numbers underneath
   const TYPES = ["EM", "thermal", "kinetic", "explosive"];
@@ -268,7 +287,7 @@
       if (last) { frag.append(t.nodeValue.slice(last)); t.replaceWith(frag); }
     }
   };
-  document.querySelectorAll("#npcTable td, #cryoTable td, #acts details.loot td.lead-cell").forEach(markSec);
+  document.querySelectorAll("#npcTable td, #cryoTable td, #acts .loot td.lead-cell").forEach(markSec);
   document.querySelectorAll("#acts dt").forEach(dt => { if (/^(Sites|Ice|Bounties|Low-sec and null-sec)$/.test(dt.textContent)) markSec(dt.nextElementSibling); });
 
   $("acts").addEventListener("click", ev => {

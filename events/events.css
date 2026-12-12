@@ -140,19 +140,20 @@ button.copyfit{font:inherit;font-family:var(--cond);color:var(--ink);background:
 button.copyfit:hover{color:#fff}
 .act .pay .worth{display:block;margin-top:6px;color:var(--muted)}
 .act .pay .worth b{color:var(--ink)}
-.act .pay details.loot{margin-top:8px}
-.act .pay details.loot table{font-size:.88rem}
+.act .pay .loot{margin-top:8px}
+.act .pay .loot table{font-size:.88rem}
+.act .pay .payouts p{margin:6px 0 0;font-size:.88rem}
 h3.sub3{margin:16px 0 6px;font-family:var(--cond);font-weight:600;color:var(--accent)}
 /* the run-by-run boxes on narrow phones: each row becomes a small block of labelled lines instead of a table that scrolls */
 @media (max-width:520px){
-  .act details.loot table,.act details.loot tbody,.act details.loot tr,.act details.loot td{display:block;width:auto}
-  .act details.loot thead{display:none}
-  .act details.loot tr{padding:6px 0;border-bottom:1px solid var(--line)}
-  .act details.loot td{border:0;padding:1px 0;text-align:left;white-space:normal}
-  .act details.loot td.lead-cell{font-weight:600}
-  .act details.loot td[data-label]:not(.lead-cell)::before{content:attr(data-label) ": ";color:var(--muted)}
-  .act details.loot td.num br{display:none}
-  .act details.loot td.num .wrap::before{content:" · "}
+  .act .loot table,.act .loot tbody,.act .loot tr,.act .loot td{display:block;width:auto}
+  .act .loot thead{display:none}
+  .act .loot tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  .act .loot td{border:0;padding:1px 0;text-align:left;white-space:normal}
+  .act .loot td.lead-cell{font-weight:600}
+  .act .loot td[data-label]:not(.lead-cell)::before{content:attr(data-label) ": ";color:var(--muted)}
+  .act .loot td.num br{display:none}
+  .act .loot td.num .wrap::before{content:" · "}
 }
 /* Winter Nexus: "Find a quiet corner of a storm" fold-out */
 details.stormfind{margin:10px 0 4px;max-width:78ch;--ice:#6dd9fd;border-color:rgba(109,217,253,.45);border-left:3px solid var(--ice);background:linear-gradient(90deg,rgba(109,217,253,.10),rgba(109,217,253,.03) 60%),var(--panel2)}
