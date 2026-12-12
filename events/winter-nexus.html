@@ -195,18 +195,18 @@
   // a fit, folded away until it's opened: our verdict, notes, and the fit in the game's import format with a copy button
   const fitBox = f => `<details class="fit"><summary><b>${EV.esc(f.name)}</b> <span class="muted">· ${EV.esc(f.where)} · ${EV.esc(f.verdict)}</span></summary><p>${EV.esc(f.notes)}</p><pre>${EV.esc(f.eft)}</pre><button type="button" class="copyfit">Copy fit</button> <span class="muted">Paste it in game with Fitting, Import from clipboard.</span></details>`;
   // everything each of our runs dropped, folded away under the card's short summary
-  // a recorded run valued at Jita: every item at its Jita price, plus the bounty. Items with no Jita market (or a
-  // name we couldn't read) are listed as not priced; items whose count we didn't note (snowballs, fireworks) are left out
+  // a recorded run valued at Jita: every item at its Jita price, plus the bounty. Items with no Jita market are listed as
+  // such, ones without a price are left out of the total; items whose count we didn't note (snowballs, fireworks) are left out
   const runWorth = r => {
     let isk = r.bounty ?? 0, any = r.bounty != null;
-    const unpriced = [], noBuyers = [], uncounted = [];
+    const noBuyers = [], uncounted = [];
     for (const [n, q] of r.items) {
       const buy = V(n);
       if (q == null) uncounted.push(n);
       else if (buy) { isk += q * buy; any = true; }
-      else (P(n) ? noBuyers : unpriced).push(n);
+      else if (P(n)) noBuyers.push(n);
     }
-    return { isk: any ? isk : null, unpriced, noBuyers, uncounted };
+    return { isk: any ? isk : null, noBuyers, uncounted };
   };
   const jitaCell = r => {
     if (!r.items.length) return `<td data-label="At Jita" class="num">–</td>`;
@@ -218,11 +218,11 @@
   const leftOut = r => {
     if (!r.items.length) return "";
     const w = runWorth(r);
-    return `${w.noBuyers.length ? `<br><span class="muted">No Jita market: ${w.noBuyers.map(EV.esc).join(", ")}</span>` : ""}${w.unpriced.length ? `<br><span class="muted">Not priced: ${w.unpriced.map(EV.esc).join(", ")}</span>` : ""}`;
+    return `${w.noBuyers.length ? `<br><span class="muted">No Jita market: ${w.noBuyers.map(EV.esc).join(", ")}</span>` : ""}`;
   };
   const lootBox = rows => {
     const jita = rows.some(r => r.items.length);
-    return `<details class="fit loot"><summary><b>Loot, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th>${jita ? `<th class="num">At Jita</th>` : ""}</tr></thead><tbody>${rows.map(r => `<tr><td data-label="Run" class="lead-cell">${r.run}</td><td data-label="Components" class="nowrap">${r.comps}</td><td data-label="Also in it">${r.also}${jita ? leftOut(r) : ""}</td>${jita ? jitaCell(r) : ""}</tr>`).join("")}</tbody></table></div>${jita ? `<p class="muted">At Jita is every item in the run at its Jita price (as of ${priceTime}; how it's worked out is under the store)${rows.some(r => r.bounty != null) ? ", plus the bounties" : ""}.${rows.some(r => r.items.some(([, q]) => q == null)) ? " Snowballs and fireworks we didn't count are left out; they're worth a few thousand ISK at most." : ""}${rows.some(r => r.guessed) ? " ≈ marks an upgraded run where we only noted the boss's 3m bounty: its wave is counted at 0.6m, what our high-sec waves paid on average." : ""}</p>` : ""}</details>`;
+    return `<details class="fit loot"><summary><b>Loot, run by run</b> <span class="muted">· ${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Run</th><th>Components</th><th>Also in it</th>${jita ? `<th class="num">At Jita</th>` : ""}</tr></thead><tbody>${rows.map(r => `<tr><td data-label="Run" class="lead-cell">${r.run}</td><td data-label="Components" class="nowrap">${r.comps}</td><td data-label="Also in it">${r.also}${jita ? leftOut(r) : ""}</td>${jita ? jitaCell(r) : ""}</tr>`).join("")}</tbody></table></div>${jita ? `<p class="muted">At Jita is every item in the run at its Jita price (as of ${priceTime}; how it's worked out is under the store)${rows.some(r => r.bounty != null) ? ", plus the bounties" : ""}. Items we have no price for, such as blueprint copies, aren't counted.${rows.some(r => r.items.some(([, q]) => q == null)) ? " Snowballs and fireworks we didn't count are left out; they're worth a few thousand ISK at most." : ""}${rows.some(r => r.guessed) ? " ≈ marks an upgraded run where we only noted the boss's 3m bounty: its wave is counted at 0.6m, what our high-sec waves paid on average." : ""}</p>` : ""}</details>`;
   };
   // other players' logged runs (EVE Journal): run count, average and best ISK per site, folded away like ours
   const journalBox = rows => `<details class="fit loot"><summary><b>Other players' runs</b> <span class="muted">· EVE Journal · ${rows.reduce((n, r) => n + r[1], 0)} runs</span></summary><div class="tablewrap"><table class="t"><thead><tr><th>Site</th><th class="num">Runs</th><th class="num">Average</th><th class="num">Best</th><th>What a run holds</th></tr></thead><tbody>${rows.map(([s, n, avg, best, note]) => `<tr><td data-label="Site" class="lead-cell">${EV.esc(s)}</td><td data-label="Runs" class="num">${n}</td><td data-label="Average" class="num nowrap">${EV.isk(avg)}</td><td data-label="Best" class="num nowrap">${EV.isk(best)}</td><td data-label="What a run holds">${EV.esc(note)}</td></tr>`).join("")}</tbody></table></div>${wn.journalNote ? `<p class="muted">${wn.journalNote}</p>` : ""}</details>`;
