@@ -30,8 +30,8 @@ for (const ev of EVENTS) {
   // store (rows with a "price" name: the item itself, or what a blueprint builds) and priceNames (anything else)
   for (const s of d.store || []) if (s.price) names.add(s.price);
   for (const n of d.priceNames || []) names.add(n);
-  // every item in our recorded runs (activities[].loot[].items: [name, count]), so each run is valued at Jita
-  for (const a of d.activities || []) for (const r of a.loot || []) for (const [n] of r.items || []) names.add(n);
+  // every item in our recorded runs (activities[].loot[].items and darkCity.loot[].items: [name, count]), so each run is valued at Jita
+  for (const a of [...(d.activities || []), d.darkCity || {}]) for (const r of a.loot || []) for (const [n] of r.items || []) names.add(n);
   for (const e of Object.values(d.empires || {})) {
     names.add(e.token); names.add(e.ore);
     for (const it of Object.values(e.items)) names.add(it);
