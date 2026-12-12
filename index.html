@@ -5585,6 +5585,12 @@ footer .contact p{margin:0 0 10px}
     renderSaved();
     $("routeDialog").showModal();
   }
+  // quietspace.fun/#route (linked from the event and wormhole pages) opens the planner once the page is ready
+  function routeFromHash() {
+    if (location.hash !== "#route") return;
+    history.replaceState(null, "", location.pathname + location.search);
+    openRoutePlanner();
+  }
   $("routeHero").addEventListener("click", openRoutePlanner);
   $("rClose").addEventListener("click", () => $("routeDialog").close());
   $("rFind").addEventListener("click", runRoute);
@@ -6120,7 +6126,7 @@ footer .contact p{margin:0 0 10px}
     render();
     return buildCatalog();
   })
-    .then(() => { recomputeIslands(); render(); advFromHash(); })
+    .then(() => { recomputeIslands(); render(); advFromHash(); routeFromHash(); })
     .then(() => loadSov().then(computeRegionFactions).catch(e => console.warn("Region factions unavailable:", e)))
     .catch(e => showError(e.message + " Reload the page to resume; progress so far is saved."));
 })();

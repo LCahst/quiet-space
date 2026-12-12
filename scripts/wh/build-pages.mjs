@@ -123,15 +123,23 @@ const page = ({ path, title, desc, body, crumbs }) => `<!doctype html>
 </head>
 <body>
 <header>
-  <a class="brand" href="../">
-    <span class="mark" aria-hidden="true">WH</span>
-    <span><b>Wormhole space</b><small>Classes, effects, statics, activity and site guide</small></span>
+  <a class="brand" href="../../" aria-label="Quiet Space home page">
+    <span class="mark" aria-hidden="true">QS</span>
+    <span><b>Quiet Space</b><small>Wormhole space</small></span>
   </a>
-  <nav class="links"><a href="../">Overview</a><a href="../search">Wormhole search</a><a href="../holes">Hole types &amp; ship restrictions</a><a href="../guide">Site guide</a><a href="../../">Back to the site</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
+  <nav class="links"><a href="../">Overview</a><a href="../search">Wormhole search</a><a href="../holes">Hole types &amp; ship restrictions</a><a href="../guide">Site guide</a><a href="../../">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
 </header>
 <main>
   <p class="note crumbs">${crumbs.slice(0, -1).map(([n, p]) => `<a href="${p}">${esc(n)}</a>`).join(" › ")} › ${esc(crumbs[crumbs.length - 1][0])}</p>
 ${body}
+  <nav class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More from Quiet Space</h2>
+    <div class="more-links">
+      <a href="../../"><b>Find quiet systems</b><span>Gate jumps and kills in the last hour for every system in known space</span></a>
+      <a href="../../#route"><b>Plan a quiet route</b><span>Go around the busy systems, with warnings for possible gate camps</span></a>
+      <a href="../../events/"><b>Event guides</b><span>What's running in New Eden, how to take part and what it pays</span></a>
+    </div>
+  </nav>
 </main>
 <footer>
   <p><b>Data:</b> classes, effects, planets and wormhole types from CCP's static data export, checked against ESI. Statics from <a href="https://bitbucket.org/daimian/tripwire/src/production/tools/" target="_blank" rel="noopener">Tripwire</a> (MIT licence, © Daimian Mercer and contributors), cross-checked with <a href="https://github.com/wanderer-industries/wanderer" target="_blank" rel="noopener">Wanderer</a> (MIT licence, © Wanderer Industries). Wandering holes and signature levels from <a href="https://whtype.info/" target="_blank" rel="noopener">whtype.info</a>. Facts last checked ${VERIFIED}.</p>
