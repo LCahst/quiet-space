@@ -23,7 +23,7 @@ const SITE = "https://quietspace.fun";
 const load = async f => JSON.parse(await readFile(join(DATA, f + ".json"), "utf8"));
 
 const [sysD, holeD, effD, shipD, sigD, wanD] = await Promise.all(["systems", "holes", "effects", "ships-fit", "hole-signatures", "wanderers"].map(load));
-const VERIFIED = "2026-11-21"; // as in wh.js
+const VERIFIED = "2026-12-14"; // as in wh.js
 
 // ---------- helpers (as in wh.js) ----------
 const nf = new Intl.NumberFormat("en-GB");

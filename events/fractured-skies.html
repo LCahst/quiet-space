@@ -240,7 +240,7 @@
 
   render();
   setInterval(() => { const l = document.getElementById("left"); if (l) l.textContent = EV.until(fs.end); }, 60000);
-  EV.footer(`<p>Event facts checked ${EV.date(fs.checked)}.${prices ? ` Prices ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC.` : ""}</p>`);
+  EV.footer(`<p>Event facts checked ${EV.date(fs.factsChecked || fs.checked)}.${prices ? ` Prices ${new Date(prices.fetchedAt).toISOString().slice(0, 16).replace("T", " ")} UTC.` : ""}</p>`);
 })().catch(e => { document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="warnbox">Couldn't load this page's data (${EV.esc(e.message)}).</p>`); });
 </script>
 </body>
