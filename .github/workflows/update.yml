@@ -7,8 +7,15 @@ on:
     - cron: "45 11 * * *"    # daily after EVE downtime: rebuild map, station and size data
   push:
     branches: [main]          # republish when you change the site
+  # The Cloudflare Worker (worker/) starts this workflow on time with a mode, because GitHub's own
+  # schedule above started firing only a few runs a day in late November 2026. The schedule stays as a backup.
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Which steps to run: full (everything, the default when started by hand), daily, hourly or quick"
+        type: choice
+        options: [full, daily, hourly, quick]
+        default: full
       full_rebuild:
         description: "Rebuild all map and station data from scratch"
         type: boolean
@@ -53,7 +60,7 @@ jobs:
           node-version: 24
 
       - name: Build map, station and size data (daily, manual, or first run)
-        if: github.event.schedule == '45 11 * * *' || github.event_name == 'workflow_dispatch' || hashFiles('data/public/catalog.json') == ''
+        if: github.event.schedule == '45 11 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'hourly' && inputs.mode != 'quick') || hashFiles('data/public/catalog.json') == ''
         continue-on-error: true
         env:
           FULL_REBUILD: ${{ inputs.full_rebuild }}
@@ -61,7 +68,7 @@ jobs:
 
       # Downloads CCP's static data only when CCP publishes a new build; otherwise reuses its saved result
       - name: Build Advanced search data (daily, manual, or first run)
-        if: github.event.schedule == '45 11 * * *' || github.event_name == 'workflow_dispatch' || hashFiles('data/public/search.json') == ''
+        if: github.event.schedule == '45 11 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'hourly' && inputs.mode != 'quick') || hashFiles('data/public/search.json') == ''
         continue-on-error: true
         run: node scripts/build-search.mjs
 
@@ -83,12 +90,12 @@ jobs:
         run: node scripts/collect-isk.mjs
 
       - name: Record pirate insurgencies
-        if: github.event.schedule != '2,32,47 * * * *'
+        if: github.event.schedule != '2,32,47 * * * *' && inputs.mode != 'quick'
         continue-on-error: true
         run: node scripts/collect-insurgency.mjs
 
       - name: Save the faction warfare feed
-        if: github.event.schedule != '2,32,47 * * * *'
+        if: github.event.schedule != '2,32,47 * * * *' && inputs.mode != 'quick'
         continue-on-error: true
         run: node scripts/collect-warzone.mjs
 
@@ -96,7 +103,7 @@ jobs:
       # The reference data (classes, statics, sites...) is built by hand and committed in wormholes/data;
       # these two files go to the data branch so they survive between runs, with their small caches.
       - name: Update wormhole kill figures and Jita prices
-        if: github.event.schedule != '2,32,47 * * * *'
+        if: github.event.schedule != '2,32,47 * * * *' && inputs.mode != 'quick'
         continue-on-error: true
         env:
           WH_OUT: data/wormholes
@@ -108,7 +115,7 @@ jobs:
       # Events section: Jita prices for the current event's turn-in items, tokens and trader shop.
       # The event facts are hand-written and committed in events/data; prices go to the data branch.
       - name: Update event prices
-        if: github.event.schedule != '2,32,47 * * * *'
+        if: github.event.schedule != '2,32,47 * * * *' && inputs.mode != 'quick'
         continue-on-error: true
         env:
           EV_OUT: data/events
@@ -116,12 +123,12 @@ jobs:
         run: node scripts/events/collect-event-prices.mjs
 
       - name: Update public player structures (daily, manual, or if missing)
-        if: github.event.schedule == '45 11 * * *' || github.event_name == 'workflow_dispatch' || hashFiles('data/public/structures-count.json') == ''
+        if: github.event.schedule == '45 11 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'hourly' && inputs.mode != 'quick') || hashFiles('data/public/structures-count.json') == ''
         continue-on-error: true
         run: node scripts/collect-structures.mjs
 
       - name: Save samples of feeds for upcoming features (daily or manual)
-        if: github.event.schedule == '45 11 * * *' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '45 11 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'hourly' && inputs.mode != 'quick')
         continue-on-error: true
         run: node scripts/save-samples.mjs
 

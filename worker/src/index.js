@@ -9,6 +9,11 @@
 // zKillboard's request rate (about 10 a second, see GAP_MS), so MAX_FETCH keeps each run well inside its
 // minute: the feed averages about 9 kills a minute, and a big backlog is cleared in a few runs.
 // State lives in one D1 row (one write a minute), which suits D1 better than Workers KV.
+//
+// The same Worker also starts the site's GitHub Action on time (see dispatchAction). GitHub's own
+// schedule started firing only a few of its runs a day from about 30 November 2026, so these cron
+// triggers ask GitHub to run the workflow instead, with a mode saying which steps to run. That needs a
+// GitHub token with Actions read and write on the repo, stored as the Worker secret GITHUB_TOKEN.
 
 import gatesBin from "./gates.bin"; // ArrayBuffer (wrangler bundles .bin files as data)
 import { isAreaKill } from "./area-weapons.mjs";
@@ -149,6 +154,36 @@ async function update(env) {
   console.log(`next ${s.next}, head ${head.sequence}, fetched ${fetched}, new kills ${added}, ${stopped}`);
 }
 
+// Cron trigger -> workflow mode (update.yml's mode input). The every-minute cron is the kills update.
+const DISPATCH = {
+  "17 * * * *": "hourly",      // record traffic, refresh averages, FW, prices
+  "2,32,47 * * * *": "quick",  // recent kills, plus traffic if the hourly run missed it
+  "45 11 * * *": "daily"       // after EVE downtime: rebuild map, station, search and structure data
+};
+const REPO = "LCahst/quiet-space", WORKFLOW = "update.yml";
+
+async function dispatchAction(env, mode) {
+  const entry = { at: new Date().toISOString(), mode, ok: false };
+  try {
+    if (!env.GITHUB_TOKEN) throw new Error("no GITHUB_TOKEN secret set");
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": UA, "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { mode } })
+    });
+    entry.ok = r.status === 204;
+    if (!entry.ok) entry.error = `GitHub answered ${r.status}: ${(await r.text()).slice(0, 200)}`;
+  } catch (e) { entry.error = String(e.message || e); }
+  // keep the last 20 attempts for /status
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT value FROM state WHERE key = 'dispatch'").first();
+  const log = [entry, ...(row ? JSON.parse(row.value) : [])].slice(0, 20);
+  await env.DB.prepare("INSERT INTO state (key, value) VALUES ('dispatch', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    .bind(JSON.stringify(log)).run();
+  if (!entry.ok) console.log("dispatch failed", entry);
+}
+
 function json(body, status = 200, extra = {}) {
   return new Response(typeof body === "string" ? body : JSON.stringify(body), {
     status, headers: { ...CORS, "Content-Type": "application/json", ...extra }
@@ -157,7 +192,8 @@ function json(body, status = 200, extra = {}) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(update(env));
+    const mode = DISPATCH[event.cron];
+    ctx.waitUntil(mode ? dispatchAction(env, mode) : update(env));
   },
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
@@ -175,7 +211,9 @@ export default {
     }
     if (pathname === "/status") {
       const s = await loadState(env);
-      return json(s ? { updated: s.updated, next: s.next, behind: s.behind, runs: s.runs, lastRun: s.lastRun, slices: Object.keys(s.slices).length } : { error: "not ready yet" });
+      let dispatches = [];
+      try { const row = await env.DB.prepare("SELECT value FROM state WHERE key = 'dispatch'").first(); if (row) dispatches = JSON.parse(row.value); } catch {}
+      return json(s ? { updated: s.updated, next: s.next, behind: s.behind, runs: s.runs, lastRun: s.lastRun, slices: Object.keys(s.slices).length, dispatches } : { error: "not ready yet", dispatches });
     }
     return json({ error: "not found" }, 404);
   }

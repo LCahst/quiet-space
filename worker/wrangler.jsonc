@@ -4,7 +4,8 @@
   "name": "quietspace-kills",
   "main": "src/index.js",
   "compatibility_date": "2026-06-01",
-  "triggers": { "crons": ["* * * * *"] },
+  // every minute: recent kills; the others start the site's GitHub Action on time (see DISPATCH in src/index.js)
+  "triggers": { "crons": ["* * * * *", "17 * * * *", "2,32,47 * * * *", "45 11 * * *"] },
   // CPU per run; only the paid plan accepts a limit here (a deploy on the free plan is refused)
   "limits": { "cpu_ms": 30000 },
   "d1_databases": [
