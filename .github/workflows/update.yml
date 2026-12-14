@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Get the site code
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # whole history, so the sitemap can date each page by its last commit
 
       - name: Get the saved data (if any)
         run: |
@@ -154,6 +156,8 @@ jobs:
           if [ -d data/events ]; then cp data/events/*.json _site/events/data/; fi
           # one plain page per wormhole system and wormhole type, from the committed reference data (added to the sitemap too)
           node scripts/wh/build-pages.mjs _site
+          # a last-changed date for every sitemap address, and sitemap-index.xml pointing at the sitemap
+          node scripts/seo/sitemap-dates.mjs _site
 
       # The site is served by Cloudflare at quietspace.fun (site-host/wrangler.jsonc). Retry once if Cloudflare is busy.
       - name: Publish the site to Cloudflare

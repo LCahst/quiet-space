@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://quietspace.fun/sitemap.xml
+Sitemap: https://quietspace.fun/sitemap-index.xml
