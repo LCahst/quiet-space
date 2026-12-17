@@ -33,7 +33,7 @@
       "pays": "Only the Stormlord's wreck has loot. Upgrading with Cryo Tech swaps regular Cryonic Components for True ones.",
       "payouts": [
         {"site": "High-sec Forward Base", "others": [39, 19200000.0, 71700000.0], "holds": "20 to 24 Cryonic Components and 4 to 7 shards; about one run in seven also drops a Cryostorm Clarifier. Half the runs pay 12m to 17m; rare drops lift the average, such as a 60m Women's Albedo Affluence Pants and a 40m Wightstorm Rapture Booster IV"},
-        {"site": "High-sec Forward Base, upgraded", "others": [17, 41700000.0, 126800000.0], "uses": "Cryostorm Clarifier", "holds": "10 to 16 True Cryonic Components and 8 to 10 shards. Half the runs pay 25m to 41m; one 110m True Sansha Warp Scrambler lifts the average"},
+        {"site": "High-sec Forward Base, upgraded", "others": [18, 43900000.0, 126800000.0], "uses": "Cryostorm Clarifier", "holds": "10 to 16 True Cryonic Components and 8 to 10 shards. Half the runs pay 25m to 42m; rare drops lift the average, such as a 110m True Sansha Warp Scrambler and a 64m True Sansha Heavy Energy Neutralizer"},
         {"site": "Low-sec Muster Point", "holds": null},
         {"site": "Null-sec Transit Site", "others": [11, 57700000.0, 79500000.0], "holds": "About 50 to 65 Cryonic Components and 19 to 26 shards. Most runs include about 7m in bounties"},
         {"site": "Null-sec Transit Site, upgraded", "others": [2, 66100000.0, 72600000.0], "uses": "Cryostorm Mapper", "holds": "27 to 29 True Cryonic Components and 30 to 37 shards, plus boosters, SKINs and filaments, and about 10m in bounties"}
@@ -70,7 +70,8 @@
         {"site": "Low-sec Strategic Node", "others": [10, 35200000.0, 49000000.0], "holds": "25 Cryonic Components and 7 shards every run, plus decryptors, accelerators and filaments"},
         {"site": "Low-sec Strategic Node, upgraded", "others": [4, 57900000.0, 88600000.0], "holds": "The Cryostatic Nullifier used, about 16m, is already taken off"},
         {"site": "Null-sec Crypto Facility", "holds": "11 to 14 Cryonic Components and 2 to 4 shards. Most pay 5m to 10m; the best one held a Cryostatic Suppressor"},
-        {"site": "Null-sec Crypto Facility, extra container when upgraded", "uses": "Cryostatic Suppressor", "holds": "13 True Cryonic Components and 3 shards, on top of the normal container"}
+        {"site": "Null-sec Crypto Facility, extra container when upgraded", "uses": "Cryostatic Suppressor", "holds": "13 True Cryonic Components and 3 shards, on top of the normal container"},
+        {"site": "Null-sec Crypto Facility, upgraded", "others": [9, 31800000.0, 47500000.0], "uses": "Cryostatic Suppressor", "holds": "16 True Cryonic Components, 13 or 14 Cryonic Components and 4 to 7 shards every run; the Cryostatic Suppressor used, about 7.5m, is already taken off. Half the runs pay 14m to 45m. The lower ones hold blueprints EVE Journal can't price, such as a Phantasm Blueprint and Cryonic module blueprints, so they're worth more than shown; the best held a 35m Agency 'Hardshell' TB9 Dose IV"}
       ],
       "loot": [
         {"site": "High-sec Comms Relay", "run": "High-sec Communications Relay", "comps": "8 Cryonic", "also": "a Nation Stormhive Shard, 200 fireworks, two boosters, a Vexor Aurora Universalis SKIN, some ordinary data-site parts", "items": [["Cryonic Component", 8], ["Nation Stormhive Shard", 1], ["Yoiul's Ascent Firework", 200], ["Positron Cord", 54], ["Process Decryptor", 1], ["Wightstorm Manasikara Booster I", 1], ["Vexor Aurora Universalis SKIN", 1]]},
@@ -397,7 +398,7 @@
     ["Cancelling Dinner", "Destroy the <b>GRYLA</b> battleship in a hidden DarkCity Processing site", "Hidden: it stays secret in the window until you complete it, and isn't needed for the title. <a href=\"#darkcity\">How to find the site</a>"]
   ],
 
-  "journalNote": "* Other players' runs, mostly logged on <a href=\"https://evejournal.com/runs/event-sites\" target=\"_blank\" rel=\"noopener\">EVE Journal</a> (checked 14 Dec 2026), which prices loot its own way and counts bounties when the pilot logs them.",
+  "journalNote": "* Other players' runs, mostly logged on <a href=\"https://evejournal.com/runs/event-sites\" target=\"_blank\" rel=\"noopener\">EVE Journal</a> (checked 17 Dec 2026), which prices loot its own way and counts bounties when the pilot logs them.",
 
   "sources": [
     ["CCP: Winter Nexus Returns on 8 December (3 Dec 2026)", "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december"],
@@ -411,6 +412,6 @@
   ["Lynne Rankin: Let's go XPLORING Winter Nexus!!!!, livestream (10 Dec 2026; finding and clearing a DarkCity Processing site from 3:04:00, its loot and his Tengu fit)", "https://www.youtube.com/watch?v=_AA79f9qli8"],
   ["Ashterothi: EVE Universe Show, launch day (ice field tips, a Faded Cache report)", "https://www.youtube.com/watch?v=IzXZLlBNYjo"],
     ["Kismeteer's wckg.net event summary (filament timers, snowball step, redemption date; checked 8 Dec 2026)", "https://www.wckg.net/evetipoftheday/events"],
-    ["EVE Journal: players' logged Winter Nexus runs, ISK per site (checked 14 Dec 2026)", "https://evejournal.com/runs/event-sites"]
+    ["EVE Journal: players' logged Winter Nexus runs, ISK per site (checked 17 Dec 2026)", "https://evejournal.com/runs/event-sites"]
   ]
 }
