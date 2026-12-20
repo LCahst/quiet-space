@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-20",
   "note": "Hand-written. An event with an end date in the past moves to the past list by itself; dates are UTC.",
   "current": [
     {

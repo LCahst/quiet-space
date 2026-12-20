@@ -2,7 +2,7 @@
 // Kept separate from index.html on purpose (decision 5, 2026-11-21).
 "use strict";
 const WH = (() => {
-  const VERIFIED = "2026-12-14";
+  const VERIFIED = "2026-12-20";
   const cache = {};
   const load = name => (cache[name] ||= fetch(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(`${name}.json: ${r.status}`); return r.json(); }));
 
