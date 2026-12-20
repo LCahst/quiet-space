@@ -6,7 +6,7 @@
   "end": "2027-01-07T11:00:00Z",
   "loginLastStart": "2026-12-15",
   "trackPoints": 1500,
-  "tbd": ["what the low-sec combat site and the low-sec and null-sec ice fields drop, and the low-sec bounties (worked out, not seen)", "what Cryo Tech adds to the high-sec data site's bonus container, and what the upgraded low-sec combat site drops", "ship fits for the low-sec combat site", "the hidden DarkCity Processing site, beyond the one high-sec run we have loot for"],
+  "tbd": ["what the low-sec combat site and the low-sec and null-sec ice fields drop, and the low-sec bounties (worked out, not seen)", "what the upgraded low-sec combat site drops", "ship fits for the low-sec combat site", "the hidden DarkCity Processing site, beyond the one high-sec run we have loot for"],
 
   "storm": [
     "Volatile Ice Storms are in high-sec, low-sec and null-sec. Each one covers a centre system and everything within two jumps of it, and moves now and then.",
@@ -62,7 +62,7 @@
       "pays": "Each container's loot is random.",
       "payouts": [
         {"site": "High-sec Comms Relay", "others": [6, 8400000.0, 12500000.0], "holds": "6 to 8 Cryonic Components and a shard; sometimes a Cryostatic Estimator"},
-        {"site": "High-sec Comms Relay, extra container when upgraded", "holds": null},
+        {"site": "High-sec Comms Relay, extra container when upgraded", "uses": "Cryostatic Estimator", "estimate": {"runs": 20, "items": [["True Cryonic Component", 7, 9], ["Nation Stormhive Shard", 2, 5]]}, "holds": "7 to 9 True Cryonic Components and 2 to 5 shards, plus blueprints and the usual data-site loot. A rough estimate from memory of about 20 of our runs, not recorded loot; blueprints aren't counted"},
         {"site": "Low-sec Strategic Node", "others": [10, 35200000.0, 49000000.0], "holds": "25 Cryonic Components and 7 shards"},
         {"site": "Low-sec Strategic Node, upgraded", "others": [11, 48500000.0, 88600000.0], "holds": "26 to 31 Cryonic Components, 24 to 31 True ones and 11 to 17 shards. Usually 31m to 57m, after the cost of the Cryostatic Nullifier in most runs"},
         {"site": "Null-sec Crypto Facility", "holds": "11 to 14 Cryonic Components and 2 to 4 shards. Usually 5m to 10m"},

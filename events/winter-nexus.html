@@ -236,6 +236,13 @@
         const v = p.oneOf.map(V), ok = v.every(x => x != null);
         return `<tr><td data-label="Site" class="lead-cell">${EV.esc(p.site)}</td><td data-label="Average" class="num nowrap"><b>${ok ? EV.isk(v.reduce((x, y) => x + y, 0) / v.length) : "–"}</b></td><td data-label="Best" class="num nowrap">${ok ? EV.isk(Math.max(...v)) : "–"}</td><td data-label="Kills" class="num">${p.kills}</td><td data-label="What's in it">One of: ${p.oneOf.map((n, i) => `${EV.esc(n)}${v[i] != null ? ` (${EV.isk(v[i])})` : ""}`).join(", ")}</td></tr>`;
       }
+      // a rough estimate from memory, with no recorded runs: [item, fewest, most] priced at Jita, the middle as the average
+      if (p.estimate) {
+        const v = p.estimate.items.map(([n]) => V(n)), ok = v.every(x => x != null);
+        const at = k => p.estimate.items.reduce((s, it, i) => s + (k === "mid" ? (it[1] + it[2]) / 2 : it[2]) * v[i], 0);
+        const uses = p.uses ? `. Upgrading uses a ${EV.esc(p.uses)}${V(p.uses) ? ` (${EV.isk(V(p.uses))})` : ""}, not taken off` : "";
+        return `<tr><td data-label="Site" class="lead-cell">${EV.esc(p.site)}</td><td data-label="Average" class="num nowrap"><b>${ok ? "≈ " + EV.isk(at("mid")) : "–"}</b></td><td data-label="Best" class="num nowrap">${ok ? "≈ " + EV.isk(at("max")) : "–"}</td><td data-label="Runs" class="num nowrap">≈ ${p.estimate.runs}</td><td data-label="What's in it">${EV.esc(p.holds)}${uses}</td></tr>`;
+      }
       const runs = (a.loot || []).filter(r => r.site === p.site), worth = runs.map(r => runWorth(r).isk).filter(x => x != null);
       const [on = 0, oavg = 0, obest = 0] = p.others || [];
       const ours = runs.filter(r => !r.other).length, theirs = on + runs.length - ours, n = worth.length + on;
