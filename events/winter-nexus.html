@@ -288,7 +288,7 @@
     }
   };
   document.querySelectorAll("#npcTable td, #cryoTable td, #acts .loot td.lead-cell").forEach(markSec);
-  document.querySelectorAll("#acts dt").forEach(dt => { if (/^(Sites|Ice|Bounties|Low-sec and null-sec)$/.test(dt.textContent)) markSec(dt.nextElementSibling); });
+  document.querySelectorAll("#acts dt").forEach(dt => { if (/^(Sites|Ice|Bounties)$/.test(dt.textContent)) markSec(dt.nextElementSibling); });
 
   document.querySelector("main").addEventListener("click", ev => {
     const b = ev.target.closest("button.copyfit"); if (!b) return;

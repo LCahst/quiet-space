@@ -84,6 +84,7 @@ ol.timeline b,ul.past b{font-family:var(--sans);font-weight:600}
 .act.darkcity dt{margin:0;padding-top:2px}
 @media (max-width:600px){.act.darkcity dl{display:block}.act.darkcity dt{margin-top:7px}}
 ol.steps{margin:0 0 12px;padding-left:1.4em;max-width:80ch}
+.act dd ol.steps{margin:2px 0 0}
 ol.steps li{margin:4px 0}
 ul.points{margin:0 0 12px;padding-left:1.2em;max-width:80ch}
 ul.points li{margin:4px 0}
