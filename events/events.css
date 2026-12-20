@@ -125,6 +125,9 @@ footer p{max-width:none;margin:0 0 6px}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:12px;margin-top:12px}
 .t tr.top td{background:rgba(240,190,70,.07)}
 .t tr.top td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.bestno{display:inline-block;min-width:1.35em;padding:0 .2em;border-radius:3px;background:var(--warn);color:var(--bg);font-family:var(--cond);font-size:.8rem;font-weight:700;text-align:center}
+.bestbuys{font-family:var(--cond);max-width:none;margin:0 0 8px;line-height:1.7}
+@media (max-width:640px){.bestbuys .nowrap{white-space:normal}}
 /* four activity cards: two by two, so no card is left alone on a row */
 .acts.acts2{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}
 /* a ship fit that opens on a click */

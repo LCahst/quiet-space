@@ -99,8 +99,10 @@
   <h2 id="store">Event store: the Nexus FreeNet LP store</h2>
   <p id="storeIntro"></p>
   <h3 class="sub3">Bought with Cryonic Components</h3>
+  <p class="bestbuys" id="bestC" hidden></p>
   <div class="tablewrap"><table class="t" id="storeC"></table></div>
   <h3 class="sub3">Bought with True Cryonic Components</h3>
+  <p class="bestbuys" id="bestT" hidden></p>
   <div class="tablewrap"><table class="t" id="storeT"></table></div>
   <p class="note" id="storeNote"></p>
   <p><b>Cryonic modules</b> are made for overloading: they get a bigger overload bonus than tech 2, but most take no less heat damage. Overloading the Cryonic Heavy Capacitor Booster cuts its cycle time by 30% instead of 20%, and the Cryonic Target Painter's overload bonus is 40% instead of 20%. The <b>Cryonic Synchronizer</b> rig, medium and large only, adds 7.5% to the overload bonus of Cryonic modules plus 3.8% for each one fitted; Kattar's Modified version gives 12.5% and 5%. Only a few Cryonic modules are in the store: most drop from content upgraded with Cryo Tech.</p>
@@ -325,17 +327,44 @@
   // ----- store -----
   const k = wn.trueToRegular;
   $("storeIntro").innerHTML = `The item traders of past years are gone. The event store is a <b>Nexus FreeNet</b> tab in the normal Loyalty Point Store window, at DED stations and empire navy stations (we used ${EV.esc(wn.storeStation)}). Nothing costs LP or ISK: you pay in <b>Cryonic Components</b>, from regular event content, and <b>True Cryonic Components</b>, which only come from content upgraded with Cryo Tech. One True Cryonic Component can be swapped for ${k} Cryonic Components, but not the other way. Every module, rig and ship here is a <b>single-run blueprint copy</b>, so it still has to be built.${compVal || trueVal ? ` Both Components can also be sold: at Jita a Cryonic Component goes for about <b>${EV.isk(compVal)} ISK</b> and a True one for about <b>${EV.isk(trueVal)} ISK</b> (${priceTime}, refreshed hourly).` : ""}`;
+  // What one Component earns if you buy this and sell it: the lower of the asking price and what it really sold for in the
+  // last 7 days, less the materials for a blueprint. null when it rarely trades or a price is missing.
+  const perComponent = s => {
+    const p = P(s.price);
+    if (p?.value == null || p.thin) return null;
+    let mats = 0;
+    if (s.bp) {
+      if (!wn.build[s.n]) return null;
+      for (const [n, q] of wn.build[s.n]) { if (V(n) == null) return null; mats += q * V(n); }
+    }
+    return (Math.min(p.value, p.soldAverage ?? Infinity) - mats) / s.cost;
+  };
+  // The three best buys of each currency, worked out afresh from the hourly prices. Only things that sell steadily
+  // (20 or more in 30 days, some of them in the last 7) and beat selling the Components themselves.
+  const BEST_MIN_SOLD = 20;
+  const bestBuys = cur => {
+    const each = cur === "t" ? trueVal : compVal;
+    if (over || !each) return [];
+    return wn.store.filter(s => s.cur === cur).map(s => ({ n: s.n, p: P(s.price), per: perComponent(s) }))
+      .filter(s => s.per > each && s.p.traded30d >= BEST_MIN_SOLD && s.p.soldAverage != null)
+      .sort((a, b) => b.per - a.per).slice(0, 3);
+  };
+  const best = { c: bestBuys("c"), t: bestBuys("t") };
+  for (const [cur, id] of [["c", "bestC"], ["t", "bestT"]]) if (best[cur].length) {
+    $(id).hidden = false;
+    $(id).innerHTML = `<b>Best value right now:</b> ${best[cur].map((b, i) => `<span class="nowrap"><span class="bestno">${i + 1}</span> ${EV.esc(b.n)}</span> <span class="muted nowrap">${EV.isk(b.per)} a Component</span>`).join(" · ")}`;
+  }
   let sort = "cost"; // cheapest first by default; the headers switch to name or ISK per Component
   function storeTable(cur, unit) {
     const each = cur === "t" ? trueVal : compVal; // what one unit of this table's currency sells for
     const rows = wn.store.filter(s => s.cur === cur).map(s => {
       const p = P(s.price), dead = !p || (p.buy == null && p.sell == null && !p.traded30d);
-      return { ...s, value: p?.value ?? null, sold: p?.value != null && p.soldAverage != null && p.value > p.soldAverage * 1.25 ? p.soldAverage : null, thin: p?.thin, dead, per: !s.bp && p?.value != null && !p.thin ? p.value / s.cost : null };
+      return { ...s, value: p?.value ?? null, sold: p?.value != null && p.soldAverage != null && p.value > p.soldAverage * 1.25 ? p.soldAverage : null, thin: p?.thin, dead, per: perComponent(s), rank: best[cur].findIndex(b => b.n === s.n) + 1 };
     });
     rows.sort((a, b) => sort === "value" ? (b.per ?? -1) - (a.per ?? -1) : sort === "name" ? a.g.localeCompare(b.g) || a.n.localeCompare(b.n) : a.cost - b.cost || a.n.localeCompare(b.n));
     const th = (key, label, cls = "") => `<th class="${cls}"><button type="button" data-sort="${key}">${label}${sort === key ? " ▾" : ""}</button></th>`;
-    return `<thead><tr>${th("name", "Item")}${th("cost", `${unit}<small>and what they'd sell for</small>`, "num")}<th class="num">Jita price<small>built item, for blueprints</small></th>${th("value", "ISK per Component", "num")}</tr></thead><tbody>` +
-      rows.map(r => `<tr><td>${EV.esc(r.n)}<br><span class="muted">${EV.esc(r.g)}${r.thin && !r.dead ? " · rarely traded" : ""}${r.noMarket ? " · can't be sold on the market" : r.dead ? " · no market data yet" : ""}</span></td><td class="num">${EV.num(r.cost)}${each ? `<br><span class="muted">≈ ${EV.isk(r.cost * each)}</span>` : ""}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.value)}</span>` : EV.isk(r.value)}${r.sold != null ? `<br><span class="muted">sold for ≈ ${EV.isk(r.sold)}</span>` : ""}</td><td class="num">${r.bp ? "–" : r.per != null && each ? `<b class="${r.per > each ? "good" : "bad"}">${EV.isk(r.per)}</b>` : `<b>${EV.isk(r.per)}</b>`}</td></tr>`).join("") + `</tbody>`;
+    return `<thead><tr>${th("name", "Item")}${th("cost", `${unit}<small>and what they'd sell for</small>`, "num")}<th class="num">Jita price<small>built item, for blueprints</small></th>${th("value", "ISK per Component<small>after materials, for blueprints</small>", "num")}</tr></thead><tbody>` +
+      rows.map(r => `<tr${r.rank ? ` class="top"` : ""}><td>${r.rank ? `<span class="bestno" title="Best value number ${r.rank}">${r.rank}</span> ` : ""}${EV.esc(r.n)}<br><span class="muted">${EV.esc(r.g)}${r.thin && !r.dead ? " · rarely traded" : ""}${r.noMarket ? " · can't be sold on the market" : r.dead ? " · no market data yet" : ""}</span></td><td class="num">${EV.num(r.cost)}${each ? `<br><span class="muted">≈ ${EV.isk(r.cost * each)}</span>` : ""}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.value)}</span>` : EV.isk(r.value)}${r.sold != null ? `<br><span class="muted">sold for ≈ ${EV.isk(r.sold)}</span>` : ""}</td><td class="num">${r.per != null && each ? `<b class="${r.per > each ? "good" : "bad"}">${EV.isk(r.per)}</b>` : `<b>${EV.isk(r.per)}</b>`}</td></tr>`).join("") + `</tbody>`;
   }
   function renderStore() {
     $("storeC").innerHTML = storeTable("c", "Cryonic");
@@ -345,7 +374,7 @@
   for (const id of ["storeC", "storeT"]) $(id).addEventListener("click", ev => { const b = ev.target.closest("button[data-sort]"); if (b) { sort = b.dataset.sort; renderStore(); } });
   renderStore();
   const maxC = trackC + trackT * k;
-  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}<b>Jita price</b>, here and everywhere on this page, is worked out the way <a href="https://evetycoon.com/market" target="_blank" rel="noopener">EVE Tycoon</a> does it: the average of the cheapest Jita 4-4 sell orders making up the first 5% of what's on sale, leaving out orders priced over ten times the cheapest, so a single odd order can't set it. For items with fewer than 10 on sale or fewer than 10 traded in 30 days, it's the cheapest sell order, and with nothing on sale, Jita's latest daily average trade. Under each cost is what that many Components are worth at that price. ISK per Component uses the item's Jita price and is only worked out for things you can sell as they are: green means the item pays more than selling the Components, red means less. Where "sold for" appears, sellers are asking over 25% more than buyers in The Forge paid on average in the last 7 days, so expect nearer the lower figure. Component prices fell in the event's first week and can move again. For blueprints the prices shown are for the finished item, which still has to be built: open <b>Blueprint build costs</b> below for the materials and what's left after them. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites. Two rules for the Cryonic gear, from CCP: a ship can fit one Cryonic Synchronizer rig, which boosts up to four Cryonic modules, and only one Cryonic module of each type. SKINs and boosters you loot from Sansha ships can be sold or handed to another character; the ones from the reward track are bound to you. The new True Sansha Reactive Shield Hardener isn't in the store: CCP says only that rumours have "a mysterious entity" carrying it.`;
+  $("storeNote").innerHTML = `${prices ? "" : "Prices aren't available right now. "}<b>Jita price</b>, here and everywhere on this page, is worked out the way <a href="https://evetycoon.com/market" target="_blank" rel="noopener">EVE Tycoon</a> does it: the average of the cheapest Jita 4-4 sell orders making up the first 5% of what's on sale, leaving out orders priced over ten times the cheapest, so a single odd order can't set it. For items with fewer than 10 on sale or fewer than 10 traded in 30 days, it's the cheapest sell order, and with nothing on sale, Jita's latest daily average trade. Under each cost is what that many Components are worth at that price. <b>ISK per Component</b> is what each Component earns if you buy the item and sell it: the lower of the Jita price and what it sold for over the last 7 days, with the materials taken off for blueprints. Green means it pays more than selling the Components, red means less. <b>Best value</b> picks the top three by that figure, out of the items that sold at least ${BEST_MIN_SOLD} times in 30 days, and changes with the hourly prices. Sales tax and broker fees aren't counted. Where "sold for" appears, sellers are asking over 25% more than buyers in The Forge paid on average in the last 7 days, so expect nearer the lower figure. Component prices fell in the event's first week and can move again. For blueprints the prices shown are for the finished item, which still has to be built: open <b>Blueprint build costs</b> below for the materials and what's left after them. Items marked "rarely traded" changed hands fewer than 10 times in 30 days. The reward track on its own pays at most ${EV.num(maxC)} Cryonic Components if you swap every True one down, so the expensive blueprints mean running a lot of sites. Two rules for the Cryonic gear, from CCP: a ship can fit one Cryonic Synchronizer rig, which boosts up to four Cryonic modules, and only one Cryonic module of each type. SKINs and boosters you loot from Sansha ships can be sold or handed to another character; the ones from the reward track are bound to you. The new True Sansha Reactive Shield Hardener isn't in the store: CCP says only that rumours have "a mysterious entity" carrying it.`;
 
   // ----- build costs (folded away under the store) -----
   {
@@ -354,11 +383,11 @@
       const mats = wn.build[r.n], missing = mats.filter(([n]) => sellOf(n) == null).map(([n]) => n);
       const matCost = missing.length ? null : mats.reduce((a, [n, q]) => a + q * sellOf(n), 0);
       const p = P(r.price), each = r.cur === "t" ? trueVal : compVal;
-      const net = p?.value != null && matCost != null ? (p.value - matCost) / r.cost : null;
+      const net = p?.value != null && matCost != null ? (Math.min(p.value, p.soldAverage ?? Infinity) - matCost) / r.cost : null;
       return { ...r, mats, missing, matCost, value: p?.value ?? null, thin: p?.thin, net, each };
     }).sort((a, b) => (a.cur > b.cur) - (a.cur < b.cur) || a.cost - b.cost || a.n.localeCompare(b.n));
     const grp = cur => `<tr class="grp"><td colspan="5">Bought with ${cur === "t" ? "True Cryonic" : "Cryonic"} Components</td></tr>`;
-    $("buildBody").innerHTML = `<p>Each blueprint is a single run. "Materials" is what the parts cost at Jita prices today, with no material efficiency or facility bonus and no job fee. "Per Component after materials" takes the finished item's Jita price, subtracts the materials and divides by the Components the blueprint cost: green means building and selling pays more than selling the Components themselves, red means less. Items that rarely trade have their prices greyed and get no verdict. The finished item is valued at its asking price, so check "sold for" in the table above before building to sell.</p>
+    $("buildBody").innerHTML = `<p>Each blueprint is a single run. "Materials" is what the parts cost at Jita prices today, with no material efficiency or facility bonus and no job fee. "Per Component after materials" takes the lower of the finished item's Jita price and what it sold for over the last 7 days, subtracts the materials and divides by the Components the blueprint cost: green means building and selling pays more than selling the Components themselves, red means less. Items that rarely trade have their prices greyed and get no verdict.</p>
       <div class="tablewrap"><table class="t"><thead><tr><th>Blueprint</th><th class="num">Components</th><th class="num">Materials</th><th class="num">Item Jita price</th><th class="num">Per Component<small>after materials</small></th></tr></thead><tbody>` +
       rows.map((r, i) => `${i === 0 || rows[i - 1].cur !== r.cur ? grp(r.cur) : ""}<tr><td>${EV.esc(r.n.replace(/ Blueprint$/, ""))}<br><span class="muted">${r.mats.map(([n, q]) => `${EV.num(q)} ${EV.esc(n)}`).join(", ")}</span></td><td class="num">${EV.num(r.cost)}</td><td class="num">${r.matCost == null ? `<span class="muted" title="No Jita price for: ${EV.esc(r.missing.join(", "))}">–</span>` : EV.isk(r.matCost)}</td><td class="num">${r.thin ? `<span class="muted">${EV.isk(r.value)}</span>` : EV.isk(r.value)}</td><td class="num">${r.net == null || r.thin ? "–" : `<b class="${r.each && r.net > r.each ? "good" : r.each ? "bad" : ""}">${EV.isk(r.net)}</b>`}</td></tr>`).join("") + `</tbody></table></div>`;
   }
