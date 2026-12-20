@@ -19,7 +19,7 @@
 //   zKillboard /api/stats/regionID/{id}/kills/  monthly totals per J-space region (only the "months" block is kept)
 //   ESI /universe/system_kills/                 checked each run to confirm it still leaves out wormhole space
 
-import { readFile, writeFile, readdir, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { F_PVP, F_SHIP, F_NPC } from "../lib/killlog.mjs";
 import { esi } from "../lib/esi.mjs";
@@ -161,7 +161,8 @@ const months = {};
 let zkbFailed = 0, zkbFetched = 0;
 for (const [regionId, group] of regionGroup) {
   const file = `${CACHE}/region-${regionId}.json`;
-  const fresh = existsSync(file) && Date.now() - (await stat(file)).mtimeMs < 20 * 3600e3;
+  // the fetch time inside the file, not its modified time: the Action clones the cache anew for every run
+  const fresh = existsSync(file) && Date.now() - Date.parse((await readJSON(file)).fetchedAt || 0) < 20 * 3600e3;
   if (!fresh && !OFFLINE) {
     try {
       const res = await fetch(`https://zkillboard.com/api/stats/regionID/${regionId}/kills/`, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } });

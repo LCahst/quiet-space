@@ -12,11 +12,11 @@
 //   sell = what Jita sellers ask (often missing for raw ore, which mostly trades compressed)
 // Ore is priced raw and compressed (one compressed unit refines like one raw unit; the load is the same number of units).
 // Trade volume: average units traded a day in The Forge over the last 30 days (ESI market history, updated daily by CCP,
-// so it's cached for 20 hours).
+// so it's cached until the next one).
 
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { esi, pool, stats } from "../lib/esi.mjs";
+import { marketHistory, WINDOW_DAYS } from "../lib/market-history.mjs";
 
 const REGION = 10000002, STATION = 60003760, DEPTH_M3 = 50000;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -61,18 +61,15 @@ const failed = await pool(items, 6, async it => {
     for (const o of data) if (o.is_buy_order && o.volume_remain * it.m3 >= 1000 && (regionBestBuy == null || o.price > regionBestBuy)) regionBestBuy = o.price;
   }
   const buys = orders.filter(o => o.is_buy_order), sells = orders.filter(o => !o.is_buy_order);
-  // 30-day trade volume (cached 20 h: CCP updates market history once a day)
-  const hf = `${HIST}/${it.id}.json`;
-  let hist = null;
-  if (existsSync(hf) && Date.now() - (await stat(hf)).mtimeMs < 20 * 3600e3) hist = JSON.parse(await readFile(hf, "utf8"));
-  else { hist = (await esi(`/markets/${REGION}/history/?type_id=${it.id}`)).data.slice(-30); await writeFile(hf, JSON.stringify(hist)); }
-  const tradedPerDay = hist.length ? Math.round(hist.reduce((a, d) => a + d.volume, 0) / hist.length) : 0;
+  // 30-day trade volume (cached: CCP updates market history once a day)
+  const { recent } = await marketHistory(REGION, it.id, `${HIST}/${it.id}.json`);
+  const tradedPerDay = Math.round(recent.reduce((a, d) => a + d.volume, 0) / WINDOW_DAYS);
   prices[it.key] = {
     name: it.name, typeId: it.id, kind: it.kind, m3: it.m3,
     buy: topPrice(buys, true, it.m3), sell: topPrice(sells, false, it.m3), regionBestBuy,
     bestBuy: buys.length ? Math.max(...buys.map(o => o.price)) : null, bestSell: sells.length ? Math.min(...sells.map(o => o.price)) : null,
     buyVolume: buys.reduce((a, o) => a + o.volume_remain, 0), sellVolume: sells.reduce((a, o) => a + o.volume_remain, 0),
-    tradedPerDay, tradedDays: hist.filter(d => d.volume > 0).length, historyDays: hist.length
+    tradedPerDay, tradedDays: recent.length, historyDays: WINDOW_DAYS
   };
 });
 

@@ -1,7 +1,7 @@
 {
- "sdeBuild": 3720952,
- "sdeReleased": "2026-11-19T11:07:08Z",
- "builtAt": "2026-11-21T17:54:35.266Z",
+ "sdeBuild": 3857798,
+ "sdeReleased": "2026-12-17T11:18:34Z",
+ "builtAt": "2026-12-20T19:28:09.320Z",
  "note": "Holes that can open in each class besides its statics (Tripwire's per-type 'from' lists, cross-checked with Wanderer's per-class lists and whtype.info). alsoStatic = some systems of the class have it as a static. Pochven links left out.",
  "classes": {
   "1": [

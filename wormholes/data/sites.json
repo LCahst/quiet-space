@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-11-21T16:01:38.361Z",
- "sdeBuild": 3720952,
+ "builtAt": "2026-12-20T19:28:17.877Z",
+ "sdeBuild": 3857798,
  "source": "Wave lists and blue loot from Rykki's Guide (Grubu's maintained version, a community Google Sheet), cross-checked against EVE University's site pages (CC BY-SA 4.0); NPC stats from CCP's static data. EHP and DPS are computed here.",
  "rykki": "Grubu's Maintained Nolak's Updated Karr's Modified Rykki's Guide 1.5 (https://docs.google.com/spreadsheets/d/e/2PACX-1vSaCHnBRDw8Ki6nuamMzQv3InN978Zh7F6RcwlYdJHnlQkDrrdz5zrG3Of_8eoyxeqJimMHt9-7GjLn/pubhtml), read 2026-11-21; sheet last automatic update 11/21/2026 13:07:59.",
  "note": "peakWaveDps = every NPC in the strongest wave shooting one target; real incoming damage is lower (range, tracking, target switching). Possible extra spawns are left out except in ehpIfExtraSpawns. Blue loot sells to NPC buy orders at fixed prices, so the ISK figures hold unless CCP changes the loot.",

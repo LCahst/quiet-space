@@ -303,14 +303,14 @@
     { "g": "Nanocoating", "n": "True Chaos - Unlimited", "cost": 350, "cur": "c", "price": "True Chaos - Unlimited" },
 
     { "g": "Booster", "n": "Extended 'Brainfreeze' Cerebral Accelerator", "cost": 400, "cur": "c", "price": "Extended 'Brainfreeze' Cerebral Accelerator" },
-    { "g": "Crate", "n": "Yoiul Festival Brainfreeze Crate", "cost": 250, "cur": "c", "price": "Yoiul Festival Brainfreeze Crate" },
+    { "g": "Crate", "n": "Yoiul Festival Brainfreeze Crate", "cost": 250, "cur": "c", "price": "Yoiul Festival Brainfreeze Crate", "noMarket": true },
     { "g": "Booster", "n": "Wightstorm Cetana Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Cetana Booster IV" },
     { "g": "Booster", "n": "Wightstorm Manasikara Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Manasikara Booster IV" },
     { "g": "Booster", "n": "Wightstorm Nirvana Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Nirvana Booster IV" },
     { "g": "Booster", "n": "Wightstorm Rapture Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Rapture Booster IV" },
     { "g": "Booster", "n": "Wightstorm Sunyata Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Sunyata Booster IV" },
     { "g": "Booster", "n": "Wightstorm Vitarka Booster IV", "cost": 125, "cur": "c", "price": "Wightstorm Vitarka Booster IV" },
-    { "g": "Crate", "n": "Yoiul Festival Booster Crate", "cost": 75, "cur": "c", "price": "Yoiul Festival Booster Crate" },
+    { "g": "Crate", "n": "Yoiul Festival Booster Crate", "cost": 75, "cur": "c", "price": "Yoiul Festival Booster Crate", "noMarket": true },
 
     { "g": "Officer rig", "n": "Kattar's Modified Large Cryonic Synchronizer Blueprint", "cost": 400, "cur": "t", "bp": true, "price": "Kattar's Modified Large Cryonic Synchronizer" },
     { "g": "Officer rig", "n": "Kattar's Modified Medium Cryonic Synchronizer Blueprint", "cost": 400, "cur": "t", "bp": true, "price": "Kattar's Modified Medium Cryonic Synchronizer" },

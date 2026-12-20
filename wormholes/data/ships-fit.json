@@ -1,7 +1,7 @@
 {
- "sdeBuild": 3720952,
- "sdeReleased": "2026-11-19T11:07:08Z",
- "builtAt": "2026-11-21T17:54:35.266Z",
+ "sdeBuild": 3857798,
+ "sdeReleased": "2026-12-17T11:18:34Z",
+ "builtAt": "2026-12-20T19:28:09.320Z",
  "note": "Base hull mass from the SDE; propulsion modules, plates and cargo add mass. barred = titans and supercarriers, which can't use wormholes whatever their mass.",
  "tiers": [
   5000000,

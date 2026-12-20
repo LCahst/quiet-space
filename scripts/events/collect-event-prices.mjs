@@ -10,9 +10,10 @@
 // Caldari Navy Assembly Plant. Many event items trade rarely, so besides the best buy and sell we keep the order volume
 // and 30-day trade count, and flag thin markets so the page doesn't present a lone 50B ISK sell order as a price.
 
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { esi, pool, stats } from "../lib/esi.mjs";
+import { marketHistory } from "../lib/market-history.mjs";
 
 const REGION = 10000002, STATION = 60003760;
 const OUT = process.env.EV_OUT || "events/data";
@@ -73,16 +74,14 @@ const failed = await pool(items, 6, async it => {
     orders.push(...data.filter(o => o.location_id === STATION));
   }
   const buys = orders.filter(o => o.is_buy_order), sells = orders.filter(o => !o.is_buy_order);
-  const hf = `${CACHE}/market-history/${it.id}.json`;
-  let hist;
-  if (existsSync(hf) && Date.now() - (await stat(hf)).mtimeMs < 20 * 3600e3) hist = JSON.parse(await readFile(hf, "utf8"));
-  else {
-    // items that can't be sold on the market (e.g. the scanning blueprint crates) have no history: ESI answers 400
-    try { hist = (await esi(`/markets/${REGION}/history/?type_id=${it.id}`)).data.slice(-30); } catch { hist = []; }
-    await writeFile(hf, JSON.stringify(hist));
-  }
-  const traded30d = hist.reduce((a, d) => a + d.volume, 0);
-  const last = hist.length ? hist[hist.length - 1] : null;
+  // items that can't be sold on the market (e.g. the scanning blueprint crates) have no history
+  const { recent, last } = await marketHistory(REGION, it.id, `${CACHE}/market-history/${it.id}.json`);
+  const traded30d = recent.reduce((a, d) => a + d.volume, 0);
+  // what it has really sold for: the average over the last 7 finished days, weighted by units (longer would drag in an
+  // event's launch-week prices). Asking prices for rare items can sit far above this, so the page then shows both.
+  const from7 = new Date(Date.now() - 7 * 86400e3).toISOString().slice(0, 10);
+  const week = recent.filter(d => d.date >= from7), units7 = week.reduce((a, d) => a + d.volume, 0);
+  const soldAverage = units7 ? week.reduce((a, d) => a + d.average * d.volume, 0) / units7 : null;
   const sellVolume = sells.reduce((a, o) => a + o.volume_remain, 0);
   // value: the site's one standard Jita price, worked out the way EVE Tycoon does. Sell orders priced more than 10 times
   // the cheapest are dropped as outliers; value is the average of the cheapest remaining orders that make up the first
@@ -110,8 +109,8 @@ const failed = await pool(items, 6, async it => {
     sell: sells.length ? Math.min(...sells.map(o => o.price)) : null,
     buyVolume: buys.reduce((a, o) => a + o.volume_remain, 0),
     sellVolume,
-    traded30d, tradedDays: hist.filter(d => d.volume > 0).length,
-    lastAverage: last ? last.average : null,
+    traded30d, tradedDays: recent.length,
+    lastAverage: last ? last.average : null, lastTraded: last ? last.date : null, soldAverage,
     // thin: hardly trades, so the order book says little about what it's worth
     thin: traded30d < 10
   };
@@ -121,7 +120,7 @@ log(`${Object.keys(prices).length} priced, ${failed} failed, ${unknown.length} n
 await writeFile(`${OUT}/prices.json`, JSON.stringify({
   fetchedAt: new Date().toISOString(),
   market: "Jita IV - Moon 4 - Caldari Navy Assembly Plant (The Forge)", source: "CCP ESI market orders and history",
-  basis: "value = the site's standard Jita price, as EVE Tycoon works it out: sell orders over 10x the cheapest dropped, then the average of the cheapest Jita 4-4 sell orders making up the first 5% of units on sale (valueBasis sell); the cheapest sell order when fewer than 10 are on sale or fewer than 10 traded in 30 days (cheapest); the latest daily average trade price when nothing is on sale (average); buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; thin = fewer than 10 traded in 30 days",
+  basis: "value = the site's standard Jita price, as EVE Tycoon works it out: sell orders over 10x the cheapest dropped, then the average of the cheapest Jita 4-4 sell orders making up the first 5% of units on sale (valueBasis sell); the cheapest sell order when fewer than 10 are on sale or fewer than 10 traded in 30 days (cheapest); the latest daily average trade price when nothing is on sale (average); buy = highest Jita 4-4 buy order (sell now), sell = lowest Jita 4-4 sell order; traded30d = units traded in The Forge over the last 30 days; soldAverage = average price paid in The Forge over the last 7 days, weighted by units; thin = fewer than 10 traded in 30 days",
   failed, unknown, items: Object.fromEntries(Object.entries(prices).sort((a, b) => a[0].localeCompare(b[0])))
 }, null, 1));
 log(`wrote ${OUT}/prices.json`);
