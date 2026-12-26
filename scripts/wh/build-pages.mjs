@@ -8,7 +8,8 @@
 //   wormholes/systems/index.html    every system by class
 //   wormholes/types/<code>.html     one per wormhole type (Pochven links left out, as on the rest of the section)
 //   wormholes/types/index.html      every type by destination
-// and adds all of those addresses to <site folder>/sitemap.xml (copied there from the repo first).
+// and adds those addresses to <site folder>/sitemap.xml (copied there from the repo first), except the single
+// system pages: since 26 Dec 2026 they are noindex and left out of the sitemap.
 // The pages are static text with no script: the GitHub Action builds them while assembling the site, so they're
 // never committed. Same facts and wording as the search and hole-types pages.
 
@@ -98,14 +99,15 @@ for (const s of systems) (byConstellation.get(s.constellation) || byConstellatio
 
 // ---------- page frame ----------
 const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0h52l12 12v52H12L0 52z' fill='%234d5f86'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23ffffff'%3EWH%3C/text%3E%3C/svg%3E`;
-const page = ({ path, title, desc, body, crumbs }) => `<!doctype html>
+const page = ({ path, title, desc, body, crumbs, noindex }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${path}">
+<link rel="canonical" href="${SITE}${path}">${noindex ? `
+<meta name="robots" content="noindex, follow">` : ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quiet Space">
 <meta property="og:title" content="${esc(title)}">
@@ -186,7 +188,9 @@ function systemPage(s) {
   ${others.length ? `<p><b>Other systems in ${esc(s.constellation)}:</b> ${others.map(sysLink).join(", ")}.</p>` : ""}
   <p class="note">More on this system: <a href="https://zkillboard.com/system/${s.id}/" target="_blank" rel="noopener">recent kills on zKillboard</a> · <a href="https://anoik.is/systems/${encodeURIComponent(s.name)}" target="_blank" rel="noopener">anoik.is</a> · <a href="../search?s=${encodeURIComponent(s.name)}">open it in our wormhole search</a> · <a href="./">all wormhole systems</a></p>`;
   const path = `/wormholes/systems/${slug(s.name)}`;
-  return { path, html: page({ path, title, desc, body, crumbs: [["Wormholes", "/wormholes/"], ["Systems", "/wormholes/systems/"], [s.name, path]] }) };
+  // noindex since 26 Dec 2026: Google stopped indexing much of the site soon after these ~2,600 near-identical pages
+  // went up. They stay for visitors and links, but out of Google's index and the sitemap.
+  return { path, noindex: true, html: page({ path, title, desc, body, noindex: true, crumbs: [["Wormholes", "/wormholes/"], ["Systems", "/wormholes/systems/"], [s.name, path]] }) };
 }
 
 // ---------- type pages ----------
@@ -247,7 +251,7 @@ for (const p of pages) {
 const smFile = join(OUT, "sitemap.xml");
 try {
   const sm = await readFile(smFile, "utf8");
-  const add = pages.map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join("\n");
+  const add = pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join("\n");
   await writeFile(smFile, sm.replace("</urlset>", `${add}\n</urlset>`));
 } catch { console.warn(`no ${smFile} to add the pages to`); }
 console.log(`wrote ${pages.length} wormhole pages (${systems.length} systems, ${holes.length + 1} types, 2 indexes)`);
