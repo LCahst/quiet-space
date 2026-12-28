@@ -1,7 +1,7 @@
 // Wormhole section, phase 4: the pre-launch checklist. Run by hand (not in the Action).
 //
 // Run from the repo root after build-wormholes.mjs and collect-wh-kills.mjs:
-//   node scripts/wh/verify.mjs              (needs scripts/wh/preview.mjs running for the phone check)
+//   node scripts/wh/verify.mjs              (needs build-pages.mjs _site run and scripts/wh/preview.mjs running for the phone check)
 //   OFFLINE=1 node scripts/wh/verify.mjs    skip zKillboard's daily totals
 //
 // Writes wormholes/data/checklist.json and prints the list. Each item is PASS, FAIL or HAND
@@ -122,8 +122,9 @@ else {
 }
 
 // ---------- 9–12: pages ----------
-const page = async p => readFile(`wormholes/${p}`, "utf8");
-const pages = ["index.html", "class.html", "search.html", "holes.html", "guide.html"];
+// the class pages are generated; their footer and script are in the template
+const page = async p => readFile(p === "class-page.html" ? "scripts/wh/class-page.html" : `wormholes/${p}`, "utf8");
+const pages = ["index.html", "class-page.html", "search.html", "holes.html", "guide.html"];
 const html = Object.fromEntries(await Promise.all(pages.map(async p => [p, await page(p)])));
 const whjs = await page("wh.js");
 item(9, "Patch-sourced claims checked against CCP's pages", SOURCE_CHECKS.every(s => s[1] === "PASS") ? "PASS" : "FAIL", `${SOURCE_CHECKS.length} claims checked 2026-11-21; see sourceChecks in checklist.json.`);
@@ -158,7 +159,7 @@ try { up = (await fetch(`${PREVIEW}/wormholes/`)).ok; } catch { }
 if (up && chrome) {
   // Headless Chrome won't make a window narrower than ~500px, so each page loads in a 390px frame instead.
   await mkdir("wormholes/.cache", { recursive: true });
-  const targets = ["index.html", "class.html?c=C5", "search.html?s=J005926", "holes.html", "guide.html"];
+  const targets = ["index.html", "c5", "search?s=J005926", "holes", "guide"];
   await writeFile("wormholes/.cache/phone-test.html", `<!doctype html><meta charset="utf-8"><body><pre id="out">running</pre>
 ${targets.map((t, i) => `<iframe id="f${i}" src="../${t}" style="width:390px;height:800px;border:0"></iframe>`).join("")}
 <script>
@@ -200,7 +201,7 @@ item(15, "Jita gas and ore prices are fresh", pr && prAge < 48 && !noBuy.length 
   // Load each page in the browser and look for uncaught script errors in its console log.
   if (up && chrome) {
     const { spawnSync } = await import("node:child_process");
-    for (const p of ["index.html", "class.html?c=C5", "search.html?s=J005926", "holes.html", "guide.html"]) {
+    for (const p of ["index.html", "c5", "search?s=J005926", "holes", "guide"]) {
       const r = spawnSync(chrome, ["--headless", "--disable-gpu", "--no-first-run", `--user-data-dir=${process.cwd()}/wormholes/.cache/shots/prof`, "--enable-logging=stderr", "--v=0", "--virtual-time-budget=8000", "--dump-dom", `${PREVIEW}/wormholes/${p}`], { timeout: 90000, encoding: "utf8" });
       const m = (r.stderr || "").match(/Uncaught[^"]*/);
       if (m) problems.push(`${p}: ${m[0]}`);

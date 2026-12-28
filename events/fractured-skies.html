@@ -26,7 +26,7 @@
     <span class="mark" aria-hidden="true">QS</span>
     <span><b>Quiet Space</b><small>Events</small></span>
   </a>
-  <nav class="links"><a href="index.html">Overview</a><a href="winter-nexus.html">Winter Nexus</a><a href="fractured-skies.html" aria-current="page">Fractured Skies</a><a href="upcoming.html">Upcoming</a><a href="../index.html">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
+  <nav class="links"><a href="./">Overview</a><a href="winter-nexus">Winter Nexus</a><a href="fractured-skies" aria-current="page">Fractured Skies</a><a href="upcoming">Upcoming</a><a href="../">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
 </header>
 <main>
   <h1>Fractured Skies: Military Campaigns</h1>
@@ -121,7 +121,7 @@
   const now = asof ? new Date(asof + "T12:00:00Z") : new Date();
   if (now >= new Date(fs.end)) {
     const box = document.getElementById("ended");
-    box.innerHTML = `<b>This event has ended.</b> The Military Campaigns closed around ${EV.date(fs.end)}. What's below is kept for reference: the objectives, turn-ins and trader may no longer be available, and the prices are today's. See the <a href="index.html">events overview</a> for what's running now.`;
+    box.innerHTML = `<b>This event has ended.</b> The Military Campaigns closed around ${EV.date(fs.end)}. What's below is kept for reference: the objectives, turn-ins and trader may no longer be available, and the prices are today's. See the <a href="./">events overview</a> for what's running now.`;
     box.hidden = false;
     document.getElementById("participate").hidden = true;
     document.body.classList.add("is-ended");
@@ -178,7 +178,7 @@
         <dt>Also from</dt><dd>A few drop in SARO Surveillance Outposts (below).</dd></dl>${rew("cache")}</div>
       <div class="act"><h3>Faction warfare intel</h3><p class="sub">Enemy-held complexes · bring <b>${EV.esc(e.items.intel)}</b> to ${EV.esc(e.warHq)}</p><dl>
         <dt>Where</dt><dd>Faction warfare complexes held by the ${EV.esc(rv.state)}. Kill the ${EV.esc(e.enemyNavy)} NPCs defending them; they drop the intel.</dd>
-        <dt>Enlisting</dt><dd>Not required, but recommended: unenlisted pilots get a <b>suspect timer</b> on entering a complex, so anyone can shoot them. See our <a href="../fw-guide.html">faction warfare guide</a> and the live <a href="../fw.html">warzone map</a>.</dd>
+        <dt>Enlisting</dt><dd>Not required, but recommended: unenlisted pilots get a <b>suspect timer</b> on entering a complex, so anyone can shoot them. See our <a href="../fw-guide">faction warfare guide</a> and the live <a href="../fw">warzone map</a>.</dd>
         <dt>Ships</dt><dd>Whatever the complex allows: each complex size has its own ship limit.</dd>
         <dt>Since 7 December</dt><dd>The complex NPCs can drop a rare <b>jackpot of up to 900 intel items</b>; cruisers and battlecruisers are more likely to than frigates. CCP says intel drops have about doubled on average.</dd></dl>${rew("intel", ` Since 7 December an intel turn-in also gives a <b>booster crate</b> with the token.`)}</div>`;
 

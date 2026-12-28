@@ -8,14 +8,16 @@
 //   wormholes/systems/index.html    every system by class
 //   wormholes/types/<code>.html     one per wormhole type (Pochven links left out, as on the rest of the section)
 //   wormholes/types/index.html      every type by destination
+//   wormholes/c1.html ... drifter.html   the nine class pages (class-pages.mjs)
 // and adds those addresses to <site folder>/sitemap.xml (copied there from the repo first), except the single
 // system pages: since 26 Dec 2026 they are noindex and left out of the sitemap.
-// The pages are static text with no script: the GitHub Action builds them while assembling the site, so they're
+// The pages are static text with no script (except the class pages' kill figures): the GitHub Action builds them while assembling the site, so they're
 // never committed. Same facts and wording as the search and hole-types pages.
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { classPages, classSlug } from "./class-pages.mjs";
 
 const OUT = resolve(process.argv[2] || "_site");
 const REPO = resolve(fileURLToPath(new URL("../..", import.meta.url)));
@@ -152,7 +154,7 @@ ${body}
 `;
 const sysLink = s => `<a href="../systems/${slug(s.name)}">${esc(s.name)}</a>`;
 const typeLink = code => holes.some(h => h.code === code) || code === "K162" ? `<a href="../types/${code}">${code}</a>` : code;
-const classLink = g => `<a href="../class?c=${g.key}">${esc(g.name)}</a>`;
+const classLink = g => `<a href="../${classSlug(g.key)}">${esc(g.name)}</a>`;
 
 // ---------- system pages ----------
 function systemPage(s) {
@@ -240,7 +242,7 @@ ${dests.map(d => `  <h2>To ${esc(destWords(d))}</h2>\n  <p class="syslist">${hol
 }
 
 // ---------- write ----------
-const pages = [systemsIndex(), typesIndex(), ...systems.map(systemPage), ...[...holes, holeBy.get("K162")].map(typePage)];
+const pages = [...await classPages(REPO), systemsIndex(), typesIndex(), ...systems.map(systemPage), ...[...holes, holeBy.get("K162")].map(typePage)];
 await mkdir(join(OUT, "wormholes", "systems"), { recursive: true });
 await mkdir(join(OUT, "wormholes", "types"), { recursive: true });
 for (const p of pages) {
@@ -254,4 +256,4 @@ try {
   const add = pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join("\n");
   await writeFile(smFile, sm.replace("</urlset>", `${add}\n</urlset>`));
 } catch { console.warn(`no ${smFile} to add the pages to`); }
-console.log(`wrote ${pages.length} wormhole pages (${systems.length} systems, ${holes.length + 1} types, 2 indexes)`);
+console.log(`wrote ${pages.length} wormhole pages (${systems.length} systems, ${holes.length + 1} types, 9 classes, 2 indexes)`);

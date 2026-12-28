@@ -26,7 +26,7 @@
     <span class="mark" aria-hidden="true">QS</span>
     <span><b>Quiet Space</b><small>Wormhole space</small></span>
   </a>
-  <nav class="links"><a href="index.html">Overview</a><a href="search.html" aria-current="page">Wormhole search</a><a href="holes.html">Hole types &amp; ship restrictions</a><a href="guide.html">Site guide</a><a href="../index.html">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
+  <nav class="links"><a href="./">Overview</a><a href="search" aria-current="page">Wormhole search</a><a href="holes">Hole types &amp; ship restrictions</a><a href="guide">Site guide</a><a href="../">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
 </header>
 <main>
   <h1>Wormhole search</h1>
@@ -117,7 +117,7 @@
     $("detail").innerHTML = `<h2 style="margin-top:0">${WH.esc(s.name)} <span class="muted cond" style="font-size:.95rem">${WH.esc(g.name)} · ${WH.esc(s.region)} · ${WH.esc(s.constellation)}</span></h2>
       <div class="detail">
         <div class="card"><h3 style="margin-top:0">System effect</h3>${e ? `<p class="cond" style="margin-bottom:6px"><b>${WH.esc(s.effect.kind)}</b>, Class ${e.beaconClass} strength</p>${ov ? `<p class="caveat" style="margin:4px 0 8px">As shown by ${WH.esc(ov.source)}. CCP's own effect data says <b>${WH.esc(ov.ccpKind)}</b> at Class ${ov.ccpClass} strength instead.</p>` : ""}
-          <ul class="mods">${e.mods.map(m => `<li><span>${WH.esc(m.label)}</span><b class="${m.good === true ? "good" : m.good === false ? "bad" : ""}">${m.pct > 0 ? "+" : ""}${WH.dec(m.pct, m.pct % 1 ? 1 : 0)}%</b></li>`).join("")}</ul><p class="cond" style="margin:8px 0 0"><a href="index.html?ec=${e.beaconClass}#effect-${s.effect.kind.toLowerCase().replace(/ /g, "-")}">What a ${WH.esc(s.effect.kind)} means for you →</a></p>` : '<p class="muted">No system effect.</p>'}</div>
+          <ul class="mods">${e.mods.map(m => `<li><span>${WH.esc(m.label)}</span><b class="${m.good === true ? "good" : m.good === false ? "bad" : ""}">${m.pct > 0 ? "+" : ""}${WH.dec(m.pct, m.pct % 1 ? 1 : 0)}%</b></li>`).join("")}</ul><p class="cond" style="margin:8px 0 0"><a href="./?ec=${e.beaconClass}#effect-${s.effect.kind.toLowerCase().replace(/ /g, "-")}">What a ${WH.esc(s.effect.kind)} means for you →</a></p>` : '<p class="muted">No system effect.</p>'}</div>
         <div class="card"><h3 style="margin-top:0">Statics</h3>${s.statics.map(x => { const h = holeBy.get(x.code); return `<p class="cond" style="margin-bottom:8px"><b>${x.code}</b> to ${WH.esc(x.targetLabel)} ${x.confirmed ? '<span class="badge b-ok">confirmed</span>' : `<span class="badge b-warn">only ${WH.esc(x.sources.join(", "))}</span>`}<br>
           <span class="muted">Up to ${WH.massShort(h.maxJumpMass)} kg a jump, ${WH.massShort(h.totalMass)} kg in total, lasts ${WH.hours(h.lifetimeMin)}. Fits ${fitsIn(h.maxJumpMass)}. Signature level: ${WH.sigText(sigs?.holes[x.code], "static")}.</span></p>`; }).join("")}</div>
         <div class="card"><h3 style="margin-top:0">Celestials</h3><dl class="kv"><dt>Star</dt><dd>${WH.esc(s.star?.type || "–")}</dd><dt>Planets</dt><dd>${s.planets}</dd>${Object.entries(s.planetTypes).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<dt>&nbsp;&nbsp;${WH.esc(t)}</dt><dd>${n}</dd>`).join("")}<dt>Moons</dt><dd>${s.moons}</dd></dl>

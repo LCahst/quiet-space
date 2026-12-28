@@ -3,17 +3,17 @@
   "note": "Hand-written. An event with an end date in the past moves to the past list by itself; dates are UTC.",
   "current": [
     {
-      "id": "winter-nexus", "name": "Winter Nexus 2026", "page": "winter-nexus.html",
+      "id": "winter-nexus", "name": "Winter Nexus 2026", "page": "winter-nexus",
       "start": "2026-12-08T11:00:00Z", "end": "2027-01-07T11:00:00Z",
       "summary": "Sansha ice storms in high-sec, low-sec and null-sec: combat, hacking and ice mining sites, a hunt for 13 Yoiul LADs, a 1,500-point reward track ending in a Sansha ship blueprint, a new event store and 30 days of login gifts."
     },
     {
-      "id": "fractured-skies", "name": "Fractured Skies: Military Campaigns", "page": "fractured-skies.html",
+      "id": "fractured-skies", "name": "Fractured Skies: Military Campaigns", "page": "fractured-skies",
       "start": "2026-11-10T11:00:00Z", "end": "2027-01-10T11:00:00Z", "endApprox": true,
       "summary": "Four empire campaigns, raced Amarr against Minmatar and Caldari against Gallente. Run expedition sites, hack caches or take intel from FW complexes, then turn the items in at your empire's War HQ for ISK, LP and tokens."
     },
     {
-      "id": "rogue-drone-outbreaks", "name": "Rogue Drone Outbreaks", "page": "fractured-skies.html#also",
+      "id": "rogue-drone-outbreaks", "name": "Rogue Drone Outbreaks", "page": "fractured-skies#also",
       "start": "2026-11-10T11:00:00Z", "end": null,
       "summary": "New with Fractured Skies and mostly in Gallente space: combat and data sites in outbreak systems that drop Outbreak Initiation Thread (sold to NPC buy orders). Find them under Opportunities, Interstellar Events."
     }

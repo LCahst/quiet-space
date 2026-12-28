@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quiet Space">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://quietspace.fun/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0h52l12 12v52H12L0 52z' fill='%234d5f86'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23ffffff'%3EWH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="wh.css">
+<script type="application/ld+json">{{crumbs}}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../" aria-label="Quiet Space home page">
+    <span class="mark" aria-hidden="true">QS</span>
+    <span><b>Quiet Space</b><small>Wormhole space</small></span>
+  </a>
+  <nav class="links"><a href="./">Overview</a><a href="search">Wormhole search</a><a href="holes">Hole types &amp; ship restrictions</a><a href="guide">Site guide</a><a href="../">Quiet systems &amp; route planner</a><a href="https://discord.gg/DjvDtTMSy4" target="_blank" rel="noopener">Discord</a></nav>
+</header>
+<main>
+  <nav class="toc" id="classNav" aria-label="Classes">{{nav}}</nav>
+  <h1>{{h1}}</h1>
+  <p class="lead">{{intro}}</p>
+  <div class="tiles">{{tiles}}</div>
+
+  <h2>Where its statics lead</h2>
+  <p class="note">Every system has one or more static wormholes that always lead to the same kind of space; a new one appears when the old one dies. Wandering wormholes and K162s (the far side of a hole opened from elsewhere) come on top. Statics are community-recorded: <span class="badge b-ok">confirmed</span> means Tripwire and Wanderer agree.</p>
+  <div class="tablewrap"><table class="t"><thead><tr><th>Leads to</th><th class="num">Systems with this static</th><th>Largest ship size through it</th></tr></thead><tbody>{{statics}}</tbody></table></div>
+
+  <h2>Other holes that can open here</h2>
+{{wander}}
+
+  <h2>System effects</h2>
+  <p class="note">{{effNote}}</p>
+  <div class="detail">{{effects}}</div>
+
+  <h2>Activity</h2>
+  <p class="note" id="actNote"></p>
+  <div class="seg" role="group" aria-label="Window" id="winSeg"></div>
+  <div class="tiles" id="kill"></div>
+
+{{sites}}
+
+  <p style="margin-top:22px"><a href="search?class={{key}}">List every system in this class</a> · <a href="systems/#{{key}}">each system's own page</a></p>
+  <nav class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More from Quiet Space</h2>
+    <div class="more-links">
+      <a href="../"><b>Find quiet systems</b><span>Gate jumps and kills in the last hour for every system in known space</span></a>
+      <a href="../#route"><b>Plan a quiet route</b><span>Go around the busy systems, with warnings for possible gate camps</span></a>
+      <a href="../events/"><b>Event guides</b><span>What's running in New Eden, how to take part and what it pays</span></a>
+    </div>
+  </nav>
+</main>
+<script src="wh.js"></script>
+<script>
+// Everything above is written into the page by scripts/wh/class-pages.mjs; only the kill figures load here, as they change hourly.
+(async () => {
+  const kills = await WH.load("kills").catch(() => null);
+  if (kills) {
+    const show = w => {
+      const W = kills.windows[w], k = W.groups["{{key}}"], days = W.hours / 24;
+      document.getElementById("actNote").innerHTML = `${W.complete ? "" : `<b>Partial window:</b> the kill log covers ${WH.num(W.hours)} of ${w === "24h" ? 24 : w === "7d" ? 168 : 720} hours so far. `}PvP kills only. Figures are for the class as a whole; individual systems are not ranked because most see too few kills to rank fairly. A fight is a run of PvP kills in one system with no gap over an hour.`;
+      const t = [
+        ["Fights", WH.num(k.fights)], ["Combat kills", WH.num(k.pvpCombat)], ["Pods", WH.num(k.pods)], ["Shuttles and rookie ships", WH.num(k.starterShips)],
+        ["ISK destroyed", WH.isk(k.isk)], ["Median ship lost", k.iskMedian ? WH.isk(k.iskMedian) : "–"],
+        ["Structures killed", WH.num(k.structures)], ["Capitals killed", WH.num(k.capitals)],
+        ["Pilots killed by Sleepers or Drifters", WH.num(k.npcDeaths)], ["Systems with PvP", `${WH.num(k.systemsWithPvp)} of ${WH.num({{count}})}`]
+      ];
+      if (k.biggestFight && k.biggestFight.iskShare >= 25) t.push([`Of the ISK came from one fight (${WH.num(k.biggestFight.kills)} kills)`, `${WH.dec(k.biggestFight.iskShare, 0)}%`]);
+      document.getElementById("kill").innerHTML = t.map(([a, b]) => `<div class="tile"><b>${b}</b><span>${a}</span></div>`).join("");
+    };
+    const seg = document.getElementById("winSeg");
+    seg.innerHTML = ["24h", "7d", "30d"].map(w => `<button type="button" data-w="${w}">${w === "24h" ? "24 hours" : w === "7d" ? "7 days" : "30 days"}</button>`).join("");
+    const set = w => { seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === w)); show(w); };
+    seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.w); });
+    set("7d");
+  } else document.getElementById("actNote").textContent = "Kill figures not built yet.";
+  WH.footer();
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,9 @@
 // Serves the repository folder (so ../index.html links back to the main site work too),
 // only to this computer (127.0.0.1). Stop it with Ctrl+C.
 //
+// Addresses work without .html, as on the live site. The generated pages (classes, systems, types) come from _site:
+//   node scripts/wh/build-pages.mjs _site
+//
 // To refresh the data the pages show first:
 //   node scripts/wh/build-wormholes.mjs
 //   git fetch origin data && git archive origin/data kills | tar -x -C wormholes/.cache/data
@@ -39,6 +42,11 @@ createServer(async (req, res) => {
     // a folder without its trailing slash: redirect, so the pages' relative links resolve
     if (!path.endsWith("/")) { res.writeHead(301, { Location: `${url.pathname}/${url.search}` }); return res.end(); }
     file = join(target, "index.html");
+  }
+  // pages are linked without .html; generated ones only exist in _site
+  if (!(await isFile(file))) {
+    const built = join(ROOT, "_site", path);
+    for (const f of [`${target}.html`, built, `${built}.html`, join(built, "index.html")]) if (await isFile(f)) { file = f; break; }
   }
   if (!(await isFile(file))) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); return res.end(`not found: ${path}`); }
   res.writeHead(200, { "Content-Type": TYPES[extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
