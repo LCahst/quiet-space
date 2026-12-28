@@ -12,6 +12,8 @@
     "cache": { "label": "Cache hacking", "iskPerItem": 28000, "lpPer100": 4000, "target": 10000000, "lpTo": "navy" },
     "intel": { "label": "FW complex intel", "iskPerItem": 32000, "lpPer100": 2000, "target": 8800000, "lpTo": "militia" }
   },
+  "expeditionRuns": { "checked": "2026-12-27", "empire": "amarr", "sites": 5, "wrecks": 25, "iskPerSite": 35600000, "lootPerWreck": 6900000, "itemsPerSite": 243, "itemsPerWreck": 49, "otherLootPerSite": 15200000, "bountyPerSite": 930000,
+    "journal": "EVE Journal's 18 newest runs (5–8 Dec) average ≈31m in loot and ≈224 Housing." },
   "itemsPerToken": 450,
   "orePerToken": 45000,
   "empires": {
@@ -25,6 +27,7 @@
       "items": { "expedition": "Hyperspherical Housing", "cache": "Thermoelectric Flux Log", "intel": "Republic Strategic Intel" },
       "expeditionSite": "Ambushed Imperial Expedition", "enemies": "Disciples of Purity",
       "enemyShips": ["Damning Malediction", "Damning Punisher", "Righteous Coercer", "Slothful Crucifier", "Wrathful Crusader", "Wrathful Retribution"],
+      "neuts": ["Damning Punisher", "Righteous Coercer", "Slothful Crucifier"], "killFirst": ["Slothful Crucifier", "Damning Punisher"],
       "cacheSite": "Collapsed Drifter Cache", "cacheContainer": "Engineering Initiator",
       "intelFrom": "Republic Fleet NPCs in Minmatar-held FW complexes", "enemyNavy": "Republic Fleet",
       "bonuses": { "expedition": "+7.5% maximum capacitor", "intel": "+10% energy neutralizer and nosferatu drain", "ore": "+50% mining critical hit chance", "cache": "+2 AU/s warp speed" },
@@ -191,6 +194,7 @@
     ["CCP: Patch notes 24.02 (updated 8 Dec 2026; the 7 Dec entry covers the intel jackpot and booster crate)", "https://www.eveonline.com/news/view/patch-notes-version-24-02"],
     ["CCP: Military Campaigns Update (24 Nov 2026)", "https://www.eveonline.com/news/view/military-campaigns-update"],
     ["Erstschlag wiki: Fractured Skies pages (fits and site notes)", "https://wiki.erst.live/"],
+    ["EVE Journal: Ambushed Imperial Expedition runs (checked 27 Dec 2026)", "https://evejournal.com/info/combat-site/ambushed-imperial-expedition"],
     ["Lynne Rankin: Fractured Skies stream recap (about 19 Nov 2026)", "https://www.youtube.com/watch?v=-U6uyO7T6xw"],
     ["r/Eve: fido_hh's turn-in guide (about 22 Nov 2026)", "https://www.reddit.com/r/Eve/comments/1y3n7ju/how_i_made_billions_in_2_days_with_fractured/"]
   ]

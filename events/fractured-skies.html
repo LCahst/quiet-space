@@ -154,11 +154,22 @@
     const cacheHow = key === "gallente"
       ? `The Federation has no Drifter technology, so Gallente pilots hack <b>Rogue Fabricated Cache</b> sites instead (Rogue Hoard, Stockpile and Trove containers) with a Relic Analyzer.`
       : `Three containers wait inside; you can hack only one, and the other two explode. Hack the <b>${EV.esc(e.cacheContainer)}</b> with a Relic Analyzer to get ${EV.esc(e.name)} items.`;
+    // our own Amarr runs. The other empires' sites work the same way, so they get an estimate: the same loot, with the
+    // turn-in item at what that empire's own item last sold for (steadier than "value", which one big sell order can lift)
+    const X = fs.expeditionRuns, m = n => `${EV.dec(n / 1e6, 1)}m ISK`;
+    const figures = (site, wreck) => `<b>≈${m(site)} per site</b> and <b>≈${m(wreck)} per special wreck salvaged</b>`;
+    const basis = `${X.sites} high-sec ${EV.esc(fs.empires[X.empire].name)} sites (${X.wrecks} wrecks) on ${EV.date(X.checked)}`;
+    const counts = `≈${X.itemsPerSite} ${EV.esc(e.items.expedition)} per site, ≈${X.itemsPerWreck} per wreck`;
+    const each = P(e.items.expedition)?.lastAverage, loot = X.itemsPerSite * each + X.otherLootPerSite;
+    const siteMakes = key === X.empire
+      ? `${figures(X.iskPerSite, X.lootPerWreck)}, averaged over ${basis}, selling everything at Jita. That's ${counts}. The site figure also counts bounties, after 11% corporation tax. ${EV.esc(X.journal)}`
+      : `${each ? `Estimate: ${figures(loot + X.bountyPerSite, loot * X.sites / X.wrecks)}, selling everything at Jita. ` : ""}Expect ${counts}. Based on our ${basis}${each ? `, with ${EV.esc(e.items.expedition)} at its latest Jita average of ${EV.isk(each)}` : ""}; we haven't measured ${EV.esc(e.name)} sites yet.`;
     document.getElementById("acts").innerHTML = `
       <div class="act"><h3>Expedition sites</h3><p class="sub">${EV.esc(e.expeditionSite)} · bring <b>${EV.esc(e.items.expedition)}</b> to ${EV.esc(e.warHq)}</p><dl>
         <dt>Where</dt><dd>Combat anomalies in ${EV.esc(e.state)} high-sec and low-sec; most common in bulwark systems (high-sec) and in faction warfare systems ${EV.esc(e.name)} holds (low-sec, harder). They show in the probe scanner window without probes.</dd>
-        <dt>What happens</dt><dd>Five waves of frigates and destroyers from the ${EV.esc(e.enemies)} (${e.enemyShips.map(EV.esc).join(", ")}), with heavy energy neutralizing. Then five special wrecks hold the items. They can't be tractored and salvage drones don't work: you need a <b>salvager module</b>.</dd>
+        <dt>What happens</dt><dd>Five waves of frigates and destroyers from the ${EV.esc(e.enemies)} (${e.enemyShips.map(s => EV.esc(s) + (e.neuts?.includes(s) ? " <b>(neuts)</b>" : "")).join(", ")}), with heavy energy neutralizing.${e.killFirst ? ` If capacitor is a problem, kill the ${e.killFirst.map(s => `<b>${EV.esc(s)}s</b>`).join(" and ")} first.` : ""} Then five special wrecks hold the items. They can't be tractored and salvage drones don't work: you need a <b>salvager module</b>.</dd>
         <dt>Ships</dt><dd>CCP suggests a well-fit assault frigate or navy destroyer (6 Nov). The Erstschlag wiki's fits use a Hawk, Retribution or Enyo (Nov 2026); the Enyo needs good skills. Fit an MWD rather than an afterburner to reach the wrecks, and a capacitor rig against the neuts. Orbit a special wreck while you fight so you're ready to salvage.</dd>
+        <dt>What a site makes</dt><dd>${siteMakes}</dd>
         <dt>Also from</dt><dd>A few drop in SARO Lockups (below).</dd></dl>${rew("expedition")}</div>
       <div class="act"><h3>Cache hacking</h3><p class="sub">${EV.esc(e.cacheSite)} · bring <b>${EV.esc(e.items.cache)}</b> to ${EV.esc(e.warHq)}</p><dl>
         <dt>Where</dt><dd>Relic signatures you scan down with probes: level 2 in high-sec and low-sec, level 3 in class 1–3 wormholes, where they're more common and pay more.</dd>
