@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "note": "Hand-written. An event with an end date in the past moves to the past list by itself; dates are UTC.",
   "current": [
     {
@@ -20,6 +20,7 @@
   ],
   "upcoming": [
     { "date": "2026-12-15T23:59:00Z", "name": "Winter Nexus: last day to start the login gifts", "detail": "Start logging in by 15 December to reach the day-23 gift (75,000 skill points, plus 250,000 for Omega) before the event ends.", "source": "https://www.eveonline.com/news/view/winter-nexus-returns-on-8-december" },
+    { "date": "2027-01-03T23:59:00Z", "name": "Last chance: 20 free PLEX from CCP", "detail": "Claim the Yoiul Festival Celebration Crate (20 PLEX and 100 fireworks) in the New Eden Store, one per account, then redeem it with Alt+Y. For accounts that played three hours or more between 1 December 2025 and 18 December 2026.", "source": "https://www.eveonline.com/news/view/your-new-year-gift-20-free-plex" },
     { "date": "2027-01-05T11:00:00Z", "name": "Campaign bonuses switch on", "detail": "Each objective an empire completed unlocks a system-wide bonus in its space until the first Conquest.", "source": "https://www.eveonline.com/news/view/military-campaigns-update" },
     { "date": "2027-01-07T11:00:00Z", "name": "Winter Nexus ends", "detail": "At downtime. The reward track, the event store and the achievements close with it.", "source": "https://www.eveonline.com/news/view/patch-notes-version-24-02" },
     { "date": "2027-01-10T11:00:00Z", "approx": "about 10 January", "name": "Military Campaigns end", "detail": "From the in-game timers. Turn in before then.", "source":null },
